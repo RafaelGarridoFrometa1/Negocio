@@ -66,6 +66,21 @@ body:not(.rol-dueno) .solo-dueno{display:none!important}
 .tab{min-width:0}
 .tab span:nth-child(2){max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tab{position:relative}
+.cta-card{cursor:pointer}
+.cta-saldo{font-size:1.3rem;font-weight:700;color:var(--g9);white-space:nowrap}
+.cta-neg{color:var(--err)!important}
+.cta-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;margin:.25rem 0 1rem}
+.cta-btns .btn{padding:.6rem .3rem;font-size:.82rem}
+.mov{display:flex;gap:.6rem;align-items:flex-start;padding:.65rem 0;border-bottom:1px solid var(--g1)}
+.mov:last-child{border-bottom:none}
+.mov-main{flex:1;min-width:0}
+.mov-cpt{font-size:.88rem;font-weight:600;color:var(--g9);overflow-wrap:anywhere}
+.mov-sub{font-size:.72rem;color:var(--g5);margin-top:.15rem;line-height:1.45}
+.mov-amt{text-align:right;white-space:nowrap;font-weight:700;font-size:.92rem}
+.mov-amt small{display:block;font-weight:500;font-size:.7rem;color:var(--g5)}
+.mov-mas{color:var(--ok)}.mov-menos{color:var(--err)}.mov-neutro{color:var(--g7)}
+.mov.anulado .mov-cpt,.mov.anulado .mov-amt{text-decoration:line-through;opacity:.5}
+.mov-x{border:none;background:none;color:var(--g4);font-size:.75rem;cursor:pointer;padding:.1rem .2rem;text-decoration:underline}
 .tab-badge{position:absolute;top:.25rem;left:50%;margin-left:.45rem;background:var(--err);color:#fff;border-radius:10px;font-size:.6rem;font-weight:700;min-width:1.05rem;padding:0 .3rem;line-height:1.05rem;text-align:center}
 
 /* ── CARDS / ITEMS ── */
@@ -366,6 +381,11 @@ table.tbl{border-collapse:collapse;font-size:.72rem;white-space:nowrap;width:100
       <div id="list-entregas"></div>
     </div>
 
+    <!-- CUENTAS: el dinero que tiene cada persona para operar -->
+    <div class="section" id="sec-cuentas">
+      <div id="cuentas-vista"></div>
+    </div>
+
     <!-- MENSAJEROS -->
     <div class="section" id="sec-mensajeros">
       <div class="sec-hdr">
@@ -527,11 +547,52 @@ table.tbl{border-collapse:collapse;font-size:.72rem;white-space:nowrap;width:100
     <button class="tab active" onclick="showSection('envios',this)"><span class="tab-ico">📦</span><span>Envíos</span></button>
     <button class="tab" onclick="showSection('organizacion',this)"><span class="tab-ico">🗂️</span><span>Organización</span></button>
     <button class="tab" onclick="showSection('entregas',this)"><span class="tab-ico">🛵</span><span>Entregas</span></button>
+    <button class="tab no-invitado" id="tab-cuentas" onclick="showSection('cuentas',this)"><span class="tab-ico">💼</span><span>Cuentas</span></button>
     <button class="tab no-invitado" onclick="showSection('dashboard',this)"><span class="tab-ico">📊</span><span>Dashboard</span></button>
     <button class="tab" onclick="showSection('clientes',this)"><span class="tab-ico">👥</span><span>Clientes</span></button>
     <button class="tab" id="tab-portal" onclick="showSection('portal',this)"><span class="tab-ico">🌐</span><span>Portal</span><span class="tab-badge" id="badge-portal" style="display:none"></span></button>
     <button class="tab" id="tab-config" onclick="showSection('config',this)"><span class="tab-ico">⚙️</span><span>Config</span><span class="tab-badge" id="badge-config" style="display:none"></span></button>
   </div>
+</div>
+
+<!-- ══ MODAL: CUENTA ══ -->
+<div class="modal-bg" id="modal-cuenta">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('modal-cuenta')">×</button>
+  <div class="modal-ttl" id="cta-ttl">Nueva cuenta</div>
+  <p style="font-size:.8rem;color:var(--g5);margin-bottom:.75rem;line-height:1.5">Una cuenta por cada persona o fondo con el que se opera (Enisel, Daniela…). Empieza en $0: el dinero que ya tiene se anota como una <b>Entrada</b>.</p>
+  <input type="hidden" id="cta-id">
+  <div class="fgroup"><label class="flabel">Nombre *</label><input type="text" class="finput" id="cta-nombre" placeholder="Enisel"></div>
+  <div class="fgroup"><label class="flabel">Nota</label><input type="text" class="finput" id="cta-nota" placeholder="Efectivo en La Habana"></div>
+  <label id="cta-activa-box" style="display:flex;gap:.5rem;align-items:flex-start;font-size:.85rem;margin-bottom:.9rem;line-height:1.4"><input type="checkbox" id="cta-activa" style="margin-top:.2rem"> Cuenta activa. Si la desmarcas queda archivada, con todo su historial.</label>
+  <button class="btn btn-pri" onclick="guardarCuentaForm()">Guardar</button>
+</div>
+</div>
+
+<!-- ══ MODAL: MOVIMIENTO DE CUENTA ══ -->
+<div class="modal-bg" id="modal-movc">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('modal-movc')">×</button>
+  <div class="modal-ttl" id="movc-ttl">Entrada</div>
+  <input type="hidden" id="movc-tipo"><input type="hidden" id="movc-cuenta">
+  <div class="fgroup"><label class="flabel">Monto USD *</label><input type="number" inputmode="decimal" step="0.01" min="0" class="finput" id="movc-monto"></div>
+  <div class="fgroup" id="movc-hacia-box"><label class="flabel">Hacia la cuenta *</label><select class="finput" id="movc-hacia"></select></div>
+  <div class="fgroup"><label class="flabel">Concepto</label><input type="text" class="finput" id="movc-concepto" placeholder="Zelle de Abdel, salario, cambio a CUP…"></div>
+  <div class="fgroup"><label class="flabel">Fecha</label><input type="date" class="finput" id="movc-fecha"></div>
+  <button class="btn btn-pri" onclick="guardarMovForm()">Guardar</button>
+</div>
+</div>
+
+<!-- ══ MODAL: DE QUE CUENTA SALIO UNA ENTREGA ══ -->
+<div class="modal-bg" id="modal-pagoent">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('modal-pagoent')">×</button>
+  <div class="modal-ttl" id="pagoent-ttl">¿De qué caja salió el dinero?</div>
+  <div id="pagoent-info" style="font-size:.88rem;line-height:1.5;margin-bottom:.75rem"></div>
+  <label id="pagoent-mens-box" style="display:flex;gap:.5rem;align-items:center;font-size:.85rem;margin-bottom:.75rem"><input type="checkbox" id="pagoent-mens" checked> Incluir la mensajería <b id="pagoent-mens-monto"></b></label>
+  <div id="pagoent-cuentas" style="display:grid;gap:.5rem"></div>
+  <button class="btn btn-out" style="width:100%;margin-top:.75rem" onclick="closeModal('modal-pagoent')">Ninguna (no anotar)</button>
+</div>
 </div>
 
 <!-- ══ MODAL: NUEVA OPERACIÓN ══ -->
@@ -567,7 +628,7 @@ table.tbl{border-collapse:collapse;font-size:.72rem;white-space:nowrap;width:100
     <div class="frow">
       <div class="fgroup">
         <label class="flabel">Tipo</label>
-        <select class="finput" id="op-tipo">
+        <select class="finput" id="op-tipo" onchange="ayudaCajaOp()">
           <option value="EeUu → Cuba">EeUu → Cuba</option>
           <option value="Cuba → EeUu">Cuba → EeUu</option>
         </select>
@@ -579,6 +640,12 @@ table.tbl{border-collapse:collapse;font-size:.72rem;white-space:nowrap;width:100
           <option value="Cuba">Cuba</option>
         </select>
       </div>
+    </div>
+    <div class="fgroup" id="op-caja-box" style="display:none;margin-bottom:0">
+      <label class="flabel">💼 Cuenta (caja)</label>
+      <select class="finput" id="op-caja" onchange="ayudaCajaOp()"></select>
+      <div id="op-caja-ayuda" style="font-size:.75rem;color:var(--g5);margin-top:.3rem;line-height:1.45"></div>
+      <label id="op-caja-mens-box" style="display:flex;gap:.45rem;align-items:center;font-size:.8rem;margin-top:.35rem"><input type="checkbox" id="op-caja-mens" checked onchange="ayudaCajaOp()"> La mensajería también sale de esta caja</label>
     </div>
   </div>
 
@@ -1010,7 +1077,7 @@ function refrescarRol(){
 }
 
 function puedeVerSeccion(name){
-  if(esInvitado() && (name==='dashboard'||name==='mensajeros')) return false;
+  if(esInvitado() && (name==='dashboard'||name==='mensajeros'||name==='cuentas')) return false;
   if(!esDueno() && name==='usuarios') return false;
   return true;
 }
@@ -1429,16 +1496,18 @@ function initApp(){
   loadSheetsClientes();
   loadSheetsOperaciones();
   empujarPendientes();
+  cargarCuentasScript();
   window.addEventListener('online', function(){
     document.getElementById('offline-bar').style.display='none';
     updateDot(true);
     empujarPendientes();
+    empujarCuentas();
   });
   window.addEventListener('offline', function(){ document.getElementById('offline-bar').style.display='block'; updateDot(false); });
   if(!navigator.onLine) document.getElementById('offline-bar').style.display='block';
   // Red de seguridad adicional: reintenta solas cada pocos minutos, por si el
   // reintento al reconectar tambien fallo (p.ej. el script tardo en responder).
-  setInterval(function(){ if(navigator.onLine) empujarPendientes(); }, 3*60*1000);
+  setInterval(function(){ if(navigator.onLine){ empujarPendientes(); empujarCuentas(); } }, 3*60*1000);
   // Contador de pedidos nuevos del portal en la pestaña "Portal".
   if(claveAdminPortal()) cargarPedidosPortal();
   refrescarRol();
@@ -1462,6 +1531,7 @@ function showSection(name, btn){
   btn.classList.add('active');
   if(name==='clientes'){ renderClientes(); loadSheetsClientes(); }
   if(name==='dashboard') renderDashboard();
+  if(name==='cuentas'){ renderCuentas(); cargarCuentasScript(); }
   if(name==='portal') recargarPortal();
   if(name==='usuarios'||name==='config') cargarUsuariosApp(name==='usuarios');
 }
@@ -1707,7 +1777,9 @@ function saveOp(){
     pagadoMens: document.getElementById('op-chk-pago').classList.contains('on'),
     creado:     eid ? (db.envios.find(function(r){ return r.id===eid; })||{}).creado||today() : today(),
     creadoPor:  eid ? ((db.envios.find(function(r){ return r.id===eid; })||{}).creadoPor||'') : currentUser(),
-    cambiadoPor:eid ? currentUser() : ''
+    cambiadoPor:eid ? currentUser() : '',
+    cuentaId:   document.getElementById('op-caja').value,
+    mensDeCaja: document.getElementById('op-caja-mens').checked
   };
   if(!obj.cliente && !obj.clienteCuba){ alert('Introduce al menos un cliente.'); return; }
   if(!obj.depositar){ alert('La cantidad a depositar es obligatoria.'); return; }
@@ -1724,6 +1796,7 @@ function saveOp(){
     return;
   }
   limpiarCamposObligatorios();
+  var estadoAntes=eid?((db.envios.find(function(r){ return r.id===eid; })||{}).estado||''):'';
   if(eid){ var idx=db.envios.findIndex(function(r){ return r.id===eid; }); db.envios[idx]=obj; }
   else db.envios.unshift(obj);
   saveDB();
@@ -1748,6 +1821,10 @@ function saveOp(){
   closeModal('modal-op');
   clearOpForm();
   renderAll();
+  // La caja se mueve sola: al estar Entregado anota Remesa/Recibido y Mensajeria;
+  // si se cambia el monto, la caja o el estado, se corrige o se anula.
+  sincronizarCajaEnvio(obj);
+  if(obj.estado==='entregada' && estadoAntes!=='entregada' && !obj.cuentaId) preguntarCuentaEntrega(obj.id);
 }
 
 function clearOpForm(){
@@ -1762,6 +1839,7 @@ function clearOpForm(){
   document.getElementById('op-municipio').value='';
   document.getElementById('op-mensajero').value='';
   document.getElementById('op-estado').value='pendiente';
+  llenarCajasOp('', true);
   setChk('op-chk','op-chk-lbl',false);
   setChk('op-chk-pago','op-chk-pago-lbl',false);
   document.getElementById('op-r-gan').textContent='—';
@@ -1796,6 +1874,7 @@ function editOp(id){
   document.getElementById('op-mens').value=r.costoMens||'';
   document.getElementById('op-notas').value=r.notas||'';
   document.getElementById('op-estado').value=r.estado||'pendiente';
+  llenarCajasOp(r.cuentaId||'', r.mensDeCaja!==false);
   setChk('op-chk','op-chk-lbl',!!r.revisado);
   setChk('op-chk-pago','op-chk-pago-lbl',!!r.pagadoMens);
   document.getElementById('op-modal-ttl').textContent='Editar operación';
@@ -1806,6 +1885,8 @@ function editOp(id){
 
 function deleteOp(id){
   if(!confirm('¿Eliminar este envío?')) return;
+  var borrado=db.envios.find(function(r){ return r.id===id; });
+  if(borrado) sincronizarCajaEnvio(Object.assign({},borrado,{cuentaId:''}));
   db.envios=db.envios.filter(function(r){ return r.id!==id; });
   saveDB(); renderAll();
 }
@@ -1823,6 +1904,7 @@ function markEntregada(id){
   // volviera a poner Pendiente.
   marcarPendiente(id);
   empujarPendientes();
+  if(r.cuentaId) sincronizarCajaEnvio(r); else preguntarCuentaEntrega(id);
   renderAll();
 }
 
@@ -1940,6 +2022,7 @@ function renderEnvios(){
         +(r.creadoPor||r.cambiadoPor?'<span style="font-size:.75rem;color:var(--g5)">'
           +(r.creadoPor?'✍️ Creado por '+txt(r.creadoPor):'')
           +(r.cambiadoPor?(r.creadoPor?' · ':'')+'✏️ Cambiado por '+txt(r.cambiadoPor):'')+'</span>':'')
+        +htmlCuentaEnvio(r)
         +'</div>'
         +'<div class="item-actions">'
         +'<button class="btn btn-pri btn-sm" onclick="copiarMensajeEnvio(\''+r.id+'\')">📲 Copiar mensaje</button>'
@@ -1986,6 +2069,466 @@ function renderEntregas(){
         :'<span class="bdg bdg-ok">✓ Completada</span>')
       +'</div></div>';
   }).join('');
+}
+
+// ══ CUENTAS (el dinero que tiene cada persona para operar) ══
+// Como la hoja "Inventario de efectivo", pero hecha por la app. Se guarda
+// primero en el telefono (funciona sin internet) y se sube al script
+// (hojas Cuentas y Cuentas_Movimientos), de donde la bajan los otros celulares.
+// Saldo = Entradas - Salidas - Remesas - Mensajerias +/- Transferencias.
+// Nada se borra: un movimiento equivocado se anula y deja de contar.
+var TIPOS_MOV={entrada:'Entrada', salida:'Salida', remesa:'Remesa', recibido:'Recibido', mensajeria:'Mensajería', transferencia:'Transferencia'};
+function sumaMov(tipo){ return tipo==='entrada'||tipo==='recibido'; }
+var TIPO_CUBA_EUA='Cuba → EeUu';
+function esCubaAEua(r){ return r&&r.tipo===TIPO_CUBA_EUA; }
+var cuentaAbierta='';   // '' = lista de cuentas · id = una cuenta · '*' = todos los movimientos
+var cuentasMes='';      // filtro 'yyyy-mm' ('' = todos)
+var cuentasFecha='';    // "ver saldos al" ('' = ahora)
+var cuentasScriptViejo=false;
+
+function ahoraIso(){ return new Date().toISOString(); }
+function cuentasDB(){ db.cuentas=db.cuentas||[]; db.movCuentas=db.movCuentas||[]; db.pendCuentas=db.pendCuentas||[]; return db; }
+function cuentaPorId(id){ return cuentasDB().cuentas.find(function(c){ return c.id===id; }); }
+function movPorId(id){ return cuentasDB().movCuentas.find(function(m){ return m.id===id; }); }
+function nombreCuenta(id){ var c=cuentaPorId(id); return c?c.nombre:'(cuenta desconocida)'; }
+function cuentasActivas(){
+  return cuentasDB().cuentas.filter(function(c){ return c.activa!==false; })
+    .sort(function(a,b){ return String(a.nombre).localeCompare(String(b.nombre)); });
+}
+function efectoMov(m, cuentaId){
+  if(!m||m.anulado) return 0;
+  var monto=Number(m.monto)||0;
+  if(m.tipo==='transferencia'){
+    if(m.cuentaId===cuentaId) return -monto;
+    if(m.haciaId===cuentaId) return monto;
+    return 0;
+  }
+  if(m.cuentaId!==cuentaId) return 0;
+  return sumaMov(m.tipo)?monto:-monto;
+}
+function ordenMov(a,b){ return String(a.fecha||'').localeCompare(String(b.fecha||'')) || String(a.creado||'').localeCompare(String(b.creado||'')); }
+function movsDeCuenta(id){
+  return cuentasDB().movCuentas.filter(function(m){ return id==='*' || m.cuentaId===id || m.haciaId===id; }).sort(ordenMov);
+}
+/** Saldo de una cuenta con lo anotado hasta una fecha ('' = todo). */
+function saldoCuenta(id, hasta){
+  var s=cuentasDB().movCuentas.reduce(function(t,m){ return (hasta && String(m.fecha||'')>hasta)?t:t+efectoMov(m,id); },0);
+  return Math.round(s*100)/100;
+}
+function movsDeEnvio(envioId){ return cuentasDB().movCuentas.filter(function(m){ return m.envioId===envioId && !m.anulado; }); }
+function nombreMes(ym){ var p=String(ym).split('-'); return MESES_ES[parseInt(p[1],10)-1]+' '+p[0]; }
+
+// --- guardar en el telefono y subir al script ---
+function marcarPendCuenta(clave){ var p=cuentasDB().pendCuentas; if(p.indexOf(clave)===-1) p.push(clave); }
+function guardarCuentaLocal(c){
+  cuentasDB(); c.mod=ahoraIso();
+  var i=db.cuentas.findIndex(function(x){ return x.id===c.id; });
+  if(i<0) db.cuentas.push(c); else db.cuentas[i]=c;
+  marcarPendCuenta('c:'+c.id); saveDB(); empujarCuentas();
+}
+function guardarMovLocal(m, sinSubir){
+  cuentasDB(); m.mod=ahoraIso();
+  var i=db.movCuentas.findIndex(function(x){ return x.id===m.id; });
+  if(i<0) db.movCuentas.push(m); else db.movCuentas[i]=m;
+  marcarPendCuenta('m:'+m.id); saveDB();
+  if(!sinSubir) empujarCuentas();
+}
+function esScriptSinCuentas(res){ return /Accion no reconocida/i.test(txt(res&&res.error)); }
+
+var _subiendoCuentas=null;
+function empujarCuentas(){
+  var url=gsUrl(); cuentasDB();
+  if(!url||!navigator.onLine||!db.pendCuentas.length) return Promise.resolve();
+  if(_subiendoCuentas) return _subiendoCuentas.then(function(){ return empujarCuentas(); });
+  var enviados={}, cuentas=[], movs=[];
+  db.pendCuentas.forEach(function(k){
+    var x=k.charAt(0)==='c'?cuentaPorId(k.slice(2)):movPorId(k.slice(2));
+    enviados[k]=x?x.mod:null;
+    if(x) (k.charAt(0)==='c'?cuentas:movs).push(x);
+  });
+  _subiendoCuentas=enviarAlScript(url,{action:'saveCuentas', cuentas:cuentas, movs:movs}).then(function(res){
+    if(!res||res.ok===false){
+      if(esScriptSinCuentas(res)){ cuentasScriptViejo=true; renderCuentasSiVisible(); }
+      throw new Error(txt(res&&res.error)||'el script no respondió');
+    }
+    cuentasScriptViejo=false;
+    // Se quita de la cola solo lo que se mandó y no ha vuelto a cambiar desde entonces.
+    db.pendCuentas=db.pendCuentas.filter(function(k){
+      if(!(k in enviados)) return true;
+      var x=k.charAt(0)==='c'?cuentaPorId(k.slice(2)):movPorId(k.slice(2));
+      return !!x && x.mod!==enviados[k];
+    });
+    saveDB(); renderCuentasSiVisible();
+  }).catch(function(e){ console.warn('Cuentas sin subir:',e); })
+    .then(function(){ _subiendoCuentas=null; });
+  return _subiendoCuentas;
+}
+
+/** Baja las cuentas del script y las junta con las del telefono (gana el cambio mas reciente). */
+function cargarCuentasScript(){
+  var url=gsUrl();
+  if(!url||!navigator.onLine) return Promise.resolve();
+  return enviarAlScript(url,{action:'getCuentas'}).then(function(res){
+    if(!res||res.ok===false){
+      if(esScriptSinCuentas(res)){ cuentasScriptViejo=true; renderCuentasSiVisible(); }
+      return;
+    }
+    cuentasScriptViejo=false; cuentasDB();
+    var pend={}; db.pendCuentas.forEach(function(k){ pend[k]=true; });
+    function juntar(lista, remotas, pref){
+      var pos={}, enHoja={};
+      lista.forEach(function(x,i){ pos[x.id]=i; });
+      (remotas||[]).forEach(function(r){
+        if(!r||!r.id) return;
+        enHoja[r.id]=true;
+        var i=pos[r.id];
+        if(i===undefined){ pos[r.id]=lista.length; lista.push(r); return; }
+        if(!pend[pref+r.id] && String(r.mod||'')>=String(lista[i].mod||'')) lista[i]=r;
+      });
+      // Lo que hay aqui y no en la hoja (se quedo sin subir): a la cola.
+      lista.forEach(function(x){ if(!enHoja[x.id]) marcarPendCuenta(pref+x.id); });
+    }
+    juntar(db.cuentas,res.cuentas,'c:');
+    juntar(db.movCuentas,res.movs,'m:');
+    saveDB();
+    renderCuentasSiVisible(); renderEnvios();
+    return empujarCuentas();
+  }).catch(function(){});
+}
+
+// --- pantallas ---
+function renderCuentasSiVisible(){ var s=document.getElementById('sec-cuentas'); if(s&&s.classList.contains('active')) renderCuentas(); }
+function abrirCuenta(id){ cuentaAbierta=id; cuentasMes=''; renderCuentas(); window.scrollTo(0,0); }
+
+function renderCuentas(){
+  cuentasDB();
+  var aviso='';
+  if(cuentasScriptViejo) aviso+='<div class="card" style="border-left:4px solid var(--warn);font-size:.8rem;line-height:1.5">Las cuentas se están guardando solo en este celular: el script todavía no tiene la versión 5.3. Cuando lo actualices, se suben solas a tu hoja y se ven en los otros celulares.</div>';
+  else if(db.pendCuentas.length) aviso+='<div style="font-size:.75rem;color:var(--g5);margin-bottom:.5rem">⏳ '+db.pendCuentas.length+' cambio(s) por subir a la hoja: se suben solos cuando haya internet.</div>';
+  var cuerpo=(cuentaAbierta && (cuentaAbierta==='*'||cuentaPorId(cuentaAbierta)))?htmlDetalleCuenta(cuentaAbierta):(cuentaAbierta='',htmlListaCuentas());
+  document.getElementById('cuentas-vista').innerHTML=aviso+cuerpo;
+}
+
+function htmlListaCuentas(){
+  var hasta=cuentasFecha;
+  var h='<div class="sec-hdr"><div class="sec-ttl">Cuentas</div><button class="btn btn-ok btn-sm" onclick="abrirCuentaForm()">+ Cuenta</button></div>';
+  if(!db.cuentas.length){
+    return h+'<div class="card" style="font-size:.85rem;line-height:1.6;color:var(--g6)">'
+      +'Aquí llevas el dinero de cada persona que opera con fondos propios: cuánto tiene ahora y cómo se ha movido.<br><br>'
+      +'1. Crea una cuenta por persona con <b>+ Cuenta</b>.<br>'
+      +'2. Anota lo que entra (<b>+ Entrada</b>), lo que sale (<b>− Salida</b>) y lo que pasa de una a otra (<b>⇄ Transferir</b>).<br>'
+      +'3. En cada envío elige su <b>caja</b>: al marcarlo <b>Entregado</b>, si es EeUu → Cuba resta de la caja y si es Cuba → EeUu suma.</div>';
+  }
+  var act=cuentasActivas(), arch=db.cuentas.filter(function(c){ return c.activa===false; });
+  var total=act.reduce(function(t,c){ return t+saldoCuenta(c.id,hasta); },0);
+  h+='<div class="stat" style="margin-bottom:.75rem"><div class="stat-val'+(total<0?' cta-neg':'')+'">'+fmtMoney(total)+'</div>'
+    +'<div class="stat-lbl">Entre todas las cuentas'+(hasta?' al '+fmtDate(hasta):', ahora')+'</div></div>';
+  h+='<div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem;font-size:.8rem;color:var(--g5)"><span>Ver saldos al</span>'
+    +'<input type="date" class="finput" id="cuentas-fecha" style="width:auto;padding:.35rem .5rem" value="'+(hasta||today())+'" onchange="cuentasFecha=(this.value&&this.value!==today())?this.value:\'\';renderCuentas()">'
+    +(hasta?'<button class="btn btn-out btn-sm" onclick="cuentasFecha=\'\';renderCuentas()">Ahora</button>':'')+'</div>';
+  h+=act.map(cardCuenta).join('');
+  h+='<button class="btn btn-out" style="width:100%;margin:.25rem 0 .75rem" onclick="abrirCuenta(\'*\')">📜 Todos los movimientos</button>';
+  if(arch.length) h+='<div class="card-ttl" style="margin-top:.5rem">Archivadas</div>'+arch.map(cardCuenta).join('');
+  return h;
+}
+
+function htmlPendienteCaja(id, saldo){
+  var p=pendientesDeCaja(id);
+  if(!p.n) return '';
+  return '<div style="margin-top:.6rem;padding-top:.6rem;border-top:1px solid var(--g1);font-size:.8rem;color:var(--g6);line-height:1.5">'
+    +'⏳ '+p.n+' envío(s) con esta caja sin entregar:'
+    +(p.sale?' <b class="mov-menos">−'+fmtMoney(p.sale)+'</b> por salir':'')
+    +(p.entra?(p.sale?' ·':'')+' <b class="mov-mas">+'+fmtMoney(p.entra)+'</b> por entrar':'')
+    +'<br>Cuando se entreguen quedará en <b>'+fmtMoney(saldo-p.sale+p.entra)+'</b>.</div>';
+}
+
+function cardCuenta(c){
+  var s=saldoCuenta(c.id,cuentasFecha);
+  var vivos=movsDeCuenta(c.id).filter(function(m){ return !m.anulado; });
+  var ult=vivos[vivos.length-1];
+  return '<div class="card cta-card" onclick="abrirCuenta(\''+c.id+'\')">'
+    +'<div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem">'
+    +'<div style="font-weight:700;font-size:1rem;min-width:0;overflow-wrap:anywhere">'+escPortal(c.nombre)+'</div>'
+    +'<div class="cta-saldo'+(s<0?' cta-neg':'')+'">'+fmtMoney(s)+'</div></div>'
+    +'<div class="mov-sub">'+(ult?'Último: '+fmtDate(ult.fecha)+' · '+escPortal(ult.concepto||TIPOS_MOV[ult.tipo]):'Sin movimientos todavía')
+    +(function(){ var p=pendientesDeCaja(c.id); return p.n?'<br>⏳ '+p.n+' envío(s) sin entregar'+(p.sale?' · −'+fmtMoney(p.sale):'')+(p.entra?' · +'+fmtMoney(p.entra):''):''; })()
+    +'</div></div>';
+}
+
+function htmlDetalleCuenta(id){
+  var todas=id==='*', c=todas?null:cuentaPorId(id);
+  var movs=movsDeCuenta(id), saldo=0;
+  var filas=movs.map(function(m){ var e=todas?0:efectoMov(m,id); saldo=Math.round((saldo+e)*100)/100; return {m:m, e:e, saldo:saldo}; });
+  var meses={}; movs.forEach(function(m){ if(m.fecha) meses[String(m.fecha).slice(0,7)]=1; });
+  var listaMeses=Object.keys(meses).sort().reverse();
+  var vis=filas.filter(function(f){ return !cuentasMes || String(f.m.fecha||'').slice(0,7)===cuentasMes; }).reverse();
+  var h='<div class="sec-hdr"><button class="btn btn-out btn-sm" onclick="abrirCuenta(\'\')">← Cuentas</button>'
+    +(todas?'':'<button class="btn btn-out btn-sm" onclick="abrirCuentaForm(\''+id+'\')">✏️ Editar</button>')+'</div>';
+  if(todas){
+    h+='<div class="sec-ttl" style="margin-bottom:.75rem">Todos los movimientos</div>';
+  } else {
+    var s=saldoCuenta(id,'');
+    h+='<div class="card"><div style="font-size:.8rem;color:var(--g5)">'+escPortal(c.nombre)+(c.activa===false?' · archivada':'')+'</div>'
+      +'<div style="font-size:2rem;font-weight:700;margin:.15rem 0" class="'+(s<0?'cta-neg':'')+'">'+fmtMoney(s)+'</div>'
+      +(c.nota?'<div class="mov-sub">'+escPortal(c.nota)+'</div>':'')+htmlPendienteCaja(id,s)+'</div>';
+    if(c.activa!==false) h+='<div class="cta-btns">'
+      +'<button class="btn btn-ok" onclick="abrirMovForm(\''+id+'\',\'entrada\')">+ Entrada</button>'
+      +'<button class="btn btn-err" onclick="abrirMovForm(\''+id+'\',\'salida\')">− Salida</button>'
+      +'<button class="btn btn-out" onclick="abrirMovForm(\''+id+'\',\'transferencia\')">⇄ Transferir</button></div>';
+  }
+  if(listaMeses.length){
+    h+='<select class="finput" style="margin-bottom:.75rem" onchange="cuentasMes=this.value;renderCuentas()"><option value="">Todos los meses</option>'
+      +listaMeses.map(function(ym){ return '<option value="'+ym+'"'+(ym===cuentasMes?' selected':'')+'>'+nombreMes(ym)+'</option>'; }).join('')+'</select>';
+  }
+  if(!todas){
+    var entro=0, salio=0;
+    vis.forEach(function(f){ if(f.e>0) entro+=f.e; else salio-=f.e; });
+    h+='<div class="stats"><div class="stat"><div class="stat-val g s">'+fmtMoney(entro)+'</div><div class="stat-lbl">Entró'+(cuentasMes?' en '+nombreMes(cuentasMes):'')+'</div></div>'
+      +'<div class="stat"><div class="stat-val s cta-neg">'+fmtMoney(salio)+'</div><div class="stat-lbl">Salió'+(cuentasMes?' en '+nombreMes(cuentasMes):'')+'</div></div></div>';
+  }
+  if(!vis.length) return h+'<div class="empty">Sin movimientos'+(cuentasMes?' en '+nombreMes(cuentasMes):'')+'.</div>';
+  return h+'<div class="card" style="padding:.25rem 1rem">'+vis.map(function(f){ return filaMov(f,id,todas); }).join('')+'</div>';
+}
+
+function filaMov(f, id, todas){
+  var m=f.m, monto=Number(m.monto)||0, cls, signo, titulo=m.concepto||TIPOS_MOV[m.tipo]||'Movimiento';
+  if(m.tipo==='transferencia'){
+    if(todas){ cls='mov-neutro'; signo=''; }
+    else { cls=f.e>=0?'mov-mas':'mov-menos'; signo=f.e>=0?'+':'−'; }
+  } else if(sumaMov(m.tipo)){ cls='mov-mas'; signo='+'; }
+  else { cls='mov-menos'; signo='−'; }
+  var sub=[fmtDate(m.fecha), TIPOS_MOV[m.tipo]||m.tipo];
+  if(m.tipo==='transferencia') sub.push(escPortal(nombreCuenta(m.cuentaId))+' → '+escPortal(nombreCuenta(m.haciaId)));
+  else if(todas) sub.push(escPortal(nombreCuenta(m.cuentaId)));
+  if(m.envioId){
+    var op=db.envios.find(function(r){ return r.id===m.envioId; });
+    sub.push('📦 '+(op?escPortal(op.clienteCuba||op.cliente||'envío')+(op.opeNumero?' (#'+escPortal(op.opeNumero)+')':''):'envío borrado'));
+  }
+  if(m.creadoPor) sub.push('por '+escPortal(m.creadoPor));
+  if(m.anulado) sub.push('<b>anulado'+(m.anuladoPor&&m.anuladoPor!=='Si'?' por '+escPortal(m.anuladoPor):'')+'</b>');
+  return '<div class="mov'+(m.anulado?' anulado':'')+'">'
+    +'<div class="mov-main"><div class="mov-cpt">'+escPortal(titulo)+'</div><div class="mov-sub">'+sub.join(' · ')
+    +(m.anulado||m.envioId?'':' · <button class="mov-x" onclick="anularMov(\''+m.id+'\')">anular</button>')+'</div></div>'
+    +'<div class="mov-amt '+cls+'">'+signo+fmtMoney(monto)+(!todas&&!m.anulado?'<small>Saldo '+fmtMoney(f.saldo)+'</small>':'')+'</div></div>';
+}
+
+// --- formularios ---
+function abrirCuentaForm(id){
+  var c=id?cuentaPorId(id):null;
+  document.getElementById('cta-ttl').textContent=c?'Editar cuenta':'Nueva cuenta';
+  document.getElementById('cta-id').value=c?c.id:'';
+  document.getElementById('cta-nombre').value=c?c.nombre:'';
+  document.getElementById('cta-nota').value=c?(c.nota||''):'';
+  document.getElementById('cta-activa').checked=!c||c.activa!==false;
+  document.getElementById('cta-activa-box').style.display=c?'flex':'none';
+  openModal('modal-cuenta');
+  setTimeout(function(){ document.getElementById('cta-nombre').focus(); },50);
+}
+
+function guardarCuentaForm(){
+  var id=document.getElementById('cta-id').value;
+  var nombre=document.getElementById('cta-nombre').value.trim().replace(/\s+/g,' ');
+  if(!nombre){ alert('Escribe el nombre de la cuenta.'); return; }
+  var repetida=cuentasDB().cuentas.find(function(c){ return c.id!==id && String(c.nombre).toLowerCase()===nombre.toLowerCase(); });
+  if(repetida){ alert('Ya hay una cuenta que se llama '+repetida.nombre+'.'); return; }
+  var ya=id?cuentaPorId(id):null;
+  var c=Object.assign({}, ya||{id:uid(), creado:ahoraIso(), creadoPor:currentUser()}, {
+    nombre:nombre, nota:document.getElementById('cta-nota').value.trim(),
+    activa:ya?document.getElementById('cta-activa').checked:true
+  });
+  guardarCuentaLocal(c);
+  closeModal('modal-cuenta');
+  if(!ya) cuentaAbierta=c.id;
+  renderCuentas(); renderEnvios();
+}
+
+function abrirMovForm(cuentaId, tipo){
+  var c=cuentaPorId(cuentaId); if(!c) return;
+  var otras=cuentasActivas().filter(function(x){ return x.id!==cuentaId; });
+  if(tipo==='transferencia' && !otras.length){ alert('Para transferir hace falta otra cuenta activa. Créala con + Cuenta.'); return; }
+  document.getElementById('movc-ttl').textContent=(tipo==='entrada'?'Entrada a ':tipo==='salida'?'Salida de ':'Transferir desde ')+c.nombre;
+  document.getElementById('movc-tipo').value=tipo;
+  document.getElementById('movc-cuenta').value=cuentaId;
+  document.getElementById('movc-monto').value='';
+  document.getElementById('movc-concepto').value='';
+  document.getElementById('movc-fecha').value=today();
+  document.getElementById('movc-hacia-box').style.display=tipo==='transferencia'?'block':'none';
+  document.getElementById('movc-hacia').innerHTML=otras.map(function(x){ return '<option value="'+x.id+'">'+escPortal(x.nombre)+'</option>'; }).join('');
+  openModal('modal-movc');
+  setTimeout(function(){ document.getElementById('movc-monto').focus(); },50);
+}
+
+function guardarMovForm(){
+  var tipo=document.getElementById('movc-tipo').value, cuentaId=document.getElementById('movc-cuenta').value;
+  var monto=Math.round((parseFloat(document.getElementById('movc-monto').value)||0)*100)/100;
+  var fecha=document.getElementById('movc-fecha').value||today();
+  if(!(monto>0)){ alert('Escribe un monto mayor que 0.'); return; }
+  var m={id:uid(), cuentaId:cuentaId, tipo:tipo, monto:monto, fecha:fecha,
+         concepto:document.getElementById('movc-concepto').value.trim(),
+         creadoPor:currentUser(), creado:ahoraIso()};
+  if(tipo==='transferencia'){
+    m.haciaId=document.getElementById('movc-hacia').value;
+    if(!m.haciaId||m.haciaId===cuentaId){ alert('Elige a qué cuenta va el dinero.'); return; }
+    if(!m.concepto) m.concepto='Transferencia a '+nombreCuenta(m.haciaId);
+  }
+  if(tipo!=='entrada'){
+    var queda=Math.round((saldoCuenta(cuentaId,'')-monto)*100)/100;
+    if(queda<0 && !confirm(nombreCuenta(cuentaId)+' quedará en negativo ('+fmtMoney(queda)+'). ¿Guardar igual?')) return;
+  }
+  guardarMovLocal(m);
+  closeModal('modal-movc');
+  renderCuentas();
+}
+
+function anularMov(id){
+  var m=movPorId(id); if(!m||m.anulado) return;
+  if(!confirm('¿Anular "'+(m.concepto||TIPOS_MOV[m.tipo])+'" de '+fmtMoney(m.monto)+'?\n\nDeja de contar en el saldo, pero queda en el historial.')) return;
+  m.anulado=true; m.anuladoPor=currentUser()||'Si';
+  guardarMovLocal(m);
+  renderCuentas(); renderEnvios();
+}
+
+// --- envios entregados: de que cuenta salio el dinero ---
+/** Primer dia con cuentas: las entregas de antes no se preguntan. */
+function inicioCuentas(){
+  var f=cuentasDB().cuentas.map(function(c){ return String(c.creado||'').slice(0,10); }).filter(String).sort();
+  return f[0]||'';
+}
+
+function preguntarCuentaEntrega(envioId){
+  var r=db.envios.find(function(x){ return x.id===envioId; }); if(!r) return;
+  var act=cuentasActivas();
+  if(!act.length || movsDeEnvio(envioId).length) return;
+  var monto=Number(r.entrega||(esCubaAEua(r)?0:r.depositar))||0, mens=Number(r.costoMens)||0;
+  if(!(monto>0) && !(mens>0)) return;
+  window._pagoEnvio=envioId;
+  document.getElementById('pagoent-ttl').textContent=esCubaAEua(r)?'¿A qué caja entró el dinero?':'¿De qué caja salió el dinero?';
+  document.getElementById('pagoent-info').innerHTML=(esCubaAEua(r)?'Recibido de <b>':'Entrega a <b>')+escPortal(r.clienteCuba||r.cliente||'—')+'</b>: <b>'+fmtMoney(monto)+'</b>'
+    +'<div style="font-size:.78rem;color:var(--g5)">'+(esCubaAEua(r)?'Suma':'Resta')+' en la caja que elijas. La próxima vez elígela en el formulario del envío y se anota sola.</div>';
+  document.getElementById('pagoent-mens-box').style.display=mens>0?'flex':'none';
+  document.getElementById('pagoent-mens').checked=mens>0;
+  document.getElementById('pagoent-mens-monto').textContent=fmtMoney(mens);
+  document.getElementById('pagoent-cuentas').innerHTML=act.map(function(c){
+    return '<button class="btn btn-out" style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;width:100%" onclick="pagarEntregaDesde(\''+c.id+'\')">'
+      +'<span>'+escPortal(c.nombre)+'</span>'+(esInvitado()?'':'<span style="color:var(--g5);font-weight:500">'+fmtMoney(saldoCuenta(c.id,''))+'</span>')+'</button>';
+  }).join('');
+  openModal('modal-pagoent');
+}
+
+function pagarEntregaDesde(cuentaId){
+  var r=db.envios.find(function(x){ return x.id===window._pagoEnvio; });
+  closeModal('modal-pagoent');
+  if(!r||movsDeEnvio(r.id).length) return;
+  // Se le pone la caja al envio (y sube a la hoja) y la caja se mueve sola.
+  r.cuentaId=cuentaId;
+  r.mensDeCaja=document.getElementById('pagoent-mens').checked;
+  r.cambiadoPor=currentUser();
+  saveDB(); marcarPendiente(r.id); empujarPendientes();
+  sincronizarCajaEnvio(r);
+  renderEnvios(); renderCuentasSiVisible();
+}
+
+/**
+ * Lo que un envio debe tener anotado en su caja. Solo cuando esta Entregado:
+ *   EeUu -> Cuba: Remesa (resta lo entregado en Cuba).
+ *   Cuba -> EeUu: Recibido (suma lo que el cliente dio en Cuba).
+ *   + Mensajeria (resta), si sale de la caja.
+ */
+function movsEsperadosEnvio(r){
+  if(!r||!r.cuentaId||r.estado!=='entregada'||!cuentaPorId(r.cuentaId)) return [];
+  var quien=r.clienteCuba||r.cliente||'', out=[];
+  var monto=Number(r.entrega)||0, mens=Number(r.costoMens)||0;
+  if(esCubaAEua(r)){ if(monto>0) out.push({parte:'p', tipo:'recibido', monto:monto, concepto:'Recibido de '+quien+' (Cuba → EeUu)'}); }
+  else { monto=monto||Number(r.depositar)||0; if(monto>0) out.push({parte:'p', tipo:'remesa', monto:monto, concepto:'Remesa a '+quien}); }
+  if(r.mensDeCaja!==false && mens>0) out.push({parte:'m', tipo:'mensajeria', monto:mens, concepto:'Mensajería de '+quien});
+  return out;
+}
+
+/**
+ * Deja la caja de un envio como debe estar. Los movimientos de un envio
+ * tienen un ID fijo (env-<id>-p / -m): aunque dos celulares lo hagan a la
+ * vez, nunca se duplican. Lo que ya no corresponde (envio cancelado, vuelto
+ * a pendiente, sin caja, borrado...) se anula.
+ */
+function sincronizarCajaEnvio(r){
+  if(!r||!r.id) return;
+  cuentasDB();
+  var esperados={}, cambio=false;
+  movsEsperadosEnvio(r).forEach(function(e){ esperados['env-'+r.id+'-'+e.parte]=e; });
+  db.movCuentas.filter(function(m){ return m.envioId===r.id; }).forEach(function(m){
+    var e=esperados[m.id];
+    if(e){
+      delete esperados[m.id];
+      if(m.anulado || m.cuentaId!==r.cuentaId || m.tipo!==e.tipo || Number(m.monto)!==e.monto || m.concepto!==e.concepto){
+        m.anulado=false; m.anuladoPor=''; m.cuentaId=r.cuentaId; m.tipo=e.tipo; m.monto=e.monto; m.concepto=e.concepto;
+        guardarMovLocal(m,true); cambio=true;
+      }
+    } else if(!m.anulado){
+      m.anulado=true; m.anuladoPor=currentUser()||'Si';
+      guardarMovLocal(m,true); cambio=true;
+    }
+  });
+  Object.keys(esperados).forEach(function(id){
+    var e=esperados[id];
+    guardarMovLocal({id:id, cuentaId:r.cuentaId, tipo:e.tipo, monto:e.monto, concepto:e.concepto, fecha:today(),
+                     envioId:r.id, creadoPor:currentUser(), creado:ahoraIso()}, true);
+    cambio=true;
+  });
+  if(cambio){ empujarCuentas(); renderCuentasSiVisible(); }
+}
+
+/** Envios con caja que todavia no se entregan: lo que va a salir o entrar. */
+function pendientesDeCaja(cuentaId){
+  var sale=0, entra=0, n=0;
+  db.envios.forEach(function(r){
+    if(r.cuentaId!==cuentaId || ['entregada','cancelada','devuelta'].indexOf(r.estado)>=0) return;
+    if(movsDeEnvio(r.id).length) return; // ya se entrego desde otro celular: ya esta en la caja
+    var m=Object.assign({},r,{estado:'entregada'});
+    movsEsperadosEnvio(m).forEach(function(e){ if(sumaMov(e.tipo)) entra+=e.monto; else sale+=e.monto; });
+    n++;
+  });
+  return {sale:Math.round(sale*100)/100, entra:Math.round(entra*100)/100, n:n};
+}
+
+// --- formulario del envio: elegir la caja ---
+function llenarCajasOp(cuentaId, mensDeCaja){
+  var box=document.getElementById('op-caja-box'), sel=document.getElementById('op-caja');
+  var act=cuentasActivas();
+  if(cuentaId && !act.some(function(c){ return c.id===cuentaId; }) && cuentaPorId(cuentaId)) act=act.concat([cuentaPorId(cuentaId)]);
+  box.style.display=(act.length||cuentaId)?'block':'none';
+  sel.innerHTML='<option value="">— Sin caja —</option>'+act.map(function(c){ return '<option value="'+c.id+'">'+escPortal(c.nombre)+'</option>'; }).join('');
+  sel.value=cuentaId||'';
+  document.getElementById('op-caja-mens').checked=mensDeCaja!==false;
+  ayudaCajaOp();
+}
+
+function ayudaCajaOp(){
+  var id=document.getElementById('op-caja').value, ayuda=document.getElementById('op-caja-ayuda');
+  document.getElementById('op-caja-mens-box').style.display=id?'flex':'none';
+  if(!id){ ayuda.textContent='Elige de qué caja sale o a cuál entra el dinero de este envío.'; return; }
+  var n=escPortal(nombreCuenta(id));
+  var mens=document.getElementById('op-caja-mens').checked?' y la mensajería':'';
+  ayuda.innerHTML=document.getElementById('op-tipo').value===TIPO_CUBA_EUA
+    ?'Cuba → EeUu: al marcarlo <b>Entregado</b>, lo que da el cliente en Cuba <b style="color:var(--ok)">suma</b> a '+n+(mens?' (y la mensajería resta)':'')+'.'
+    :'EeUu → Cuba: al marcarlo <b>Entregado</b>, la entrega'+mens+' <b style="color:var(--err)">resta</b> de '+n+'.';
+}
+
+/** Linea en la tarjeta del envio: de que cuenta salio, o boton para decirlo. */
+function htmlCuentaEnvio(r){
+  if(r.cuentaId && r.estado!=='entregada'){
+    var signo=esCubaAEua(r)?'suma a':'resta de';
+    return '<br><span style="font-size:.75rem;color:var(--g5)">💼 Caja: '+escPortal(nombreCuenta(r.cuentaId))+' · al entregarse '+signo+' la caja</span>';
+  }
+  if(r.estado!=='entregada') return '';
+  var ms=movsDeEnvio(r.id);
+  if(ms.length){
+    var nombres=[]; ms.forEach(function(m){ var n=nombreCuenta(m.cuentaId); if(nombres.indexOf(n)<0) nombres.push(n); });
+    return '<br><span style="font-size:.75rem;color:var(--g5)">💼 '+(esCubaAEua(r)?'Entró en ':'Salió de ')+escPortal(nombres.join(', '))+'</span>';
+  }
+  if(r.cuentaId) return '<br><span style="font-size:.75rem;color:var(--g5)">💼 Caja: '+escPortal(nombreCuenta(r.cuentaId))+'</span>';
+  var ini=inicioCuentas();
+  if(!ini || !cuentasActivas().length || String(r.fecha||fechaOperacion(r))<ini) return '';
+  return '<br><button class="btn btn-out btn-sm" style="margin-top:.35rem" onclick="preguntarCuentaEntrega(\''+r.id+'\')">💼 '+(esCubaAEua(r)?'¿A qué caja entró?':'¿De qué caja salió?')+'</button>';
 }
 
 // ══ DASHBOARD ══
@@ -3492,7 +4035,7 @@ function saveGsUrl(){
   alert('URL guardada correctamente.');
 }
 
-var APP_VERSION='v44 · 2026-11-27';
+var APP_VERSION='v45 · 2026-12-03';
 
 function pintarVersion(){
   var d=document.getElementById('app-version');
@@ -3783,6 +4326,7 @@ function mezclarOperacionesRemotas(lista){
       if(r.notas) local.notas=r.notas;
       if(r.creadoPor) local.creadoPor=r.creadoPor;
       if(r.cambiadoPor) local.cambiadoPor=r.cambiadoPor;
+      if(r.cuentaId!==undefined && (db.pendientes||[]).indexOf(r.id)===-1){ local.cuentaId=r.cuentaId; local.mensDeCaja=r.mensDeCaja!==false; }
     } else {
       db.envios.push(r);
       porId[r.id]=r;
@@ -3860,7 +4404,8 @@ function empujarPendientes(){
     var r=porId[id];
     if(!r){ fantasmas.push(id); return; } // se borro localmente: ya no hay nada que subir
     var m=db.mensajeros.find(function(x){ return x.id===r.mensajero; });
-    envios.push(Object.assign({},r,{mensajeroNombre:m?m.nombre:''}));
+    envios.push(Object.assign({},r,{mensajeroNombre:m?m.nombre:'', cuentaId:r.cuentaId||'',
+      cuentaNombre:r.cuentaId?nombreCuenta(r.cuentaId):'', mensDeCaja:r.mensDeCaja!==false}));
   });
   if(fantasmas.length) quitarPendientes(fantasmas);
   if(!envios.length) return Promise.resolve();
@@ -3919,6 +4464,8 @@ function handleImport(e){
       var imp=JSON.parse(ev.target.result);
       if(!imp.envios&&!imp.mensajeros){ alert('Archivo inválido.'); return; }
       if(!confirm('¿Importar datos? Esto reemplazará los datos actuales.')) return;
+      // Una copia vieja (sin cuentas) no debe borrar las cuentas de este celular.
+      if(!imp.cuentas && db.cuentas){ imp.cuentas=db.cuentas; imp.movCuentas=db.movCuentas||[]; imp.pendCuentas=db.pendCuentas||[]; }
       db=imp; if(!db.clientes) db.clientes=[];
       saveDB(); renderAll();
       alert('✅ Datos importados correctamente.');
@@ -3929,7 +4476,7 @@ function handleImport(e){
 
 function buildScriptText(){
   var s=`/**
- * MI NEGOCIO - Backend Apps Script  ·  version 5.2
+ * MI NEGOCIO - Backend Apps Script  ·  version 5.3
  * Libro "Contabilidad_Remesas"
  *
  * ADAPTADO A LO QUE LA APP ENVIA DE VERDAD:
@@ -3974,6 +4521,7 @@ var OP = {
   mensajero: 12, pagado: 13, estado: 14, revRafael: 15, revDaniela: 16,
   refBanco: 18, nota: 20, idApp: 21,
   creadoPor: 22, cambiadoPor: 23,   // V y W: usuario de la app que la creo / la cambio por ultima vez
+  caja: 24, cajaId: 25, cajaMens: 26, // X, Y, Z: cuenta (caja) del envio y si la mensajeria sale de ella
   formulas: [1, 10, 11, 17, 19]   // OpeNumero, Ganancia, AcumMens, Estado Revision, Periodo
 };
 
@@ -4011,7 +4559,7 @@ function manejar(e) {
 
     switch (accion) {
       case 'ping':
-        return json({ ok: true, message: 'Script activo', version: '5.2',
+        return json({ ok: true, message: 'Script activo', version: '5.3',
                       recibioPost: !!(e && e.postData && e.postData.contents),
                       metodo: (e && e.postData) ? 'POST' : 'GET' });
 
@@ -4073,6 +4621,10 @@ function manejar(e) {
       case 'appGestionUsuario':   return json(appGestionUsuario(datos));
       case 'appCambiarMiClave':   return json(appCambiarMiClave(datos));
       case 'appYo':               return json(appYo(datos));
+
+      // --- cuentas (fondos de cada persona) ---
+      case 'getCuentas':          return json(leerCuentas());
+      case 'saveCuentas':         return json(guardarCuentas(datos));
 
       // --- notificaciones push (ntfy) ---
       case 'probarNtfy':
@@ -4249,7 +4801,7 @@ function getClientes() {
 function getOperaciones() {
   var sh = hoja(OP.hoja);
   var n = OP.ultima - OP.primera + 1;
-  var v = sh.getRange(OP.primera, 1, n, OP.cambiadoPor).getDisplayValues();
+  var v = sh.getRange(OP.primera, 1, n, OP.cajaMens).getDisplayValues();
   var out = [];
   for (var i = 0; i < n; i++) {
     var fila = v[i];
@@ -4281,7 +4833,10 @@ function getOperaciones() {
       municipio: nota.municipio,
       notas: nota.texto,
       creadoPor: fila[OP.creadoPor - 1] || '',
-      cambiadoPor: fila[OP.cambiadoPor - 1] || ''
+      cambiadoPor: fila[OP.cambiadoPor - 1] || '',
+      cuentaId: String(fila[OP.cajaId - 1] || '').trim(),
+      cuentaNombre: fila[OP.caja - 1] || '',
+      mensDeCaja: String(fila[OP.cajaMens - 1] || '').trim().toLowerCase() !== 'no'
     });
   }
   return out;
@@ -4684,6 +5239,15 @@ function escribirAutoresOperacion(sh, fila, e) {
   }
   if (e.creadoPor) sh.getRange(fila, OP.creadoPor).setValue(String(e.creadoPor));
   if (e.cambiadoPor) sh.getRange(fila, OP.cambiadoPor).setValue(String(e.cambiadoPor));
+  // Caja (cuenta) del envio: solo la manda la app v45 o mas nueva.
+  if (e.cuentaId !== undefined) {
+    var encC = sh.getRange(OP.primera - 1, OP.caja, 1, 3).getValues()[0];
+    if (!String(encC[0] || '')) sh.getRange(OP.primera - 1, OP.caja, 1, 3).setValues([['Caja', 'Caja ID', 'Mensajeria de la caja']]);
+    var r = sh.getRange(fila, OP.caja, 1, 3);
+    r.setNumberFormat('@');
+    r.setValues([[e.cuentaId ? String(e.cuentaNombre || '') : '', String(e.cuentaId || ''),
+                  e.cuentaId ? (e.mensDeCaja === false ? 'No' : 'Si') : '']]);
+  }
 }
 
 function sincronizarAdelantos(pagos) {
@@ -6063,6 +6627,159 @@ function appCambiarMiClave(d) {
   yo.sal = Utilities.getUuid(); yo.huella = huellaClave(yo.sal, nueva);
   escribirUsuarioApp(leerUsuariosApp().sh, yo.fila, yo);
   return { ok: true };
+}
+
+// ============================================================
+// CUENTAS: el dinero que tiene cada persona para operar (v5.3)
+// ------------------------------------------------------------
+// Como la hoja "Inventario de efectivo", pero hecha por la app:
+//   Cuentas              -> una fila por persona/fondo, con su saldo.
+//   Cuentas_Movimientos  -> una fila por movimiento: Entrada, Salida,
+//                           Remesa (envio EeUu -> Cuba, resta), Recibido
+//                           (envio Cuba -> EeUu, suma), Mensajeria o
+//                           Transferencia (sale de "Cuenta" y entra en "Hacia").
+//   Operaciones X, Y, Z  -> la caja de cada envio. Al marcarlo Entregado la
+//                           app anota sola su Remesa/Recibido y su Mensajeria.
+// Nada se borra: un movimiento equivocado se ANULA (columna Anulado) y deja
+// de contar en el saldo. La app guarda primero en el telefono (funciona sin
+// internet) y luego manda aqui; si dos telefonos cambian lo mismo, gana el
+// cambio mas reciente (columna Modificado).
+// ============================================================
+
+var ENC_CUENTAS = ['ID', 'Nombre', 'Nota', 'Activa', 'Saldo', 'Creado por', 'Creado', 'Modificado'];
+var ENC_MOV_CUENTAS = ['ID', 'Fecha', 'Cuenta', 'Tipo', 'Entra', 'Sale', 'Hacia', 'Concepto', 'Envio',
+                       'Creado por', 'Anulado', 'Cuenta ID', 'Hacia ID', 'Creado', 'Modificado'];
+var TIPOS_MOV_CUENTA = { entrada: 'Entrada', salida: 'Salida', remesa: 'Remesa', recibido: 'Recibido',
+                         mensajeria: 'Mensajeria', transferencia: 'Transferencia' };
+
+/** Entrada a mano o Recibido (envio Cuba -> EeUu): suman. El resto resta. */
+function suma(tipo) { return tipo === 'entrada' || tipo === 'recibido'; }
+
+function tipoMovCuenta(t) {
+  var x = normalizarTexto(t).replace(/[^a-z]/g, '');
+  return TIPOS_MOV_CUENTA[x] ? x : 'salida';
+}
+
+/** Lo que entra (+) o sale (-) de una cuenta con un movimiento. */
+function efectoMovCuenta(m, cuentaId) {
+  if (m.anulado) return 0;
+  var monto = Number(m.monto) || 0;
+  if (m.tipo === 'transferencia') {
+    if (m.cuentaId === cuentaId) return -monto;
+    if (m.haciaId === cuentaId) return monto;
+    return 0;
+  }
+  if (m.cuentaId !== cuentaId) return 0;
+  return suma(m.tipo) ? monto : -monto;
+}
+
+function filasCuentas() {
+  var sh = hojaPortal('Cuentas', ENC_CUENTAS);
+  var v = sh.getDataRange().getValues(), lista = [];
+  for (var i = 1; i < v.length; i++) {
+    var id = String(v[i][0] || '').trim();
+    if (!id) continue;
+    lista.push({ fila: i + 1, id: id, nombre: String(v[i][1] || ''), nota: String(v[i][2] || ''),
+                 activa: String(v[i][3]).toLowerCase() !== 'no' && v[i][3] !== false,
+                 creadoPor: String(v[i][5] || ''), creado: String(v[i][6] || ''), mod: String(v[i][7] || '') });
+  }
+  return { sh: sh, lista: lista };
+}
+
+function filasMovCuentas() {
+  var sh = hojaPortal('Cuentas_Movimientos', ENC_MOV_CUENTAS);
+  var v = sh.getDataRange().getValues(), lista = [];
+  for (var i = 1; i < v.length; i++) {
+    var id = String(v[i][0] || '').trim();
+    if (!id) continue;
+    var tipo = tipoMovCuenta(v[i][3]);
+    var entra = Number(v[i][4]) || 0, sale = Number(v[i][5]) || 0;
+    lista.push({ fila: i + 1, id: id, fecha: portalFechaIso(v[i][1]), tipo: tipo,
+                 monto: suma(tipo) ? entra : sale,
+                 concepto: String(v[i][7] || ''), envioId: String(v[i][8] || ''),
+                 creadoPor: String(v[i][9] || ''), anulado: String(v[i][10] || '').trim() !== '',
+                 anuladoPor: String(v[i][10] || ''),
+                 cuentaId: String(v[i][11] || ''), haciaId: String(v[i][12] || ''),
+                 creado: String(v[i][13] || ''), mod: String(v[i][14] || '') });
+  }
+  return { sh: sh, lista: lista };
+}
+
+function leerCuentas() {
+  var c = filasCuentas().lista, m = filasMovCuentas().lista;
+  c.forEach(function (x) { delete x.fila; });
+  m.forEach(function (x) { delete x.fila; });
+  return { ok: true, cuentas: c, movs: m };
+}
+
+/**
+ * d.cuentas y d.movs: lo nuevo o cambiado en el telefono. Se escribe por ID
+ * (nunca se duplica) y solo si es igual o mas reciente que lo de la hoja.
+ * Despues se recalcula la columna Saldo de cada cuenta.
+ */
+function guardarCuentas(d) {
+  var lock = null;
+  try { lock = LockService.getScriptLock(); lock.waitLock(20000); } catch (e) { lock = null; }
+  try {
+    var cs = filasCuentas(), ms = filasMovCuentas();
+    var porIdC = {}, porIdM = {}, nombres = {};
+    cs.lista.forEach(function (x) { porIdC[x.id] = x; nombres[x.id] = x.nombre; });
+    ms.lista.forEach(function (x) { porIdM[x.id] = x; });
+    var guardadas = [];
+
+    (d.cuentas || []).forEach(function (c) {
+      var id = String(c.id || '').trim();
+      if (!id) return;
+      var nombre = String(c.nombre || '').trim();
+      if (!nombre) return;
+      nombres[id] = nombre;
+      var ya = porIdC[id];
+      if (ya && String(ya.mod) > String(c.mod || '')) { guardadas.push('c:' + id); return; }
+      var fila = ya ? ya.fila : cs.sh.getLastRow() + 1;
+      var r = cs.sh.getRange(fila, 1, 1, 8);
+      r.setNumberFormat('@');
+      r.setValues([[id, nombre, String(c.nota || ''), c.activa === false ? 'No' : 'Si', '',
+                    String(c.creadoPor || ''), String(c.creado || ''), String(c.mod || '')]]);
+      var nueva = { fila: fila, id: id, nombre: nombre, activa: c.activa !== false, mod: String(c.mod || '') };
+      if (!ya) cs.lista.push(nueva);
+      porIdC[id] = nueva;
+      guardadas.push('c:' + id);
+    });
+
+    (d.movs || []).forEach(function (m) {
+      var id = String(m.id || '').trim();
+      var monto = Math.abs(Number(m.monto) || 0);
+      if (!id || !m.cuentaId || !(monto > 0)) return;
+      var ya = porIdM[id];
+      if (ya && String(ya.mod) > String(m.mod || '')) { guardadas.push('m:' + id); return; }
+      var tipo = tipoMovCuenta(m.tipo);
+      var fila = ya ? ya.fila : ms.sh.getLastRow() + 1;
+      var r = ms.sh.getRange(fila, 1, 1, 15);
+      r.setNumberFormat('@');
+      r.setValues([[id, String(m.fecha || ''), nombres[m.cuentaId] || m.cuentaId, TIPOS_MOV_CUENTA[tipo],
+                    suma(tipo) ? monto : '', suma(tipo) ? '' : monto,
+                    tipo === 'transferencia' ? (nombres[m.haciaId] || m.haciaId || '') : '',
+                    String(m.concepto || ''), String(m.envioId || ''), String(m.creadoPor || ''),
+                    m.anulado ? (String(m.anuladoPor || '') || 'Si') : '',
+                    String(m.cuentaId), tipo === 'transferencia' ? String(m.haciaId || '') : '',
+                    String(m.creado || ''), String(m.mod || '')]]);
+      ms.sh.getRange(fila, 5, 1, 2).setNumberFormat('#,##0.00');
+      var nuevo = { fila: fila, id: id, tipo: tipo, monto: monto, cuentaId: String(m.cuentaId),
+                    haciaId: String(m.haciaId || ''), anulado: !!m.anulado, mod: String(m.mod || '') };
+      if (ya) ms.lista[ms.lista.indexOf(ya)] = nuevo; else ms.lista.push(nuevo);
+      porIdM[id] = nuevo;
+      guardadas.push('m:' + id);
+    });
+
+    cs.lista.forEach(function (c) {
+      var saldo = 0;
+      ms.lista.forEach(function (m) { saldo += efectoMovCuenta(m, c.id); });
+      cs.sh.getRange(c.fila, 5).setNumberFormat('#,##0.00').setValue(Math.round(saldo * 100) / 100);
+    });
+    return { ok: true, guardadas: guardadas };
+  } finally {
+    if (lock) try { lock.releaseLock(); } catch (e) {}
+  }
 }`;
   document.getElementById('script-txt').value=s;
 }
