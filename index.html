@@ -105,6 +105,69 @@ textarea.finput{font-family:inherit;line-height:1.45}
 .cie-dif span{font-size:.8rem;color:var(--g6)}
 .cie-dif b{font-size:1.1rem;text-align:right}
 .cie-dif small{grid-column:1/-1;font-size:.72rem;color:var(--g5)}
+.aud-filtros{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:.6rem}
+.aud-fechas{display:flex;gap:.4rem;align-items:center;font-size:.8rem;color:var(--g5);flex:1 1 15rem;min-width:0}
+.aud-fechas .finput{flex:1 1 0;min-width:0;width:auto;padding:.35rem .4rem}
+.aud-filtros2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem;margin-bottom:.4rem}
+.aud-filtros2>*{min-width:0}
+.aud-filtros2 #aud-q{grid-column:1/-1}
+.aud-item{background:#fff;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:.7rem .8rem;margin-bottom:.6rem;font-size:.82rem}
+.aud-top{display:flex;justify-content:space-between;gap:.5rem}
+.aud-t{color:var(--g5);white-space:nowrap;font-variant-numeric:tabular-nums}
+.aud-reg{font-weight:600;color:var(--g9);margin:.2rem 0;overflow-wrap:anywhere}
+.aud-quien{color:var(--g6);font-size:.78rem}
+.aud-nov{background:var(--warn-bg);color:var(--warn);border-radius:6px;padding:0 .35rem;font-size:.7rem}
+.aud-tbl{width:100%;border-collapse:collapse;margin-top:.45rem;font-size:.76rem;table-layout:fixed}
+.aud-tbl th{text-align:left;color:var(--g5);font-weight:600;padding:.2rem .3rem;border-bottom:1px solid var(--g2)}
+.aud-tbl td{padding:.25rem .3rem;border-bottom:1px solid var(--g1);overflow-wrap:anywhere;vertical-align:top}
+.aud-tbl td.a{color:var(--err)}.aud-tbl td.d{color:var(--ok)}
+.aud-tbl i{color:var(--g4)}
+.content:has(#sec-organizacion.active){max-width:1100px}
+.kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:.7rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.5rem;-webkit-overflow-scrolling:touch}
+.kcol{background:var(--g1);border-radius:12px;padding:.6rem;scroll-snap-align:start;min-height:160px;align-self:start}
+.kcol.sobre{outline:2px dashed var(--pri);outline-offset:-2px}
+.kcol-hdr{display:flex;justify-content:space-between;align-items:center;gap:.4rem;font-weight:700;font-size:.82rem;color:var(--g7);margin-bottom:.2rem}
+.kcol-hdr b{background:#fff;border-radius:10px;padding:0 .45rem;font-size:.75rem;color:var(--g6)}
+.kcol-sub{font-size:.72rem;color:var(--g5);margin-bottom:.45rem}
+.kcol-vacia{font-size:.78rem;color:var(--g4);text-align:center;padding:1.2rem 0}
+.kcard{background:#fff;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.12);padding:.55rem .65rem;margin-top:.5rem;font-size:.8rem;cursor:grab}
+.kc-top{display:flex;align-items:center;gap:.45rem;color:var(--g5);font-size:.75rem}
+.kc-top b{color:var(--g8)}
+.kc-tools{margin-left:auto;white-space:nowrap}
+.kc-l{display:grid;grid-template-columns:auto 1fr auto;gap:.4rem;align-items:baseline;margin-top:.25rem}
+.kc-l span{font-size:.68rem;color:var(--g5);text-transform:uppercase;letter-spacing:.03em}
+.kc-l b{overflow-wrap:anywhere;color:var(--g9)}
+.kc-l em{font-style:normal;font-weight:700;color:var(--pri);white-space:nowrap}
+.kc-dir,.kc-by{font-size:.72rem;color:var(--g5);margin-top:.25rem;overflow-wrap:anywhere}
+.kc-obs{font-size:.75rem;color:var(--g7);background:var(--g0);border-radius:6px;padding:.25rem .4rem;margin-top:.35rem;cursor:pointer;overflow-wrap:anywhere}
+.kc-acc{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-top:.5rem}
+.kc-mini{border:1px solid var(--g3);background:#fff;border-radius:8px;padding:.2rem .55rem;font-size:.85rem;cursor:pointer;color:var(--g6)}
+.kc-sub-txt{font-size:.72rem;color:var(--g5)}
+@media (max-width:759px){.kanban{grid-auto-columns:88%}}
+.dia-caja{padding:.45rem 0;border-bottom:1px solid var(--g1)}
+.dia-caja.total{border-bottom:none;border-top:2px solid var(--g2);margin-top:.2rem}
+.dc-top{display:flex;justify-content:space-between;gap:.6rem;font-size:.88rem;color:var(--g9)}
+.dc-top b:first-child{overflow-wrap:anywhere;min-width:0}
+.dc-top span{white-space:nowrap}
+.dc-top small{color:var(--g5);font-size:.7rem}
+.dc-sub{font-size:.74rem;color:var(--g5);margin-top:.1rem;line-height:1.45}
+.dia-det{margin-top:.6rem;font-size:.8rem}
+.dia-det summary{cursor:pointer;color:var(--pri);font-weight:600}
+.dia-mov{display:flex;justify-content:space-between;gap:.6rem;padding:.35rem 0;border-bottom:1px solid var(--g1);font-size:.8rem}
+.dia-mov span{color:var(--g7);overflow-wrap:anywhere;min-width:0}
+.dia-mov b{white-space:nowrap}
+.dia-mov small{font-weight:400;color:var(--g5)}
+.dia-cie{margin-top:.6rem;font-size:.8rem;color:var(--g7);line-height:1.6}
+.dia-org{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;text-align:center}
+.dia-org b{display:block;font-size:1.25rem;color:var(--pri)}
+.dia-org span{font-size:.68rem;color:var(--g5);line-height:1.2;display:block}
+.dia-ev{display:grid;grid-template-columns:2.8rem 1fr;gap:.4rem;padding:.4rem 0;border-bottom:1px solid var(--g1);font-size:.8rem;line-height:1.4}
+.dia-ev:last-child{border-bottom:none}
+.dia-h{color:var(--g5);font-variant-numeric:tabular-nums}
+.dia-ev small{color:var(--g5)}
+.dia-ev span:last-child{overflow-wrap:anywhere;min-width:0}
+.ent-mens{flex-wrap:wrap;margin-top:-.25rem}
+.ent-resumen{font-size:.78rem;color:var(--g5);margin:-.2rem 0 .6rem}
 .cie-ult{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.75rem 1rem}
 .cta-card{cursor:pointer}
 .cta-saldo{font-size:1.3rem;font-weight:700;color:var(--g9);white-space:nowrap}
@@ -409,13 +472,12 @@ table.tbl{border-collapse:collapse;font-size:.72rem;white-space:nowrap;width:100
       <div class="sec-hdr">
         <div class="sec-ttl">Organización</div>
         <div class="sec-tools">
-          <button class="icon-btn" title="Resumen por persona a entregar" onclick="abrirResumenOrg('money')">💰</button>
-          <button class="icon-btn" id="org-btn-captura" title="Resumen de capturas" onclick="abrirResumenOrg('captura')">📋</button>
-          <button class="icon-btn" id="org-btn-confirm" title="Resumen de confirmaciones" onclick="abrirResumenOrg('confirm')">✅</button>
+          <button class="icon-btn" title="Resumen por persona a entregar" onclick="abrirResumenOrg()">💰</button>
+          <button class="icon-btn" title="Actualizar (ver lo que anotaron los demás)" onclick="cargarCuentasScript()">↻</button>
           <button class="btn btn-ok btn-sm" onclick="toggleOrgAdd()" id="org-btn-nuevo">+ Nuevo</button>
         </div>
       </div>
-      <div class="sec-sub">Seguimiento rápido del día a día. Toca ✓/— para marcar capturas y confirmaciones, 🗑️ para borrar, y "Enviar" cuando una fila esté lista para pasar a Envíos.</div>
+      <div class="sec-sub">Tablero del día a día, compartido con todos. Cada pedido avanza: 📝 Pedidos realizados → 📷 Captura de pantalla (sube la foto de la transferencia) → ✅ Confirmado por Rafael. Cuando esté confirmado, “Pasar a Envíos”.</div>
 
       <div class="tmini">
         <button class="tmi on" onclick="filterOrgTab('eua',this)">🇺🇸→🇨🇺 EUA–Cuba</button>
@@ -424,7 +486,7 @@ table.tbl{border-collapse:collapse;font-size:.72rem;white-space:nowrap;width:100
       </div>
 
       <div class="op-card" id="org-add-form" style="display:none">
-        <div class="op-card-ttl" id="org-form-ttl">➕ Nueva fila</div>
+        <div class="op-card-ttl" id="org-form-ttl">➕ Nuevo pedido</div>
         <input type="hidden" id="org-edit-id">
         <div class="fgroup"><label class="flabel">Fecha</label><input type="text" class="finput" id="org-fecha" placeholder="dd/mm"></div>
         <div class="frow">
@@ -449,18 +511,15 @@ table.tbl{border-collapse:collapse;font-size:.72rem;white-space:nowrap;width:100
           <div class="fgroup"><label class="flabel">Dirección</label><input type="text" class="finput" id="org-direccion" placeholder="Calle, número..."></div>
           <div class="fgroup"><label class="flabel">Mensajería</label><input type="text" class="finput" id="org-mensaj" placeholder="0.00"></div>
         </div>
-        <div class="frow" id="org-chk-row">
-          <button class="chip" id="org-chk-captura" onclick="toggleChip('org-chk-captura')">— Captura transf.</button>
-          <button class="chip" id="org-chk-confirm" onclick="toggleChip('org-chk-confirm')">— Confirmación</button>
-        </div>
         <div class="fgroup"><label class="flabel">Observación</label><input type="text" class="finput" id="org-obs" placeholder="Opcional"></div>
         <div class="frow">
           <button class="btn btn-out" onclick="toggleOrgAdd()">Cancelar</button>
-          <button class="btn btn-pri" onclick="guardarOrgRow()">Guardar fila</button>
+          <button class="btn btn-pri" onclick="guardarOrgRow()">Guardar</button>
         </div>
       </div>
 
       <div id="org-tbl-wrap"></div>
+      <input type="file" id="org-foto-input" accept="image/*" style="display:none" onchange="fotoOrgElegida(this)">
     </div>
 
     <!-- ENTREGAS -->
@@ -477,6 +536,16 @@ table.tbl{border-collapse:collapse;font-size:.72rem;white-space:nowrap;width:100
     <!-- CUENTAS: el dinero que tiene cada persona para operar -->
     <div class="section" id="sec-cuentas">
       <div id="cuentas-vista"></div>
+    </div>
+
+    <!-- AUDITORÍA (solo el dueño) -->
+    <div class="section" id="sec-auditoria">
+      <div id="auditoria-vista"></div>
+    </div>
+
+    <!-- INFORME DIARIO -->
+    <div class="section" id="sec-diario">
+      <div id="diario-vista"></div>
     </div>
 
     <!-- CIERRE DE CAJA -->
@@ -645,8 +714,10 @@ table.tbl{border-collapse:collapse;font-size:.72rem;white-space:nowrap;width:100
     <button class="tab no-invitado" id="tab-cuentas" onclick="showSection('cuentas',this)"><span class="tab-ico">💼</span><span>Cuentas</span></button>
     <button class="tab" id="tab-cierres" onclick="showSection('cierres',this)"><span class="tab-ico">🔒</span><span>Cierre de caja</span></button>
     <button class="tab no-invitado" id="tab-informes" onclick="showSection('dashboard',this)"><span class="tab-ico">📈</span><span>Informes</span></button>
+    <button class="tab no-invitado" id="tab-diario" onclick="showSection('diario',this)"><span class="tab-ico">📅</span><span>Informe diario</span></button>
     <button class="tab" onclick="showSection('clientes',this)"><span class="tab-ico">👥</span><span>Clientes</span></button>
     <button class="tab" id="tab-portal" onclick="showSection('portal',this)"><span class="tab-ico">🌐</span><span>Portal</span><span class="tab-badge" id="badge-portal" style="display:none"></span></button>
+    <button class="tab solo-dueno" id="tab-auditoria" onclick="showSection('auditoria',this)"><span class="tab-ico">🕵️</span><span>Auditoría</span></button>
     <button class="tab" id="tab-config" onclick="showSection('config',this)"><span class="tab-ico">⚙️</span><span>Config</span><span class="tab-badge" id="badge-config" style="display:none"></span></button>
   </div>
 </div>
@@ -1044,6 +1115,14 @@ table.tbl{border-collapse:collapse;font-size:.72rem;white-space:nowrap;width:100
 </div>
 </div>
 
+<div class="modal-bg" id="modal-org-foto">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('modal-org-foto')">×</button>
+  <div class="modal-ttl" id="org-foto-ttl">Captura</div>
+  <div id="org-foto-body"></div>
+</div>
+</div>
+
 <!-- ══ MODAL: SCRIPT ══ -->
 <div class="modal-bg" id="modal-script">
 <div class="modal">
@@ -1092,7 +1171,9 @@ var db = {envios:[], mensajeros:[], pagos:[], clientes:[], organizacion:{eua:[],
 var sheetsClientes = [];
 var clienteFilter = 'todos';
 var envioFilter = 'todos';
-var entregaFilter = 'pendiente';
+var entregaFilter = 'pendiente', entregaMens = '';  // entregaMens: '' = todos, '_' = sin asignar, o el nombre
+function nombreMensajeroEnvio(r){ return (db.mensajeros.find(function(m){ return m.id===r.mensajero; })||{}).nombre||txt(r.mensajeroNombre)||''; }
+function filtrarEntregaMens(n){ entregaMens=n||''; renderEntregas(); }
 var orgTab = 'eua';
 
 function saveDB(){ localStorage.setItem(DB_KEY, JSON.stringify(db)); updateDot(false); }
@@ -1202,8 +1283,8 @@ function refrescarRol(){
 }
 
 function puedeVerSeccion(name){
-  if(esInvitado() && (name==='dashboard'||name==='mensajeros'||name==='cuentas')) return false;
-  if(!esDueno() && name==='usuarios') return false;
+  if(esInvitado() && (name==='dashboard'||name==='mensajeros'||name==='cuentas'||name==='diario')) return false;
+  if(!esDueno() && (name==='usuarios'||name==='auditoria')) return false;
   return true;
 }
 
@@ -1623,7 +1704,9 @@ function initApp(){
   loadSheetsOperaciones();
   empujarPendientes();
   cargarCuentasScript().then(ensureCuentaUSA);
+  empujarAudit();
   window.addEventListener('online', function(){
+    empujarAudit();
     document.getElementById('offline-bar').style.display='none';
     updateDot(true);
     empujarPendientes();
@@ -1633,7 +1716,9 @@ function initApp(){
   if(!navigator.onLine) document.getElementById('offline-bar').style.display='block';
   // Red de seguridad adicional: reintenta solas cada pocos minutos, por si el
   // reintento al reconectar tambien fallo (p.ej. el script tardo en responder).
-  setInterval(function(){ if(navigator.onLine){ empujarPendientes(); empujarCuentas(); } }, 3*60*1000);
+  setInterval(function(){ if(navigator.onLine){ empujarPendientes(); empujarCuentas(); empujarAudit(); } }, 3*60*1000);
+  // El tablero de Organizacion es compartido: mientras se mira, se refresca cada minuto.
+  setInterval(function(){ var s=document.getElementById('sec-organizacion'); if(navigator.onLine&&s&&s.classList.contains('active')&&!document.hidden) cargarCuentasScript(); }, 60*1000);
   // Contador de pedidos nuevos del portal en la pestaña "Portal".
   if(claveAdminPortal()) cargarPedidosPortal();
   refrescarRol();
@@ -1659,6 +1744,9 @@ function showSection(name, btn){
   if(name==='dashboard') renderDashboard();
   if(name==='cuentas'){ cuentaAbierta=''; cuentasMes=''; renderCuentas(); cargarCuentasScript(); }
   if(name==='cierres'){ renderCierres(); refrescarCierre(); }
+  if(name==='auditoria'){ renderAuditoria(); cargarAuditoria(); }
+  if(name==='diario'){ renderDiario(); cargarCuentasScript().then(renderDiarioSiVisible); }
+  if(name==='organizacion'){ renderOrganizacion(); cargarCuentasScript(); }
   if(name==='portal') recargarPortal();
   if(name==='usuarios'||name==='config') cargarUsuariosApp(name==='usuarios');
 }
@@ -1905,6 +1993,7 @@ function saveOp(){
     creado:     eid ? (db.envios.find(function(r){ return r.id===eid; })||{}).creado||today() : today(),
     creadoPor:  eid ? ((db.envios.find(function(r){ return r.id===eid; })||{}).creadoPor||'') : currentUser(),
     cambiadoPor:eid ? currentUser() : '',
+    creadoEl:   eid ? ((db.envios.find(function(r){ return r.id===eid; })||{}).creadoEl||'') : ahoraIso(),
     cuentaId:   document.getElementById('op-caja').value,
     mensDeCaja: document.getElementById('op-caja-mens').checked,
     pagoMens:   (function(v){ return v===''?'':Math.round((parseFloat(v)||0)*100)/100; })(document.getElementById('op-pagomens').value.trim())
@@ -1930,6 +2019,7 @@ function saveOp(){
   // Solo al pasar a Entregado se pone el dia: un envio que ya estaba entregado
   // (aunque sea de antes y no tenga el dato) conserva lo que tenia.
   obj.entregadoEl=obj.estado==='entregada'?(estadoAntes==='entregada'?(prevOp.entregadoEl||''):today()):'';
+  obj.entregadoTs=obj.estado==='entregada'?(estadoAntes==='entregada'?(prevOp.entregadoTs||''):ahoraIso()):'';
   obj.motivo=obj.estado==='devuelta'?(estadoAntes==='devuelta'?(prevOp.motivo||''):txt(prompt('¿Por qué se devolvió? (opcional)')).trim()):'';
   if(eid){ var idx=db.envios.findIndex(function(r){ return r.id===eid; }); db.envios[idx]=obj; }
   else db.envios.unshift(obj);
@@ -1938,10 +2028,9 @@ function saveOp(){
   empujarPendientes();
   if(window._orgBridge){
     var ob=window._orgBridge;
-    var orow=(db.organizacion[ob.tab]||[]).find(function(x){ return x.id===ob.id; });
-    if(orow) orow.enviado=true;
+    var orow=orgPorId(ob.id);
     window._orgBridge=null;
-    saveDB();
+    if(orow){ orow.enviado=true; histOrg(orow,'enviado'); guardarOrgLocal(orow); }
     renderOrganizacion();
   }
   if(window._portalBridge){
@@ -2024,6 +2113,9 @@ function editOp(id){
 function deleteOp(id){
   if(!confirm('¿Eliminar este envío?')) return;
   var borrado=db.envios.find(function(r){ return r.id===id; });
+  if(borrado) auditarLocal('Eliminó','Envío','Envío'+(borrado.opeNumero?' #'+borrado.opeNumero:'')+' · '+txt(borrado.cliente)+' → '+txt(borrado.clienteCuba)+' (borrado en un celular)', id,
+    [['Fecha',fechaOperacion(borrado),''],['Cliente EeUu',txt(borrado.cliente),''],['Cliente Cuba',txt(borrado.clienteCuba),''],
+     ['Cantidad a depositar',String(borrado.depositar||''),''],['Entrega',String(borrado.entrega||''),''],['Estado',txt(borrado.estado),'']]);
   if(borrado) sincronizarCajaEnvio(Object.assign({},borrado,{cuentaId:''}));
   db.envios=db.envios.filter(function(r){ return r.id!==id; });
   saveDB(); renderAll();
@@ -2033,6 +2125,7 @@ function markEntregada(id){
   var r=db.envios.find(function(x){ return x.id===id; }); if(!r) return;
   r.estado='entregada';
   r.entregadoEl=today();
+  r.entregadoTs=ahoraIso();
   r.cambiadoPor=currentUser();
   saveDB();
   // Sin esto, el cambio se quedaba solo en el telefono: "Sincronizar" ya no
@@ -2191,17 +2284,29 @@ function renderEntregas(){
   });
   if(entregaFilter==='pendiente') list=list.filter(function(r){ return r.estado!=='entregada'&&r.estado!=='devuelta'; });
   if(entregaFilter==='realizada') list=list.filter(function(r){ return r.estado==='entregada'; });
+  // Filtro por mensajero (v51): Todos, uno por mensajero y "Sin asignar", con cuantas tiene cada uno.
+  var cuenta={}, sinMens=0;
+  list.forEach(function(r){ var n=nombreMensajeroEnvio(r); if(n) cuenta[n]=(cuenta[n]||0)+1; else sinMens++; });
+  if(entregaMens && entregaMens!=='_' && !cuenta[entregaMens]) cuenta[entregaMens]=0;
+  var chips='<div class="tmini ent-mens"><button class="tmi'+(!entregaMens?' on':'')+'" onclick="filtrarEntregaMens(\'\')">🛵 Todos ('+list.length+')</button>'
+    +Object.keys(cuenta).sort(function(a,b){ return a.localeCompare(b,'es'); }).map(function(n){
+      return '<button class="tmi'+(entregaMens===n?' on':'')+'" data-m="'+escPortal(n)+'" onclick="filtrarEntregaMens(this.getAttribute(\'data-m\'))">'+escPortal(n)+' ('+cuenta[n]+')</button>';
+    }).join('')
+    +(sinMens||entregaMens==='_'?'<button class="tmi'+(entregaMens==='_'?' on':'')+'" onclick="filtrarEntregaMens(\'_\')">Sin asignar ('+sinMens+')</button>':'')+'</div>';
+  if(entregaMens) list=list.filter(function(r){ var n=nombreMensajeroEnvio(r); return entregaMens==='_'?!n:n===entregaMens; });
+  var totEnt=list.reduce(function(t,r){ return t+(Number(r.entrega)||0); },0);
+  chips+='<div class="ent-resumen">'+list.length+' entrega(s)'+(list.length?' · '+fmtMoney(totEnt)+' en total':'')+'</div>';
   var div=document.getElementById('list-entregas');
-  if(!list.length){ div.innerHTML='<div class="empty"><div class="empty-ico">📅</div><div>No hay entregas programadas</div></div>'; return; }
-  div.innerHTML=list.map(function(r){
-    var mens=db.mensajeros.find(function(m){ return m.id===r.mensajero; });
+  if(!list.length){ div.innerHTML=chips+'<div class="empty"><div class="empty-ico">📅</div><div>No hay entregas'+(entregaMens?' de este mensajero':' programadas')+'</div></div>'; return; }
+  div.innerHTML=chips+list.map(function(r){
+    var nMens=nombreMensajeroEnvio(r);
     var cls=r.estado==='entregada'?'done':'pend';
     return '<div class="item '+cls+'">'
       +'<div class="item-hdr"><div class="item-name">'+r.cliente+'</div><span style="font-size:.85rem;font-weight:700;color:var(--pri)">'+(r.hora||'Sin hora')+'</span></div>'
       +'<div class="item-detail">'
       +'📅 '+fmtDate(r.fecha)+(r.hora?' ⏰ '+r.hora:'')+'<br>'
       +'📍 '+(r.direccion||'—')+(r.municipio?' · '+r.municipio:'')+'<br>'
-      +'💰 '+fmtMoney(r.entrega)+' · 🛵 '+(mens?mens.nombre:'Sin asignar')
+      +'💰 '+fmtMoney(r.entrega)+' · 🛵 '+(nMens?escPortal(nMens):'Sin asignar')
       +'</div>'
       +'<div class="item-actions">'
       +'<button class="btn btn-pri btn-sm" onclick="copiarMensajeEnvio(\''+r.id+'\')">📲 Copiar mensaje</button>'
@@ -2278,18 +2383,18 @@ function guardarMovLocal(m, sinSubir){
 function esScriptSinCuentas(res){ return /Accion no reconocida/i.test(txt(res&&res.error)); }
 
 var _subiendoCuentas=null;
-function objPendCuenta(k){ var t=k.charAt(0), id=k.slice(2); return t==='c'?cuentaPorId(id):t==='g'?gastoPorId(id):t==='k'?cierrePorId(id):movPorId(id); }
+function objPendCuenta(k){ var t=k.charAt(0), id=k.slice(2); return t==='c'?cuentaPorId(id):t==='g'?gastoPorId(id):t==='k'?cierrePorId(id):t==='o'?orgPorId(id):movPorId(id); }
 function empujarCuentas(){
   var url=gsUrl(); cuentasDB();
   if(!url||!navigator.onLine||!db.pendCuentas.length) return Promise.resolve();
   if(_subiendoCuentas) return _subiendoCuentas.then(function(){ return empujarCuentas(); });
-  var enviados={}, cuentas=[], movs=[], gastos=[], cierres=[];
+  var enviados={}, cuentas=[], movs=[], gastos=[], cierres=[], org=[];
   db.pendCuentas.forEach(function(k){
     var x=objPendCuenta(k);
     enviados[k]=x?x.mod:null;
-    if(x) ({c:cuentas, g:gastos, k:cierres}[k.charAt(0)]||movs).push(x);
+    if(x) ({c:cuentas, g:gastos, k:cierres, o:org}[k.charAt(0)]||movs).push(x);
   });
-  _subiendoCuentas=enviarAlScript(url,{action:'saveCuentas', cuentas:cuentas, movs:movs, gastos:gastos, cierres:cierres}).then(function(res){
+  _subiendoCuentas=enviarAlScript(url,{action:'saveCuentas', cuentas:cuentas, movs:movs, gastos:gastos, cierres:cierres, org:org}).then(function(res){
     if(!res||res.ok===false){
       if(esScriptSinCuentas(res)){ cuentasScriptViejo=true; renderCuentasSiVisible(); }
       throw new Error(txt(res&&res.error)||'el script no respondió');
@@ -2297,16 +2402,18 @@ function empujarCuentas(){
     cuentasScriptViejo=false;
     gastosScriptViejo=!res.conGastos;
     cierresScriptViejo=!res.conCierres;
+    orgScriptViejo=!res.conOrg;
     // Se quita de la cola solo lo que se mandó y no ha vuelto a cambiar desde entonces.
     // Los gastos solo si el script ya los guarda (5.4 o mas nuevo); los cierres, desde la 5.6.
     db.pendCuentas=db.pendCuentas.filter(function(k){
       if(!(k in enviados)) return true;
       if(k.charAt(0)==='g' && !res.conGastos) return true;
       if(k.charAt(0)==='k' && !res.conCierres) return true;
+      if(k.charAt(0)==='o' && !res.conOrg) return true;
       var x=objPendCuenta(k);
       return !!x && x.mod!==enviados[k];
     });
-    saveDB(); renderCuentasSiVisible(); renderCierresSiVisible();
+    saveDB(); renderCuentasSiVisible(); renderCierresSiVisible(); renderOrganizacionSiVisible();
   }).catch(function(e){ console.warn('Cuentas sin subir:',e); })
     .then(function(){ _subiendoCuentas=null; });
   return _subiendoCuentas;
@@ -2342,9 +2449,11 @@ function cargarCuentasScript(){
     if(res.conGastos) juntar(gastosDB(),res.gastos,'g:');
     cierresScriptViejo=!res.conCierres;
     if(res.conCierres) juntar(cierresDB(),res.cierres,'k:');
+    orgScriptViejo=!res.conOrg;
+    if(res.conOrg) juntar(orgDB(),res.org,'o:');
     ultCargaCuentas=Date.now();
     saveDB();
-    renderCuentasSiVisible(); renderEnvios();
+    renderCuentasSiVisible(); renderEnvios(); renderOrganizacionSiVisible(); renderDiarioSiVisible();
     return empujarCuentas();
   }).catch(function(){});
 }
@@ -3228,6 +3337,209 @@ window.addEventListener('resize', medirTopbar);
 window.addEventListener('online', function(){ setTimeout(medirTopbar,0); });
 window.addEventListener('offline', function(){ setTimeout(medirTopbar,0); });
 
+// ══ HISTORIAL DE AUDITORÍA (v51, solo el dueño) ══
+// Lo apunta el script 5.7 (hoja Auditoria) cada vez que algo se crea, cambia,
+// anula o borra: quien (sacado de su sesion), cuando, que registro y el valor
+// de antes y el de despues de cada campo. Lo que se borra solo en un telefono
+// (un envio, un cliente, un mensajero) lo manda la app con auditarLocal().
+// La app no guarda el historial: lo pide cada vez y el script solo se lo da a
+// un dueño (comprueba su sesion).
+var audDesde='', audHasta='', audFilas=null, audError='', audCargando=false, audUsuario='', audQue='', audTexto='';
+function auditarLocal(accion, que, registro, id, cambios){
+  db.pendAudit=db.pendAudit||[];
+  db.pendAudit.push({accion:accion, que:que, registro:registro, id:id, cambios:cambios||[], cuando:ahoraIso()});
+  saveDB(); empujarAudit();
+}
+var _subiendoAudit=false;
+function empujarAudit(){
+  var url=gsUrl(), L=db.pendAudit||[];
+  if(!url||!navigator.onLine||!L.length||_subiendoAudit) return Promise.resolve();
+  _subiendoAudit=true;
+  var lote=L.slice(0,100);
+  return enviarAlScript(url,{action:'auditoria', eventos:lote}).then(function(res){
+    if(res&&res.ok){ db.pendAudit=(db.pendAudit||[]).slice(lote.length); saveDB(); }
+  }).catch(function(){}).then(function(){ _subiendoAudit=false; });
+}
+function diaMenos(ymd, n){ var p=ymd.split('-'), d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]-n)); return d.toISOString().slice(0,10); }
+function rangoAud(dias){ audHasta=today(); audDesde=diaMenos(audHasta, dias-1); cargarAuditoria(); }
+function cargarAuditoria(){
+  if(!esDueno()) return;
+  if(!audHasta){ audHasta=today(); audDesde=diaMenos(audHasta,6); }
+  var x=sesion(), url=gsUrl();
+  audError=''; audFilas=null;
+  if(!x||!x.token){ audError='Para ver la auditoría entra con tu usuario y contraseña del script (Salir y volver a entrar).'; renderAuditoria(); return; }
+  if(!url||!navigator.onLine){ audError='Sin internet: la auditoría se lee de la hoja, hace falta conexión.'; renderAuditoria(); return; }
+  audCargando=true; renderAuditoria();
+  enviarAlScript(url,{action:'getAuditoria', token:x.token, desde:audDesde, hasta:audHasta}).then(function(res){
+    audCargando=false;
+    if(!res||res.ok===false){
+      audError=/Accion no reconocida/i.test(txt(res&&res.error))?'El script todavía no tiene la versión 5.7: actualízalo para que empiece a guardar el historial.':txt(res&&res.error)||'No se pudo leer el historial.';
+    } else audFilas=res.filas||[];
+    renderAuditoria();
+  }).catch(function(e){ audCargando=false; audError='No se pudo leer el historial: '+e.message; renderAuditoria(); });
+}
+function renderAuditoria(){
+  var cont=document.getElementById('auditoria-vista'); if(!cont) return;
+  if(!esDueno()){ cont.innerHTML='<div class="empty">Solo el dueño puede ver la auditoría.</div>'; return; }
+  var h='<div class="sec-hdr"><div class="sec-ttl">Auditoría</div><button class="btn btn-out btn-sm" onclick="cargarAuditoria()">↻ Actualizar</button></div>'
+    +'<div class="sec-sub">Quién creó, cambió o borró cada cosa, cuándo, y qué había antes y después. Solo lo ves tú.</div>'
+    +'<div class="aud-filtros"><div class="tmini" style="margin:0">'
+    +[[1,'Hoy'],[7,'7 días'],[30,'30 días']].map(function(r){ var on=audHasta===today()&&audDesde===diaMenos(today(),r[0]-1); return '<button class="tmi'+(on?' on':'')+'" onclick="rangoAud('+r[0]+')">'+r[1]+'</button>'; }).join('')+'</div>'
+    +'<div class="aud-fechas"><input type="date" class="finput" value="'+audDesde+'" onchange="audDesde=this.value;cargarAuditoria()"><span>a</span><input type="date" class="finput" value="'+audHasta+'" onchange="audHasta=this.value;cargarAuditoria()"></div></div>';
+  if(audCargando) return cont.innerHTML=h+'<div class="empty">Cargando el historial…</div>';
+  if(audError) return cont.innerHTML=h+'<div class="card" style="border-left:4px solid var(--warn);font-size:.85rem;line-height:1.5">'+escPortal(audError)+'</div>';
+  if(!audFilas) return cont.innerHTML=h;
+  // agrupar por cambio (las filas de un mismo cambio comparten el codigo)
+  var grupos=[], porId={};
+  audFilas.forEach(function(f){
+    var k=f.cambio||(f.fecha+f.hora+f.registro);
+    if(!porId[k]){ porId[k]={f:f, campos:[]}; grupos.push(porId[k]); }
+    if(f.campo) porId[k].campos.unshift(f);
+  });
+  var usuarios={}, ques={};
+  grupos.forEach(function(g){ usuarios[g.f.usuario]=(usuarios[g.f.usuario]||0)+1; ques[g.f.que]=(ques[g.f.que]||0)+1; });
+  var q=audTexto.trim().toLowerCase();
+  var vis=grupos.filter(function(g){
+    if(audUsuario&&g.f.usuario!==audUsuario) return false;
+    if(audQue&&g.f.que!==audQue) return false;
+    if(q){ var t=(g.f.usuario+' '+g.f.accion+' '+g.f.que+' '+g.f.registro+' '+g.campos.map(function(c){ return c.campo+' '+c.antes+' '+c.despues; }).join(' ')).toLowerCase(); if(t.indexOf(q)<0) return false; }
+    return true;
+  });
+  h+='<div class="aud-filtros2">'
+    +'<select class="finput" onchange="audUsuario=this.value;renderAuditoria()"><option value="">Todos los usuarios</option>'+Object.keys(usuarios).sort().map(function(u){ return '<option value="'+escPortal(u)+'"'+(u===audUsuario?' selected':'')+'>'+escPortal(u)+' ('+usuarios[u]+')</option>'; }).join('')+'</select>'
+    +'<select class="finput" onchange="audQue=this.value;renderAuditoria()"><option value="">Todo</option>'+Object.keys(ques).sort().map(function(u){ return '<option value="'+escPortal(u)+'"'+(u===audQue?' selected':'')+'>'+escPortal(u)+' ('+ques[u]+')</option>'; }).join('')+'</select>'
+    +'<input class="finput" placeholder="Buscar (nombre, monto…)" value="'+escPortal(audTexto)+'" oninput="audTexto=this.value;clearTimeout(window._audT);window._audT=setTimeout(function(){renderAuditoria();var e=document.getElementById(\'aud-q\');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length);}},250)" id="aud-q"></div>';
+  h+='<div class="inf-note" style="margin:.2rem 0 .6rem">'+vis.length+' cambio(s) del '+fmtDate(audDesde)+' al '+fmtDate(audHasta)+'.</div>';
+  if(!vis.length) return cont.innerHTML=h+'<div class="empty">Nada en estas fechas.</div>';
+  var ICO={'Creó':'🟢','Modificó':'✏️','Eliminó':'🗑️','Anuló':'⛔','Subió foto':'📷','Pidió acceso':'🙋'};
+  h+=vis.slice(0,400).map(function(g){
+    var f=g.f;
+    return '<div class="aud-item"><div class="aud-top"><span>'+(ICO[f.accion]||'•')+' <b>'+escPortal(f.accion)+'</b> · '+escPortal(f.que)+'</span><span class="aud-t">'+fmtDate(f.fecha)+' '+escPortal(String(f.hora).slice(0,5))+'</span></div>'
+      +'<div class="aud-reg">'+escPortal(f.registro)+'</div>'
+      +'<div class="aud-quien">👤 '+escPortal(f.usuario)+(f.verificado?'':' <span class="aud-nov" title="La app no mandó una sesión válida: es el nombre que dijo el celular">sin verificar</span>')+'</div>'
+      +(g.campos.length?'<table class="aud-tbl"><tr><th>Campo</th><th>Antes</th><th>Después</th></tr>'+g.campos.map(function(c){
+          return '<tr><td>'+escPortal(c.campo)+'</td><td class="a">'+(c.antes===''?'<i>vacío</i>':escPortal(c.antes))+'</td><td class="d">'+(c.despues===''?'<i>vacío</i>':escPortal(c.despues))+'</td></tr>';
+        }).join('')+'</table>':'')+'</div>';
+  }).join('')+(vis.length>400?'<div class="inf-note">Se muestran los 400 más recientes: acorta las fechas o filtra para ver el resto.</div>':'');
+  cont.innerHTML=h;
+}
+
+// ══ INFORME DIARIO (v51) ══
+// Un dia a la vez: cuantos envios se hicieron, como se movieron las cajas,
+// los gastos (en su propia seccion), el tablero de Organizacion y la lista de
+// todo lo que paso, por hora. Se calcula en el telefono con lo que ya hay
+// (envios, cajas, gastos, cierres, tablero). Dueño y equipo.
+var diarioDia='';
+function diaDiario(){ return diarioDia||today(); }
+function renderDiarioSiVisible(){ var s=document.getElementById('sec-diario'); if(s&&s.classList.contains('active')) renderDiario(); }
+function horaIso(iso){ if(!iso||String(iso).length<11) return ''; var d=new Date(iso); return isNaN(d)?'':('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
+function diaIso(iso){ return String(iso||'').slice(0,10); }
+function irDiaDiario(d){ diarioDia=(d&&d<today())?d:''; renderDiario(); window.scrollTo(0,0); }
+
+function renderDiario(){
+  var cont=document.getElementById('diario-vista'); if(!cont) return;
+  cuentasDB();
+  var d=diaDiario(), hoy=today(), esHoy=d===hoy;
+  var h='<div class="sec-hdr"><div class="sec-ttl">Informe diario</div></div>'
+    +'<div class="mes-nav"><button onclick="irDiaDiario(diaMenos(\''+d+'\',1))" aria-label="Día anterior">‹</button>'
+    +'<b>'+(esHoy?'Hoy · ':'')+fmtDiaLargo(d)+'</b>'
+    +'<button onclick="irDiaDiario(diaMenos(\''+d+'\',-1))" aria-label="Día siguiente"'+(esHoy?' disabled':'')+'>›</button></div>'
+    +'<div style="text-align:center;margin:-.35rem 0 .8rem"><input type="date" class="finput" style="width:auto;padding:.3rem .5rem" value="'+d+'" max="'+hoy+'" onchange="irDiaDiario(this.value)"></div>';
+
+  // --- envios ---
+  var V=enviosValidos(), L=V.filter(function(r){ return fechaOperacion(r)===d; }), s=statsInf(L);
+  var aCuba=L.filter(function(r){ return !esCubaAEua(r); }).length, aEua=L.length-aCuba;
+  var ent=db.envios.filter(function(r){ return r.estado==='entregada'&&r.entregadoEl===d; });
+  var dev=db.envios.filter(function(r){ return r.estado==='devuelta'&&fechaOperacion(r)===d; });
+  var G=gastosVivos().filter(function(g){ return String(g.fecha||'').slice(0,7)&&g.fecha===d; }), gas=sumaUsd(G);
+  var aj=ajusteMens(L), neto=s.gan+aj-gas;
+  h+=gridInf([
+    statInf(fmtN(s.n),'Envíos del día','',aCuba+' a Cuba · '+aEua+' a EE.UU.',['dia-n','Envíos con fecha de operación de este día (el “Día” del envío), sin devueltos ni cancelados.']),
+    statInf(fmtM0(s.dep),'Dinero movido','s','',['dia-dep','Suma de la “Cantidad a depositar” de esos envíos.'+fInf(s.n+' envíos → '+fmtMI(s.dep))]),
+    statInf(fmtMoney(s.gan),'Ganancia',s.gan>=0?'g':'r','',['dia-gan','Suma de la ganancia de esos envíos ('+GAN_ENVIO_INF+').']),
+    statInf(fmtN(ent.length),'Entregados este día','s',ent.length?fmtM0(ent.reduce(function(t,r){ return t+nInf(r.entrega); },0))+' entregado':'',['dia-ent','Envíos marcados Entregado este día (“Entregado el”), sean del día que sean.']),
+    statInf(fmtMoney(gas),'Gastos','r s',G.length+' gasto(s)',['dia-gas','Gastos con fecha de este día: los anotados (sin anulados; CUP ÷ su tasa) más lo pagado al mensajero en los envíos del día. Detalle abajo, en Gastos.']),
+    statInf(fmtMoney(neto),'Neto del día',neto>=0?'g':'r','',['dia-neto','Ganancia + mensajería recaudada en envíos con pago anotado − Gastos.'+fInf(fmtMoney(s.gan)+' + '+fmtMoney(aj)+' − '+fmtMoney(gas)+' = '+fmtMoney(neto))])
+  ].concat(tilesModaInf(L, 'este día', 'dia')));
+  h+=cardInf('📦 Envíos del día · '+L.length, L.length?listaCorta(L.slice().sort(function(a,b){ return String(a.creadoEl||'').localeCompare(String(b.creadoEl||'')); }), 30, function(r){ return filaEnvioInf(r, fmtMoney(r.ganancia)); }):'<div class="inf-note">Ningún envío con fecha de este día.</div>',
+    dev.length?dev.length+' devuelto(s) este día: '+dev.map(function(r){ return escPortal(r.clienteCuba||r.cliente||'')+(r.motivo?' ('+escPortal(r.motivo)+')':''); }).join(', ')+'.':'');
+  var entOtros=ent.filter(function(r){ return fechaOperacion(r)!==d; });
+  if(entOtros.length) h+=cardInf('✅ Entregados este día, de otros días · '+entOtros.length, listaCorta(entOtros, 20, function(r){ return filaEnvioInf(r, fmtMoney(r.entrega)); }));
+
+  // --- cajas ---
+  var act=cuentasActivas(), ayer=diaMenos(d,1);
+  var M=db.movCuentas.filter(function(m){ return !m.anulado&&String(m.fecha||'')===d; }).sort(ordenMov);
+  var tIni=0, tEnt=0, tSal=0, tFin=0;
+  var filaCaja=function(nombre, ini, e, sa, fin, total){
+    return '<div class="dia-caja'+(total?' total':'')+'"><div class="dc-top"><b>'+nombre+'</b><span><small>queda</small> <b>'+fmtMoney(fin)+'</b></span></div>'
+      +'<div class="dc-sub">Al empezar '+fmtMoney(ini)+' · Entró '+(e?'<span style="color:var(--ok)">+'+fmtMoney(e)+'</span>':'—')
+      +' · Salió '+(sa?'<span style="color:var(--err)">−'+fmtMoney(sa)+'</span>':'—')+'</div></div>';
+  };
+  var filas=act.map(function(c){
+    var ini=saldoCuenta(c.id, ayer), fin=saldoCuenta(c.id, d), e=0, sa=0;
+    M.forEach(function(m){ var x=efectoMov(m,c.id); if(x>0) e+=x; else sa-=x; });
+    tIni+=ini; tEnt+=e; tSal+=sa; tFin+=fin;
+    return filaCaja(escPortal(c.nombre), ini, e, sa, fin);
+  });
+  if(act.length>1) filas.push(filaCaja('Entre todas', tIni, tEnt, tSal, tFin, true));
+  var K=cierresDB().filter(function(k){ return !k.anulado&&k.fecha===d; }).sort(ordenCierres);
+  h+=cardInf('💼 Cajas', act.length?filas.join('')
+      +(M.length?'<details class="dia-det"><summary>Ver los '+M.length+' movimientos</summary>'+M.map(function(m){
+          var e=m.tipo==='transferencia'?0:(sumaMov(m.tipo)?1:-1);
+          return '<div class="dia-mov"><span>'+escPortal(m.tipo==='transferencia'?nombreCuenta(m.cuentaId)+' → '+nombreCuenta(m.haciaId):nombreCuenta(m.cuentaId))+' · '+escPortal(m.concepto||TIPOS_MOV[m.tipo])+(m.creadoPor?' · '+escPortal(m.creadoPor):'')+'</span>'
+            +'<b style="color:'+(e>0?'var(--ok)':e<0?'var(--err)':'var(--g6)')+'">'+(e>0?'+':e<0?'−':'')+fmtMoney(m.monto)+'</b></div>';
+        }).join('')+'</details>':'<div class="inf-note" style="margin-top:.5rem">Sin movimientos de caja este día.</div>')
+      +(K.length?'<div class="dia-cie">🔒 Cierres: '+K.map(function(k){ var df=difCierre(k); return escPortal(nombreCuenta(k.cuentaId))+' '+escPortal(k.hora||'')+' <b style="color:'+colorDifCierre(df)+'">'+txtDifCierre(df)+'</b>'; }).join(' · ')+'</div>':'')
+    :'<div class="inf-note">Todavía no hay cajas.</div>', '',
+    ['dia-caj','Al empezar = saldo de la caja con todo lo anotado hasta el día anterior. Entró y Salió = movimientos con fecha de este día (sin anulados; las transferencias cuentan en las dos cajas). Al terminar = Al empezar + Entró − Salió.']);
+
+  // --- gastos (seccion aparte) ---
+  var porCat={}; G.forEach(function(g){ porCat[g.cat]=(porCat[g.cat]||0)+usdGasto(g); });
+  h+=cardInf('🧾 Gastos · '+fmtMoney(gas), G.length?barrasInf(Object.keys(porCat).sort(function(a,b){ return porCat[b]-porCat[a]; }).map(function(c){ return {l:escPortal(c), v:porCat[c], txt:fmtMoney(porCat[c]), sub:gas?Math.round(porCat[c]/gas*100)+'%':'', color:colorCat(c)}; }))
+      +'<div style="margin-top:.6rem">'+G.map(function(g){
+        return '<div class="dia-mov"><span>'+escPortal(g.cat)+(g.desc?' · '+escPortal(g.desc):'')+' · '+(g.cajaId?'caja '+escPortal(nombreCuenta(g.cajaId)):'aparte')+(g.creadoPor?' · '+escPortal(g.creadoPor):'')+'</span>'
+          +'<b style="color:var(--err)">'+fmtMoney(usdGasto(g))+(g.moneda==='CUP'?'<small> ('+fmtN(g.montoOrig)+' CUP)</small>':'')+'</b></div>';
+      }).join('')+'</div>'
+    :'<div class="inf-note">Ningún gasto este día.</div>');
+
+  // --- organizacion ---
+  var O=orgDB(), nuevosO=O.filter(function(t){ return diaIso(t.creado)===d; });
+  var evO=function(e){ var n=0; O.forEach(function(t){ (t.hist||[]).forEach(function(x){ if(x.e===e&&diaIso(x.t)===d) n++; }); }); return n; };
+  var pendientesO=O.filter(function(t){ return !t.borrado&&t.estado!=='confirmado'; }).length;
+  h+=cardInf('🗂️ Organización', '<div class="dia-org"><div><b>'+nuevosO.length+'</b><span>pedidos nuevos</span></div><div><b>'+evO('foto')+'</b><span>capturas subidas</span></div><div><b>'+evO('confirmado')+'</b><span>confirmados</span></div><div><b>'+evO('enviado')+'</b><span>pasados a Envíos</span></div></div>'
+    +(esHoy?'<div class="inf-note" style="margin-top:.5rem">Ahora mismo hay '+pendientesO+' pedido(s) sin confirmar en el tablero.</div>':''));
+
+  // --- todo lo que paso ---
+  var ev=[];
+  var add=function(ts, ico, texto, quien){ ev.push({t:ts||'', h:horaIso(ts), ico:ico, txt:texto, q:quien||''}); };
+  db.envios.forEach(function(r){
+    var desc=escPortal(txt(r.cliente)||'—')+' → '+escPortal(txt(r.clienteCuba)||'—')+' · '+fmtMoney(r.depositar);
+    if(r.creadoEl?diaIso(r.creadoEl)===d:String(r.creado||'').slice(0,10)===d) add(r.creadoEl, '📦', 'Envío registrado: '+desc, r.creadoPor);
+    if(r.estado==='entregada'&&r.entregadoEl===d) add(r.entregadoTs, '✅', 'Envío entregado: '+desc, r.cambiadoPor);
+    if(r.estado==='devuelta'&&fechaOperacion(r)===d) add('', '↩️', 'Envío devuelto: '+desc+(r.motivo?' ('+escPortal(r.motivo)+')':''), r.cambiadoPor);
+  });
+  db.movCuentas.forEach(function(m){
+    if(diaIso(m.creado)!==d) return;
+    var signo=m.tipo==='transferencia'?'':(sumaMov(m.tipo)?'+':'−');
+    add(m.creado, '💼', (TIPOS_MOV[m.tipo]||'Movimiento')+' '+signo+fmtMoney(m.monto)+' · '+escPortal(m.tipo==='transferencia'?nombreCuenta(m.cuentaId)+' → '+nombreCuenta(m.haciaId):nombreCuenta(m.cuentaId))+(m.concepto?' · '+escPortal(m.concepto):'')+(m.anulado?' <i>(anulado)</i>':''), m.creadoPor);
+  });
+  gastosDB().forEach(function(g){ if(diaIso(g.creado)===d) add(g.creado, '🧾', 'Gasto '+fmtMoney(usdGasto(g))+' · '+escPortal(g.cat)+(g.desc?' · '+escPortal(g.desc):'')+(g.anulado?' <i>(anulado)</i>':''), g.creadoPor); });
+  cierresDB().forEach(function(k){ if(diaIso(k.creado)===d) add(k.creado, '🔒', 'Cierre de '+escPortal(nombreCuenta(k.cuentaId))+': '+txtDifCierre(difCierre(k))+(k.anulado?' <i>(anulado)</i>':''), k.responsable); });
+  db.cuentas.forEach(function(c){ if(diaIso(c.creado)===d) add(c.creado, '➕', 'Caja creada: '+escPortal(c.nombre), c.creadoPor); });
+  var TXT_ORG={pedido:'Pedido anotado', captura:'Pasó a Captura de pantalla', confirmado:'Confirmado por Rafael', foto:'Foto de la captura subida', enviado:'Pasado a Envíos', borrado:'Pedido borrado'};
+  O.forEach(function(t){
+    var q='#'+escPortal(String(t.no||''))+' '+escPortal(t.envNombre||'—')+' → '+escPortal(t.recNombre||'—')+' ('+NOMBRES_TAB_ORG[t.tab]+')';
+    (t.hist||[]).forEach(function(x){ if(diaIso(x.t)===d) add(x.t, '🗂️', (TXT_ORG[x.e]||x.e)+': '+q, x.u); });
+    if(!(t.hist||[]).length && diaIso(t.creado)===d) add(t.creado, '🗂️', 'Pedido anotado: '+q, t.creadoPor);
+  });
+  ev.sort(function(a,b){ return (a.t||'').localeCompare(b.t||''); });
+  h+=cardInf('🕒 Todo lo que pasó · '+ev.length, ev.length?ev.map(function(e){
+      return '<div class="dia-ev"><span class="dia-h">'+(e.h||'—')+'</span><span>'+e.ico+' '+e.txt+(e.q?' <small>· '+escPortal(e.q)+'</small>':'')+'</span></div>';
+    }).join(''):'<div class="inf-note">No hay nada anotado este día.</div>',
+    'Por hora en que se anotó. “—” = de antes de que la app guardara la hora. Los cambios y borrados uno a uno están en 🕵️ Auditoría (solo el dueño).');
+  cont.innerHTML=h;
+}
+
 // ══ INFORMES (pestaña que antes era "Dashboard") ══
 // Todo se calcula en el telefono con lo que ya hay: envios (bajados de la
 // hoja), clientes, cajas y gastos. Selector de mes (o todo el tiempo) y
@@ -3252,6 +3564,33 @@ function statsInf(L){
   L.forEach(function(r){ s.dep+=nInf(r.depositar); s.ent+=nInf(r.entrega); s.gan+=nInf(r.ganancia); s.mens+=nInf(r.costoMens); });
   s.margen=s.dep?s.gan/s.dep*100:0;
   return s;
+}
+// Moda (v51): el monto que mas se repite. Se cuenta lo que LLEGA al destino:
+// EE.UU. -> Cuba = la Entrega (lo que recibe el beneficiario en Cuba);
+// Cuba -> EE.UU. = la Cantidad a depositar (lo que se paga en EE.UU.).
+function montoDestinoInf(r){ return esCubaAEua(r)?nInf(r.depositar):(nInf(r.entrega)||nInf(r.depositar)); }
+function modaInf(L){
+  var c={}, n=0;
+  L.forEach(function(r){ var v=Math.round(montoDestinoInf(r)*100)/100; if(v<=0) return; c[v]=(c[v]||0)+1; n++; });
+  var ks=Object.keys(c); if(!ks.length) return null;
+  var orden=ks.map(function(k){ return {v:Number(k), n:c[k]}; }).sort(function(a,b){ return b.n-a.n||a.v-b.v; });
+  var max=orden[0].n;
+  return {montos:orden.filter(function(x){ return x.n===max; }).map(function(x){ return x.v; }), veces:max, total:n, top:orden.slice(0,5)};
+}
+function txtModaInf(m){
+  if(!m) return '—';
+  if(m.veces===1&&m.total>1) return 'No se repite';
+  return m.montos.slice(0,2).map(function(v){ return fmtMoney(v); }).join(' y ')+(m.montos.length>2?'…':'');
+}
+function subModaInf(m){ return !m?'Sin envíos':(m.veces===1&&m.total>1?'Ningún monto sale dos veces':m.veces+' de '+m.total+(m.total===1?' envío':' envíos')+(m.montos.length>1?' (empate)':'')); }
+function expModaInf(m, sentido, campo, et){
+  return 'La moda es el monto que más se repite. Se cuentan los envíos '+sentido+' de '+et+' por su '+campo+' (lo que llega al destino), al centavo.'
+    +(m&&m.top.length?fInf('Los que más salen: '+m.top.map(function(x){ return fmtMoney(x.v)+' ('+x.n+')'; }).join(' · ')):'');
+}
+function tilesModaInf(L, et, k){
+  var eu=L.filter(function(r){ return !esCubaAEua(r); }), cu=L.filter(esCubaAEua), me=modaInf(eu), mc=modaInf(cu);
+  return [statInf(txtModaInf(me),'Moda EE.UU. → Cuba','s',subModaInf(me),[k+'-moda-eu',expModaInf(me,'EE.UU. → Cuba','Entrega',et)]),
+          statInf(txtModaInf(mc),'Moda Cuba → EE.UU.','s',subModaInf(mc),[k+'-moda-cu',expModaInf(mc,'Cuba → EE.UU.','Cantidad a depositar',et)])];
 }
 function mesCortoInf(ym){ return MESES_ES[+ym.slice(5,7)-1].slice(0,3).toLowerCase(); }
 function cambioInf(act, ant, dinero, menosEsBueno){
@@ -3373,6 +3712,7 @@ function infResumen(){
     ['res-med','Dinero movido ÷ número de envíos.'+fInf(fmtMI(s.dep)+' ÷ '+s.n+' = '+fmtMoney(s.n?s.dep/s.n:0))]));
   st.push(statInf(fmtMoney(s.n?s.gan/s.n:0),'Ganancia por envío','s','',
     ['res-gpe','Ganancia ÷ número de envíos.'+fInf(fmtMoney(s.gan)+' ÷ '+s.n+' = '+fmtMoney(s.n?s.gan/s.n:0))]));
+  st=st.concat(tilesModaInf(L, et, 'res'));
   st.push(statInf(fmtPct(s.margen),'Margen (ganancia ÷ depositado)','s',P?cambioInf(Math.round(s.margen*10)/10,Math.round(P.margen*10)/10,false).replace(/\$/g,''):'',
     ['res-mar','Ganancia ÷ Dinero movido × 100.'+fInf(fmtMoney(s.gan)+' ÷ '+fmtMI(s.dep)+' × 100 = '+fmtPct(s.margen))
       +'Se mide sobre lo depositado, que ya incluye el margen y la mensajería. Por eso un envío cobrado al '+MARGEN_DEFAULT+'% sobre la entrega sale aquí con un poco menos ('+fmtPct(MARGEN_DEFAULT/(100+MARGEN_DEFAULT)*100)+' o menos).']));
@@ -3415,9 +3755,9 @@ function infRentabilidad(){
     ['ren-mes','Para cada uno de los últimos 8 meses con envíos: ganancia del mes ÷ dinero depositado del mes × 100. Debajo, lo movido y lo ganado ese mes. No cambia con el mes elegido arriba (solo se resalta).']);
   if(!L.length) return h+'<div class="empty">No hay envíos en '+(todo?'ningún mes':nombreMes(ym))+'.</div>';
   var filaS=function(nombre, l){ var s=statsInf(l); return [nombre, fmtN(s.n), fmtM0(s.dep), fmtMoney(s.gan), '<b style="color:'+(s.margen<1?'var(--err)':'var(--g9)')+'">'+fmtPct(s.margen)+'</b>']; };
-  h+=cardInf('Por sentido · '+et, tablaInf(['Sentido','Envíos','Movido','Ganancia','Margen'],
-    ['EeUu → Cuba','Cuba → EeUu'].map(function(t){ return filaS(t, L.filter(function(r){ return (r.tipo||'EeUu → Cuba')===t; })); })), '',
-    ['ren-sen','Separa los envíos de '+et+' según su “Tipo” (los que no tienen tipo cuentan como EeUu → Cuba). En cada fila: número de envíos, suma de lo depositado (Movido), suma de la ganancia y margen = ganancia ÷ movido × 100. El margen sale en rojo si es menos de 1%.']);
+  h+=cardInf('Por sentido · '+et, tablaInf(['Sentido','Envíos','Movido','Ganancia','Margen','Moda'],
+    ['EeUu → Cuba','Cuba → EeUu'].map(function(t){ var l=L.filter(function(r){ return (r.tipo||'EeUu → Cuba')===t; }); return filaS(t, l).concat([txtModaInf(modaInf(l))]); })), '',
+    ['ren-sen','Separa los envíos de '+et+' según su “Tipo” (los que no tienen tipo cuentan como EeUu → Cuba). En cada fila: número de envíos, suma de lo depositado (Movido), suma de la ganancia y margen = ganancia ÷ movido × 100. El margen sale en rojo si es menos de 1%. Moda = el monto que más se repite, contando lo que llega al destino (EeUu → Cuba: la Entrega; Cuba → EeUu: la Cantidad a depositar).']);
   h+=cardInf('Por tamaño del envío', tablaInf(['Depositado','Envíos','Movido','Ganancia','Margen'],
     RANGOS_ENVIO.map(function(rg){ return filaS(rg[2], L.filter(function(r){ var d=nInf(r.depositar); return d>=rg[0]&&d<rg[1]; })); })
       .filter(function(f){ return f[1]!=='0'; })),
@@ -3838,27 +4178,55 @@ function copiarConsolidacion(){
   copiarTexto(txt);
 }
 
-// ══ ORGANIZACIÓN ══
+// ══ ORGANIZACIÓN (v51): tablero compartido ══
 //
-// Vista rapida del dia a dia (como el Excel "Entregas"), separada de Envios:
-// aqui se anota todo segun va entrando, y cuando una fila esta lista se manda
-// a Envios con el boton "Enviar" (abre el formulario ya rellenado). No se
-// sincroniza con Google Sheets: vive solo en este telefono, igual que
-// db.envios antes de pulsar "Sincronizar".
-var orgRecMunicipio = '';
+// Un tablero por pestaña (EUA→Cuba, Cuba→EUA, De tío pa' cá) con tres
+// columnas: Pedidos realizados → Captura de pantalla → Confirmado por Rafael.
+// Antes vivia solo en cada telefono; ahora cada tarjeta se guarda en
+// db.orgTarjetas y sube a la hoja "Organizacion" (script 5.7) por la cola de
+// Cuentas (prefijo o:), asi la ven todos los usuarios. Solo el dueño confirma
+// o quita la confirmacion. La foto de la captura se sube a Google Drive (el
+// script guarda su ID) y se ve en la app. Borrar = marcar borrado, para que
+// desaparezca tambien en los otros telefonos. Cuando una tarjeta esta lista,
+// "Pasar a Envíos" abre el formulario de Envio ya rellenado.
+var orgRecMunicipio = '', orgScriptViejo=false, orgSubiendo={}, fotosOrg={}, orgArrastrando='';
+var ESTADOS_ORG=[['pedido','📝','Pedidos realizados'],['captura','📷','Captura de pantalla'],['confirmado','✅','Confirmado por Rafael']];
+var NOMBRES_TAB_ORG={eua:'EUA → Cuba', cuba:'Cuba → EUA', tio:"De tío pa' cá"};
+
+function orgDB(){ db.orgTarjetas=db.orgTarjetas||[]; if(!db.orgMigrada) migrarOrg(); return db.orgTarjetas; }
+/** Las filas de la Organizacion vieja (solo en este telefono) pasan al tablero y se suben. */
+function migrarOrg(){
+  db.orgMigrada=true;
+  var viejas=db.organizacion||{};
+  ['eua','cuba','tio'].forEach(function(tab){
+    (viejas[tab]||[]).forEach(function(r){
+      if(!r||!r.id||db.orgTarjetas.some(function(x){ return x.id===r.id; })) return;
+      var t=Object.assign({}, r, {tab:tab, estado:r.confirm?'confirmado':(r.captura?'captura':'pedido'),
+        creado:r.creado||ahoraIso(), creadoPor:r.creadoPor||currentUser()||'', hist:r.hist||[], mod:ahoraIso()});
+      delete t.captura; delete t.confirm;
+      db.orgTarjetas.push(t);
+      cuentasDB(); marcarPendCuenta('o:'+t.id);
+    });
+  });
+  saveDB();
+}
+function orgPorId(id){ return orgDB().find(function(x){ return x.id===id; }); }
+function tarjetasTab(tab){ return orgDB().filter(function(t){ return t.tab===tab && !t.borrado; }); }
+function histOrg(t, e){ t.hist=(t.hist||[]).concat([{e:e, t:ahoraIso(), u:currentUser()||''}]).slice(-30); }
+function guardarOrgLocal(t){
+  orgDB(); cuentasDB(); t.mod=ahoraIso(); t.modPor=currentUser()||'';
+  var i=db.orgTarjetas.findIndex(function(x){ return x.id===t.id; });
+  if(i<0) db.orgTarjetas.push(t); else db.orgTarjetas[i]=t;
+  marcarPendCuenta('o:'+t.id); saveDB(); empujarCuentas();
+}
+function renderOrganizacionSiVisible(){ var s=document.getElementById('sec-organizacion'); if(s&&s.classList.contains('active')) renderOrganizacion(); }
+function numOrg(v){ return parseFloat(String(v||'').replace(/,/g,''))||0; }
 
 function filterOrgTab(tab, btn){
   orgTab = tab;
   document.querySelectorAll('#sec-organizacion .tmini .tmi').forEach(function(b){ b.classList.remove('on'); });
   if(btn) btn.classList.add('on');
   renderOrganizacion();
-}
-
-function toggleChip(id){
-  var b = document.getElementById(id);
-  var on = !b.classList.contains('on');
-  b.classList.toggle('on', on);
-  b.textContent = (on?'✓':'—') + (id==='org-chk-captura' ? ' Captura transf.' : ' Confirmación');
 }
 
 function toggleOrgAdd(){
@@ -3870,29 +4238,21 @@ function toggleOrgAdd(){
 
 function limpiarOrgForm(){
   document.getElementById('org-edit-id').value='';
-  document.getElementById('org-form-ttl').textContent='➕ Nueva fila';
+  document.getElementById('org-form-ttl').textContent='➕ Nuevo pedido';
   ['org-env-nombre','org-env-cant','org-rec-nombre','org-entregar','org-direccion','org-mensaj','org-obs'].forEach(function(id){
     document.getElementById(id).value='';
   });
   var p = today().split('-');
   document.getElementById('org-fecha').value = p[2]+'/'+p[1];
   orgRecMunicipio='';
-  ['org-chk-captura','org-chk-confirm'].forEach(function(id){
-    var b=document.getElementById(id);
-    b.classList.remove('on');
-  });
-  document.getElementById('org-chk-captura').textContent='— Captura transf.';
-  document.getElementById('org-chk-confirm').textContent='— Confirmación';
 }
 
-// Rellena el formulario con los datos de una fila ya existente para
-// modificarla. guardarOrgRow() distingue si es alta o edicion por
-// org-edit-id — nunca por si el formulario estaba abierto o cerrado.
-function editarOrgRow(tab,id){
-  var r = db.organizacion[tab].find(function(x){ return x.id===id; });
+// Rellena el formulario con los datos de una tarjeta para modificarla.
+function editarOrgRow(id){
+  var r = orgPorId(id);
   if(!r) return;
   document.getElementById('org-edit-id').value = id;
-  document.getElementById('org-form-ttl').textContent = '✏️ Editar fila';
+  document.getElementById('org-form-ttl').textContent = '✏️ Editar pedido #'+(r.no||'');
   document.getElementById('org-fecha').value = r.fecha||'';
   document.getElementById('org-env-nombre').value = r.envNombre||'';
   document.getElementById('org-env-cant').value = r.envCant||'';
@@ -3902,9 +4262,6 @@ function editarOrgRow(tab,id){
   document.getElementById('org-mensaj').value = r.mensaj||'';
   document.getElementById('org-obs').value = r.obs||'';
   orgRecMunicipio = r.municipio||'';
-  var bc=document.getElementById('org-chk-captura'), bf=document.getElementById('org-chk-confirm');
-  bc.classList.toggle('on', !!r.captura); bc.textContent=(r.captura?'✓':'—')+' Captura transf.';
-  bf.classList.toggle('on', !!r.confirm); bf.textContent=(r.confirm?'✓':'—')+' Confirmación';
   var box=document.getElementById('org-add-form');
   box.style.display='block';
   box.scrollIntoView({behavior:'smooth',block:'start'});
@@ -3939,8 +4296,7 @@ function filterOrgDD(which){
   list.classList.add('open');
 }
 
-// Al elegir el cliente de "Recibe", autocompletar Direccion y Mensajeria —
-// igual que seleccionarClienteOp() hace en el formulario de Envios.
+// Al elegir el cliente de "Recibe", autocompletar Direccion y Mensajeria.
 function seleccionarClienteOrg(which, nombre){
   if(which!=='rec') return;
   var cliente = findClientByName(nombre);
@@ -3957,7 +4313,6 @@ function guardarOrgRow(){
   var recNombre = document.getElementById('org-rec-nombre').value.trim();
   if(!envNombre && !recNombre){ alert('Introduce al menos un nombre (Envía o Recibe).'); return; }
   var editId = document.getElementById('org-edit-id').value;
-  var rows = db.organizacion[orgTab];
   var campos = {
     fecha: document.getElementById('org-fecha').value.trim(),
     envNombre: envNombre,
@@ -3967,53 +4322,108 @@ function guardarOrgRow(){
     direccion: document.getElementById('org-direccion').value.trim(),
     municipio: orgRecMunicipio,
     mensaj: document.getElementById('org-mensaj').value.trim(),
-    obs: document.getElementById('org-obs').value.trim(),
-    captura: document.getElementById('org-chk-captura').classList.contains('on'),
-    confirm: document.getElementById('org-chk-confirm').classList.contains('on')
+    obs: document.getElementById('org-obs').value.trim()
   };
+  var t;
   if(editId){
-    // Edicion: se pisan los campos del formulario, sin tocar id/no/enviado.
-    var idx = rows.findIndex(function(r){ return r.id===editId; });
-    if(idx===-1){ alert('Esta fila ya no existe (puede que se haya borrado).'); }
-    else rows[idx] = Object.assign({}, rows[idx], campos);
+    var ya=orgPorId(editId);
+    if(!ya||ya.borrado){ alert('Esta tarjeta ya no existe (puede que se haya borrado).'); return; }
+    t=Object.assign({}, ya, campos);
   } else {
-    var maxNo = rows.reduce(function(m,r){ return Math.max(m, parseInt(r.no,10)||0); }, 0);
-    rows.push(Object.assign({id:uid(), no:maxNo+1, enviado:false}, campos));
+    var maxNo = orgDB().filter(function(x){ return x.tab===orgTab; }).reduce(function(m,r){ return Math.max(m, parseInt(r.no,10)||0); }, 0);
+    t=Object.assign({id:uid(), tab:orgTab, no:maxNo+1, estado:'pedido', enviado:false, fotoId:'', creado:ahoraIso(), creadoPor:currentUser()||'', hist:[]}, campos);
+    histOrg(t,'pedido');
   }
-  saveDB();
+  guardarOrgLocal(t);
   toggleOrgAdd();
   renderOrganizacion();
 }
 
-function borrarOrgRow(tab,id){
-  if(!confirm('¿Eliminar esta fila?')) return;
-  db.organizacion[tab] = db.organizacion[tab].filter(function(r){ return r.id!==id; });
-  saveDB();
-  renderOrganizacion();
+function borrarOrgRow(id){
+  var t=orgPorId(id); if(!t) return;
+  if(!confirm('¿Borrar el pedido #'+(t.no||'')+' ('+(t.envNombre||'—')+' → '+(t.recNombre||'—')+')? Se borra para todos.')) return;
+  t.borrado=true; histOrg(t,'borrado');
+  guardarOrgLocal(t); renderOrganizacion();
 }
 
-function toggleOrgCaptura(tab,id){
-  var r = db.organizacion[tab].find(function(x){ return x.id===id; });
-  if(!r) return;
-  r.captura = !r.captura;
-  saveDB();
-  renderOrganizacion();
+/** Mover de columna. Solo el dueño confirma o quita la confirmacion. */
+function moverOrg(id, estado){
+  var t=orgPorId(id); if(!t||t.borrado||t.estado===estado) return;
+  if((estado==='confirmado'||t.estado==='confirmado') && !esDueno()){ alert('Solo Rafael (dueño) puede confirmar o quitar la confirmación.'); return; }
+  t.estado=estado; histOrg(t, estado);
+  guardarOrgLocal(t); renderOrganizacion();
 }
 
-function toggleOrgConfirm(tab,id){
-  var r = db.organizacion[tab].find(function(x){ return x.id===id; });
-  if(!r) return;
-  r.confirm = !r.confirm;
-  saveDB();
-  renderOrganizacion();
+// --- foto de la captura ---
+function elegirFotoOrg(id){
+  if(!gsUrl()||!navigator.onLine){ alert('Para subir la foto hace falta internet.'); return; }
+  var inp=document.getElementById('org-foto-input');
+  inp.value=''; inp.setAttribute('data-id', id); inp.click();
+}
+/** Achica la foto (max 1400 px, JPEG) para que suba rapido. */
+function comprimirFoto(file, max, calidad){
+  return new Promise(function(ok, mal){
+    var lector=new FileReader();
+    lector.onerror=function(){ mal(new Error('no se pudo leer la foto')); };
+    lector.onload=function(){
+      var img=new Image();
+      img.onerror=function(){ mal(new Error('ese archivo no es una imagen')); };
+      img.onload=function(){
+        var k=Math.min(1, max/Math.max(img.width, img.height)), c=document.createElement('canvas');
+        c.width=Math.max(1,Math.round(img.width*k)); c.height=Math.max(1,Math.round(img.height*k));
+        var g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0,c.width,c.height);
+        ok(c.toDataURL('image/jpeg', calidad));
+      };
+      img.src=lector.result;
+    };
+    lector.readAsDataURL(file);
+  });
+}
+function fotoOrgElegida(inp){
+  var id=inp.getAttribute('data-id'), file=inp.files&&inp.files[0], t=orgPorId(id);
+  if(!file||!t) return;
+  orgSubiendo[id]=true; renderOrganizacion();
+  comprimirFoto(file, 1400, 0.75).then(function(datos){
+    fotosOrg['_'+id]=datos;
+    return enviarAlScript(gsUrl(),{action:'subirCaptura', id:id, tipo:'image/jpeg', datos:datos,
+      nombre:'Captura '+NOMBRES_TAB_ORG[t.tab]+' '+(t.no||'')+' '+(t.recNombre||t.envNombre||''),
+      registro:NOMBRES_TAB_ORG[t.tab]+' #'+(t.no||'?')+' · '+(t.envNombre||'—')+' → '+(t.recNombre||'—')});
+  }).then(function(res){
+    if(!res||res.ok===false){
+      var e=txt(res&&res.error);
+      throw new Error(/Accion no reconocida/i.test(e)?'el script todavía no tiene la versión 5.7.'
+        :/DriveApp|autoriz|permission|permiso/i.test(e)?'falta darle permiso de Google Drive al script (en Apps Script, ejecuta una vez la función "autorizar").':e||'el script no respondió.');
+    }
+    var t2=orgPorId(id); if(!t2) return;
+    fotosOrg[res.fotoId]=fotosOrg['_'+id];
+    t2.fotoId=res.fotoId; histOrg(t2,'foto');
+    if(t2.estado==='pedido'){ t2.estado='captura'; histOrg(t2,'captura'); }
+    guardarOrgLocal(t2);
+  }).catch(function(e){ alert('No se pudo subir la foto: '+e.message); })
+    .then(function(){ delete orgSubiendo[id]; delete fotosOrg['_'+id]; renderOrganizacion(); });
+}
+function verFotoOrg(id){
+  var t=orgPorId(id); if(!t||!t.fotoId) return;
+  var cuerpo=document.getElementById('org-foto-body');
+  document.getElementById('org-foto-ttl').textContent='📷 Captura · #'+(t.no||'')+' '+(t.envNombre||'—')+' → '+(t.recNombre||'—');
+  openModal('modal-org-foto');
+  var pintar=function(src){ cuerpo.innerHTML='<img src="'+src+'" alt="Captura de la transferencia" style="max-width:100%;border-radius:10px;display:block;margin:0 auto">'
+    +(t.estado==='captura'&&esDueno()?'<button class="btn btn-ok" style="width:100%;margin-top:.8rem" onclick="closeModal(\'modal-org-foto\');moverOrg(\''+t.id+'\',\'confirmado\')">✅ Confirmar</button>':''); };
+  if(fotosOrg[t.fotoId]) return pintar(fotosOrg[t.fotoId]);
+  if(!gsUrl()||!navigator.onLine){ cuerpo.innerHTML='<div class="empty">Sin internet: la foto está en Google Drive.</div>'; return; }
+  cuerpo.innerHTML='<div class="empty">Cargando la foto…</div>';
+  enviarAlScript(gsUrl(),{action:'verCaptura', fotoId:t.fotoId}).then(function(res){
+    if(!res||res.ok===false) throw new Error(txt(res&&res.error)||'no respondió');
+    fotosOrg[t.fotoId]='data:'+(res.tipo||'image/jpeg')+';base64,'+res.datos;
+    pintar(fotosOrg[t.fotoId]);
+  }).catch(function(e){ cuerpo.innerHTML='<div class="empty">No se pudo cargar la foto: '+escPortal(e.message)+'</div>'; });
 }
 
 // Puente a Envios: abre el formulario de Nueva operacion ya rellenado con los
-// datos de esta fila. La fila solo se marca "Enviado" si de verdad se guarda
-// la operacion (ver el bloque en saveOp() que revisa window._orgBridge) — si
-// se cancela el formulario, esta fila se queda como estaba.
-function enviarOrgRow(tab,id){
-  var r = db.organizacion[tab].find(function(x){ return x.id===id; });
+// datos de esta tarjeta. Solo se marca "En Envíos" si de verdad se guarda la
+// operacion (ver el bloque en saveOp() que revisa window._orgBridge).
+function enviarOrgRow(id){
+  var r = orgPorId(id);
   if(!r) return;
   clearOpForm();
   document.getElementById('dd-usa').value = r.envNombre||'';
@@ -4022,7 +4432,7 @@ function enviarOrgRow(tab,id){
   if(r.municipio) document.getElementById('op-municipio').value = r.municipio;
   var mFecha = String(r.fecha||'').match(/^(\d{1,2})\/(\d{1,2})/);
   if(mFecha) document.getElementById('op-dia').value = parseInt(mFecha[1],10);
-  var ent = parseFloat(String(r.entregar).replace(/,/g,'')) || 0;
+  var ent = numOrg(r.entregar);
   if(ent) document.getElementById('op-ent').value = ent;
   if(r.mensaj!==undefined && String(r.mensaj).trim()!==''){
     opMensAuto = false;
@@ -4030,113 +4440,92 @@ function enviarOrgRow(tab,id){
   }
   document.getElementById('op-notas').value = r.obs||'';
   calcularDeposito();
-  window._orgBridge = {tab:tab, id:id};
+  window._orgBridge = {id:id};
   document.getElementById('op-modal-ttl').textContent='Nueva operación (de Organización)';
   openModal('modal-op');
 }
 
-function editarOrgObs(tab,id){
-  var r = db.organizacion[tab].find(function(x){ return x.id===id; });
+function editarOrgObs(id){
+  var r = orgPorId(id);
   if(!r) return;
   var nueva = prompt('Observación:', r.obs||'');
-  if(nueva===null) return; // canceló
+  if(nueva===null) return;
   r.obs = nueva.trim();
-  saveDB();
+  guardarOrgLocal(r);
   renderOrganizacion();
+}
+
+function soltarOrg(ev, estado){
+  ev.preventDefault();
+  var col=ev.currentTarget; if(col) col.classList.remove('sobre');
+  var id=orgArrastrando||(ev.dataTransfer&&ev.dataTransfer.getData('text/plain'));
+  orgArrastrando='';
+  if(id) moverOrg(id, estado);
+}
+
+function tarjetaOrg(t){
+  var tio=t.tab==='tio';
+  var lEnv=tio?'Enviamos a':'Envía', lRec=tio?'Nos entrega':'Recibe';
+  var sub=orgSubiendo[t.id], dueno=esDueno(), acc=[];
+  if(t.estado==='pedido'){
+    acc.push(sub?'<span class="kc-sub-txt">⏳ Subiendo foto…</span>':'<button class="btn btn-ok btn-sm" onclick="elegirFotoOrg(\''+t.id+'\')">📷 Subir captura</button>');
+    acc.push('<button class="kc-mini" title="Pasar a Captura sin foto" onclick="moverOrg(\''+t.id+'\',\'captura\')">→</button>');
+  } else if(t.estado==='captura'){
+    acc.push('<button class="kc-mini" title="Volver a Pedidos" onclick="moverOrg(\''+t.id+'\',\'pedido\')">←</button>');
+    if(t.fotoId) acc.push('<button class="btn btn-out btn-sm" onclick="verFotoOrg(\''+t.id+'\')">🖼️ Ver</button>');
+    acc.push(sub?'<span class="kc-sub-txt">⏳ Subiendo…</span>':'<button class="btn btn-out btn-sm" onclick="elegirFotoOrg(\''+t.id+'\')">📷'+(t.fotoId?' Cambiar':' Subir')+'</button>');
+    acc.push(dueno?'<button class="btn btn-ok btn-sm" onclick="moverOrg(\''+t.id+'\',\'confirmado\')">✅ Confirmar</button>':'<span class="kc-sub-txt">Espera a Rafael</span>');
+  } else {
+    if(dueno) acc.push('<button class="kc-mini" title="Quitar la confirmación" onclick="moverOrg(\''+t.id+'\',\'captura\')">←</button>');
+    if(t.fotoId) acc.push('<button class="btn btn-out btn-sm" onclick="verFotoOrg(\''+t.id+'\')">🖼️ Ver</button>');
+    acc.push(t.enviado?'<span class="org-sent-bdg">✅ En Envíos</span>':'<button class="org-send-btn" onclick="enviarOrgRow(\''+t.id+'\')">📤 Pasar a Envíos</button>');
+  }
+  return '<div class="kcard" draggable="true" ondragstart="orgArrastrando=\''+t.id+'\';event.dataTransfer.setData(\'text/plain\',\''+t.id+'\')">'
+    +'<div class="kc-top"><b>#'+escPortal(String(t.no||''))+'</b><span>'+escPortal(t.fecha||'')+(t.fotoId?' · 📷':'')+'</span>'
+    +'<span class="kc-tools"><button class="org-del-btn" onclick="editarOrgRow(\''+t.id+'\')" title="Editar">✏️</button><button class="org-del-btn" onclick="borrarOrgRow(\''+t.id+'\')" title="Borrar">🗑️</button></span></div>'
+    +'<div class="kc-l"><span>'+lEnv+'</span><b>'+escPortal(t.envNombre||'—')+'</b>'+(t.envCant?'<em>'+escPortal(t.envCant)+'</em>':'')+'</div>'
+    +'<div class="kc-l"><span>'+lRec+'</span><b>'+escPortal(t.recNombre||'—')+'</b>'+(t.entregar?'<em>'+escPortal(t.entregar)+'</em>':'')+'</div>'
+    +((t.direccion||t.mensaj)?'<div class="kc-dir">📍 '+escPortal(t.direccion||'—')+(String(t.mensaj||'').trim()!==''?' · 🛵 '+escPortal(t.mensaj):'')+'</div>':'')
+    +'<div class="kc-obs" onclick="editarOrgObs(\''+t.id+'\')" title="Tocar para editar">'+(t.obs?escPortal(t.obs):'<span style="color:var(--g4)">+ observación</span>')+'</div>'
+    +'<div class="kc-by">'+(t.creadoPor?'por '+escPortal(t.creadoPor):'')+'</div>'
+    +'<div class="kc-acc">'+acc.join('')+'</div></div>';
 }
 
 function renderOrganizacion(){
   var wrap = document.getElementById('org-tbl-wrap');
-  if(!wrap) return; // seccion todavia no esta en el DOM (no deberia pasar, defensivo)
-  var hasChk = orgTab==='eua';
-  var labelEnv = orgTab==='tio' ? 'Enviamos a' : 'Envía';
-  var labelRec = orgTab==='tio' ? 'Nos entrega' : 'Recibe';
-  var labelEntregar = orgTab==='tio' ? 'Recibimos' : 'Entregar';
-  var rows = db.organizacion[orgTab]||[];
-
-  var btnCaptura=document.getElementById('org-btn-captura'), btnConfirm=document.getElementById('org-btn-confirm'),
-      chkRow=document.getElementById('org-chk-row');
-  if(btnCaptura) btnCaptura.style.display = hasChk?'':'none';
-  if(btnConfirm) btnConfirm.style.display = hasChk?'':'none';
-  if(chkRow) chkRow.style.display = hasChk?'':'none';
-
-  var thead = '<tr>'
-    +'<th rowspan="2">No</th><th rowspan="2">Fecha</th>'
-    +'<th colspan="2">'+labelEnv+'</th>'
-    +'<th colspan="3">'+labelRec+'</th>'
-    +(hasChk?'<th rowspan="2">Captura<br>transf.</th><th rowspan="2">Confirm.<br>nuestra</th>':'')
-    +'<th rowspan="2">Observación</th>'
-    +'<th rowspan="2">En el<br>sistema</th>'
-    +'<th rowspan="2"></th>'
-    +'<th rowspan="2"></th>'
-    +'</tr><tr><th>Nombre</th><th>Cant.</th><th>Nombre</th><th>'+labelEntregar+'</th><th>Dirección / Mensaj.</th></tr>';
-
-  var body = '';
-  if(!rows.length){
-    body = '<tr><td colspan="'+(hasChk?13:11)+'" style="text-align:center;color:var(--g4);padding:1rem">Sin filas todavía</td></tr>';
-  } else {
-    rows.forEach(function(r){
-      var dirMens = (r.direccion||'—')+' · '+((r.mensaj!==undefined && String(r.mensaj).trim()!=='')?r.mensaj:'—');
-      body += '<tr>'
-        +'<td>'+r.no+'</td><td>'+(r.fecha||'')+'</td>'
-        +'<td>'+txt(r.envNombre)+'</td><td class="num">'+txt(r.envCant)+'</td>'
-        +'<td>'+txt(r.recNombre)+'</td><td class="num">'+txt(r.entregar)+'</td>'
-        +'<td>'+dirMens+'</td>';
-      if(hasChk){
-        body += '<td class="chkcell '+(r.captura?'yes':'no')+'" onclick="toggleOrgCaptura(\''+orgTab+'\',\''+r.id+'\')">'+(r.captura?'X':'—')+'</td>'
-              + '<td class="chkcell '+(r.confirm?'yes':'no')+'" onclick="toggleOrgConfirm(\''+orgTab+'\',\''+r.id+'\')">'+(r.confirm?'X':'—')+'</td>';
-      }
-      body += '<td class="obs" style="cursor:pointer" onclick="editarOrgObs(\''+orgTab+'\',\''+r.id+'\')" title="Tocar para editar">'
-        +(txt(r.obs)||'<span style="color:var(--g3)">— tocar para añadir —</span>')+'</td>'
-        +'<td>'+(r.enviado
-            ? '<span class="org-sent-bdg">✅ Enviado</span>'
-            : '<button class="org-send-btn" onclick="enviarOrgRow(\''+orgTab+'\',\''+r.id+'\')">📤 Enviar</button>')+'</td>'
-        +'<td><button class="org-del-btn" onclick="editarOrgRow(\''+orgTab+'\',\''+r.id+'\')" title="Editar">✏️</button></td>'
-        +'<td><button class="org-del-btn" onclick="borrarOrgRow(\''+orgTab+'\',\''+r.id+'\')" title="Borrar">🗑️</button></td>'
-        +'</tr>';
-    });
-  }
-
-  wrap.innerHTML = '<div class="tbl-wrap"><table class="tbl"><thead>'+thead+'</thead><tbody>'+body+'</tbody></table></div>';
+  if(!wrap) return;
+  var lEntregar = orgTab==='tio' ? 'Recibimos' : 'Por entregar';
+  var T=tarjetasTab(orgTab).sort(function(a,b){ return (parseInt(a.no,10)||0)-(parseInt(b.no,10)||0); });
+  var aviso='';
+  if(orgScriptViejo) aviso='<div class="card" style="border-left:4px solid var(--warn);font-size:.8rem;line-height:1.5">El tablero se está guardando solo en este celular: el script todavía no tiene la versión 5.7. Cuando lo actualices, se sube solo y lo ven todos.</div>';
+  wrap.innerHTML=aviso+'<div class="kanban">'+ESTADOS_ORG.map(function(e){
+    var L=T.filter(function(t){ return (t.estado||'pedido')===e[0]; });
+    var tot=L.reduce(function(s,t){ return s+numOrg(t.entregar); },0);
+    return '<div class="kcol" data-estado="'+e[0]+'" ondragover="event.preventDefault();this.classList.add(\'sobre\')" ondragleave="this.classList.remove(\'sobre\')" ondrop="soltarOrg(event,\''+e[0]+'\')">'
+      +'<div class="kcol-hdr"><span>'+e[1]+' '+e[2]+'</span><b>'+L.length+'</b></div>'
+      +(tot?'<div class="kcol-sub">'+lEntregar+': '+fmtMoney(tot)+'</div>':'')
+      +(L.length?L.map(tarjetaOrg).join(''):'<div class="kcol-vacia">Nada aquí</div>')+'</div>';
+  }).join('')+'</div>';
 }
 
-function abrirResumenOrg(tipo){
-  var rows = db.organizacion[orgTab]||[];
+function abrirResumenOrg(){
+  var rows = tarjetasTab(orgTab);
   var ttl = document.getElementById('org-resumen-ttl');
   var body = document.getElementById('org-resumen-body');
   var html = '';
-
-  if(tipo==='money'){
-    ttl.textContent = '💰 Por entregar, por persona';
-    var porNombre = {};
-    rows.forEach(function(r){
-      var nom = txt(r.recNombre).trim();
-      if(!nom) return;
-      var n = parseFloat(String(r.entregar).replace(/,/g,''))||0;
-      porNombre[nom] = (porNombre[nom]||0) + n;
-    });
-    var lista = Object.keys(porNombre).map(function(n){ return {nombre:n, total:porNombre[n]}; })
-      .sort(function(a,b){ return b.total-a.total; });
-    var totalGeneral = lista.reduce(function(s,x){ return s+x.total; },0);
-    html += '<div class="sum-grand"><span>Total pendiente</span><span>'+fmtMoney(totalGeneral)+'</span></div>';
-    if(!lista.length) html += '<div class="sum-item" style="color:var(--g4)">No hay nombres de "Recibe" en esta pestaña todavía.</div>';
-    else lista.forEach(function(x){ html += '<div class="sum-row"><span>'+txt(x.nombre)+'</span><b>'+fmtMoney(x.total)+'</b></div>'; });
-  } else {
-    var campo = tipo==='captura' ? 'captura' : 'confirm';
-    var etiqueta = tipo==='captura' ? 'Captura de transferencia' : 'Confirmación nuestra';
-    var icono = tipo==='captura' ? '📋' : '✅';
-    ttl.textContent = icono+' '+etiqueta;
-    var ok = rows.filter(function(r){ return r[campo]; });
-    var miss = rows.filter(function(r){ return !r[campo]; });
-    html += '<div class="sum-grand"><span>Completas</span><span>'+ok.length+' de '+rows.length+'</span></div>';
-    html += '<div class="sum-grp-ttl">⚠️ Faltan ('+miss.length+')</div>';
-    if(!miss.length) html += '<div class="sum-item" style="color:var(--g4)">Ninguna, todas completas.</div>';
-    else miss.forEach(function(r){ html += '<div class="sum-item miss">#'+r.no+' · '+txt(r.envNombre)+' → '+txt(r.recNombre)+'</div>'; });
-    html += '<div class="sum-grp-ttl">✓ Completas ('+ok.length+')</div>';
-    if(!ok.length) html += '<div class="sum-item" style="color:var(--g4)">Ninguna todavía.</div>';
-    else ok.forEach(function(r){ html += '<div class="sum-item ok">#'+r.no+' · '+txt(r.envNombre)+' → '+txt(r.recNombre)+'</div>'; });
-  }
-
+  ttl.textContent = '💰 Por entregar, por persona';
+  var porNombre = {};
+  rows.forEach(function(r){
+    var nom = txt(r.recNombre).trim();
+    if(!nom) return;
+    porNombre[nom] = (porNombre[nom]||0) + numOrg(r.entregar);
+  });
+  var lista = Object.keys(porNombre).map(function(n){ return {nombre:n, total:porNombre[n]}; })
+    .sort(function(a,b){ return b.total-a.total; });
+  var totalGeneral = lista.reduce(function(s,x){ return s+x.total; },0);
+  html += '<div class="sum-grand"><span>Total</span><span>'+fmtMoney(totalGeneral)+'</span></div>';
+  if(!lista.length) html += '<div class="sum-item" style="color:var(--g4)">No hay nombres de "Recibe" en este tablero todavía.</div>';
+  else lista.forEach(function(x){ html += '<div class="sum-row"><span>'+txt(x.nombre)+'</span><b>'+fmtMoney(x.total)+'</b></div>'; });
   body.innerHTML = html;
   openModal('modal-org-resumen');
 }
@@ -4169,6 +4558,8 @@ function editMens(id){
 
 function deleteMens(id){
   if(!confirm('¿Eliminar este mensajero?')) return;
+  var mb=db.mensajeros.find(function(m){ return m.id===id; });
+  if(mb) auditarLocal('Eliminó','Mensajero',txt(mb.nombre), id, [['Nombre',txt(mb.nombre),''],['Teléfono',txt(mb.tel),'']]);
   db.mensajeros=db.mensajeros.filter(function(m){ return m.id!==id; });
   saveDB(); renderAll();
 }
@@ -4392,6 +4783,9 @@ function editCliente(nombre){
 
 function deleteCliente(id){
   if(!confirm('¿Eliminar este cliente?')) return;
+  var cb=db.clientes.find(function(c){ return c.id===id; });
+  if(cb) auditarLocal('Eliminó','Cliente',txt(cb.nombre)+' (borrado en un celular)', id,
+    [['Nombre',txt(cb.nombre),''],['Teléfono',txt(cb.telefono),''],['Municipio',txt(cb.municipio),'']]);
   db.clientes=db.clientes.filter(function(c){ return c.id!==id; });
   saveDB(); renderClientes();
 }
@@ -5184,7 +5578,7 @@ function saveGsUrl(){
   alert('URL guardada correctamente.');
 }
 
-var APP_VERSION='v50 · 2026-12-14';
+var APP_VERSION='v51 · 2026-12-14';
 
 function pintarVersion(){
   var d=document.getElementById('app-version');
@@ -5291,17 +5685,25 @@ function interpretar(texto){
 }
 
 // POST con text/plain: sin limite de URL y sin preflight.
+// Cada peticion lleva quien la hace (_quien) y su sesion firmada (_token): el
+// script 5.7 lo usa para el historial de auditoria. Las versiones viejas lo ignoran.
+function conQuien(cuerpo){
+  var x=null; try{ x=sesion(); }catch(e){}
+  var q={_quien:(x&&x.usuario)||''};
+  if(x&&x.token) q._token=x.token;
+  return Object.assign(q, cuerpo);
+}
 function enviarAlScript(url, cuerpo){
   return fetch(url,{
     method:'POST',
     headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify(cuerpo)
+    body:JSON.stringify(conQuien(cuerpo))
   }).then(function(r){ return r.text(); }).then(interpretar);
 }
 
 // Plan B: por GET. Solo sirve para lotes pequenos, pero funciona donde POST falla.
 function enviarPorGet(url, cuerpo){
-  var q=url+'?data='+encodeURIComponent(JSON.stringify(cuerpo));
+  var q=url+'?data='+encodeURIComponent(JSON.stringify(conQuien(cuerpo)));
   if(q.length>7500) return Promise.reject(new Error('lote demasiado grande para GET'));
   return fetch(q,{method:'GET'}).then(function(r){ return r.text(); }).then(interpretar);
 }
@@ -5631,7 +6033,7 @@ function handleImport(e){
 
 function buildScriptText(){
   var s=`/**
- * MI NEGOCIO - Backend Apps Script  ·  version 5.6
+ * MI NEGOCIO - Backend Apps Script  ·  version 5.7
  * Libro "Contabilidad_Remesas"
  *
  * ADAPTADO A LO QUE LA APP ENVIA DE VERDAD:
@@ -5713,10 +6115,11 @@ function manejar(e) {
     }
 
     var accion = p.action || datos.action || 'ping';
+    prepararAuditoria(datos);
 
     switch (accion) {
       case 'ping':
-        return json({ ok: true, message: 'Script activo', version: '5.6',
+        return json({ ok: true, message: 'Script activo', version: '5.7',
                       recibioPost: !!(e && e.postData && e.postData.contents),
                       metodo: (e && e.postData) ? 'POST' : 'GET' });
 
@@ -5783,6 +6186,14 @@ function manejar(e) {
       case 'getCuentas':          return json(leerCuentas());
       case 'saveCuentas':         return json(guardarCuentas(datos));
 
+      // --- organizacion: foto de la captura (Google Drive) ---
+      case 'subirCaptura':        return json(subirCaptura(datos));
+      case 'verCaptura':          return json(verCaptura(datos));
+
+      // --- historial de auditoria (solo lo lee un dueño) ---
+      case 'auditoria':           return json(registrarEventosApp(datos));
+      case 'getAuditoria':        return json(leerAuditoria(datos));
+
       // --- notificaciones push (ntfy) ---
       case 'probarNtfy':
         enviarNtfy('🔔 Prueba', 'Si ves esto en tu celular, las notificaciones funcionan.');
@@ -5797,6 +6208,7 @@ function manejar(e) {
 }
 
 function json(obj) {
+  try { guardarAuditoria(); } catch (e) { Logger.log('Auditoria: ' + e); }
   return ContentService.createTextOutput(JSON.stringify(obj))
                        .setMimeType(ContentService.MimeType.JSON);
 }
@@ -5896,6 +6308,7 @@ function guardarOperacion(d) {
   escribirAutoresOperacion(sh, fila, d);
 
   SpreadsheetApp.flush();
+  auditarOperaciones(sh, {}, [{ fila: fila, id: String(d.id || ''), nueva: true }]);
 
   return {
     ok: true,
@@ -6287,6 +6700,11 @@ function sincronizarClientes(lista) {
       }
       if (cambio) {
         sh.getRange(CLI.primera + idx, CLI.colNombre, 1, CLI.ancho).setValues([mezcla]);
+        var difC = [];
+        for (var jj = 1; jj < CAMPOS_AUDIT_CLI.length; jj++) {
+          if (String(prev[jj]) !== String(mezcla[jj])) difC.push([CAMPOS_AUDIT_CLI[jj], textoAudit(prev[jj]), textoAudit(mezcla[jj])]);
+        }
+        auditar('Modificó', 'Cliente', nombre, c.id || '', difC);
         actuales[idx] = mezcla;
         out.actualizados++;
       }
@@ -6300,6 +6718,7 @@ function sincronizarClientes(lista) {
       mapa[nombre.toLowerCase()] = pos;
       actuales[pos] = fila;
       out.nuevos++;
+      auditar('Creó', 'Cliente', nombre, c.id || '', cambiosCreacion(CAMPOS_AUDIT_CLI, fila));
     }
   }
 
@@ -6340,6 +6759,9 @@ function sincronizarOperaciones(envios) {
     else if (dias[i][0] === '' || dias[i][0] === null) libres.push(OP.primera + i);
   }
 
+  var filasExist = [];
+  envios.forEach(function (e) { var x = String(e.id || '').trim(); if (x && mapa[x]) filasExist.push(mapa[x]); });
+  var antesOp = leerFilasAuditOp(sh, filasExist), escritas = [];
   for (var k = 0; k < envios.length; k++) {
     var e = envios[k];
     var idApp = String(e.id || '').trim();
@@ -6347,6 +6769,7 @@ function sincronizarOperaciones(envios) {
     if (idApp && mapa[idApp]) {
       fila = mapa[idApp];
       out.actualizadas++;
+      escritas.push({ fila: fila, id: idApp, nueva: false });
     } else {
       if (!libres.length) {
         ampliarBloque(sh, OP.ultima, OP.formulas, 200);
@@ -6355,10 +6778,12 @@ function sincronizarOperaciones(envios) {
       }
       fila = libres.shift();
       out.nuevas++;
+      escritas.push({ fila: fila, id: idApp, nueva: true });
     }
     escribirFilaOperacion(sh, fila, e);
   }
   SpreadsheetApp.flush();
+  auditarOperaciones(sh, antesOp, escritas);
   return out;
 }
 
@@ -7710,6 +8135,9 @@ function appRegistro(d) {
                 rol: dueno ? 'dueno' : 'invitado', estado: dueno ? 'aprobado' : 'pendiente',
                 pedido: hoyApp(), aprobadoPor: dueno ? '(clave de administrador)' : '' };
   escribirUsuarioApp(c.sh, c.sh.getLastRow() + 1, nuevo);
+  _quienAudit = { usuario: nuevo.usuario, verificado: false };
+  auditar(nuevo.estado === 'aprobado' ? 'Creó' : 'Pidió acceso', 'Usuario de la app', nuevo.usuario, nuevo.usuario,
+          [['Tipo', '', nuevo.rol], ['Estado', '', nuevo.estado]]);
   if (!dueno) {
     try { enviarNtfy('👤 Pide acceso a la app', usuario + ' quiere entrar en Mi Negocio. Apruébalo en Config -> Usuarios.'); }
     catch (e) { Logger.log(e); }
@@ -7754,6 +8182,7 @@ function appCrearUsuario(d) {
   escribirUsuarioApp(c.sh, c.sh.getLastRow() + 1, {
     usuario: usuario, huella: huellaClave(sal, clave), sal: sal,
     rol: rolPedidoApp(d), estado: 'aprobado', pedido: hoyApp(), aprobadoPor: yo.usuario });
+  auditar('Creó', 'Usuario de la app', usuario, usuario, [['Tipo', '', rolPedidoApp(d)], ['Estado', '', 'aprobado']]);
   return { ok: true };
 }
 
@@ -7772,8 +8201,10 @@ function appGestionUsuario(d) {
   if (u.usuario === yo.usuario && (d.accion === 'borrar' || d.accion === 'bloquear' || d.accion === 'rechazar'))
     return { ok: false, error: 'No puedes quitarte el acceso a ti mismo.' };
 
+  var antesU = { rol: u.rol, estado: u.estado };
   if (d.accion === 'borrar' || d.accion === 'rechazar') {
     c.sh.deleteRow(u.fila);
+    auditar('Eliminó', 'Usuario de la app', u.usuario, u.usuario, [['Tipo', u.rol, ''], ['Estado', u.estado, '']]);
     return { ok: true };
   }
   if (d.accion === 'aprobar') { u.estado = 'aprobado'; u.aprobadoPor = yo.usuario; if (d.rol) u.rol = rolPedidoApp(d); }
@@ -7785,6 +8216,11 @@ function appGestionUsuario(d) {
     u.sal = Utilities.getUuid(); u.huella = huellaClave(u.sal, nueva);
   } else return { ok: false, error: 'Acción no reconocida.' };
   escribirUsuarioApp(c.sh, u.fila, u);
+  var difU = [];
+  if (antesU.rol !== u.rol) difU.push(['Tipo', antesU.rol, u.rol]);
+  if (antesU.estado !== u.estado) difU.push(['Estado', antesU.estado, u.estado]);
+  if (d.accion === 'clave') difU.push(['Contraseña', '(oculta)', '(cambiada)']);
+  auditar('Modificó', 'Usuario de la app', u.usuario, u.usuario, difU);
   return { ok: true };
 }
 
@@ -7884,12 +8320,9 @@ function filasMovCuentas() {
 
 function leerCuentas() {
   try { asegurarDashboardMensajeros(); } catch (e) { Logger.log(e); }
-  var c = filasCuentas().lista, m = filasMovCuentas().lista, g = filasGastos().lista, k = filasCierres().lista;
-  c.forEach(function (x) { delete x.fila; });
-  m.forEach(function (x) { delete x.fila; });
-  g.forEach(function (x) { delete x.fila; });
-  k.forEach(function (x) { delete x.fila; });
-  return { ok: true, cuentas: c, movs: m, gastos: g, cierres: k, conGastos: true, conCierres: true };
+  var c = filasCuentas().lista, m = filasMovCuentas().lista, g = filasGastos().lista, k = filasCierres().lista, o = filasOrg().lista;
+  [c, m, g, k, o].forEach(function (l) { l.forEach(function (x) { delete x.fila; }); });
+  return { ok: true, cuentas: c, movs: m, gastos: g, cierres: k, org: o, conGastos: true, conCierres: true, conOrg: true };
 }
 
 /**
@@ -7981,6 +8414,272 @@ function avisarCierre(k, nombreCaja) {
              (nombreCaja || 'Caja') + ': ' + (dif < 0 ? 'faltan ' : 'sobran ') + f(Math.abs(dif)) +
              ' (contado ' + f(k.contado) + ', en la app ' + f(k.saldo) + ')' +
              (k.responsable ? ' · ' + k.responsable : ''));
+}
+
+// ============================================================
+// ORGANIZACION (v5.7): tablero compartido, hoja "Organizacion"
+// ------------------------------------------------------------
+// Antes vivia solo en cada telefono. Ahora cada tarjeta es una fila (por ID)
+// y se sube y se baja como las cuentas (gana el cambio mas reciente). Estado:
+// pedido -> captura -> confirmado. Borrar = marcar Borrado (asi desaparece
+// tambien de los otros telefonos). La foto de la captura se guarda en una
+// carpeta de Google Drive y aqui solo queda su ID.
+// ============================================================
+var ENC_ORG = ['ID', 'Tablero', 'No', 'Fecha', 'Envia', 'Cant.', 'Recibe', 'Entregar', 'Direccion', 'Municipio',
+               'Mensajeria', 'Observacion', 'Estado', 'Foto ID', 'Pasado a Envios', 'Historial',
+               'Creado por', 'Creado', 'Modificado por', 'Modificado', 'Borrado'];
+var TABLEROS_ORG = { eua: 'EUA → Cuba', cuba: 'Cuba → EUA', tio: "De tío pa' cá" };
+var ESTADOS_ORG = { pedido: 'Pedidos realizados', captura: 'Captura de pantalla', confirmado: 'Confirmado por Rafael' };
+
+function filasOrg() {
+  var sh = hojaPortal('Organizacion', ENC_ORG);
+  var v = sh.getDataRange().getValues(), lista = [];
+  for (var i = 1; i < v.length; i++) {
+    var id = String(v[i][0] || '').trim();
+    if (!id) continue;
+    var hist = [];
+    try { hist = JSON.parse(String(v[i][15] || '[]')) || []; } catch (e) { hist = []; }
+    lista.push({ fila: i + 1, id: id, tab: String(v[i][1] || 'eua'), no: Number(v[i][2]) || 0, fecha: String(v[i][3] || ''),
+                 envNombre: String(v[i][4] || ''), envCant: String(v[i][5] || ''), recNombre: String(v[i][6] || ''),
+                 entregar: String(v[i][7] || ''), direccion: String(v[i][8] || ''), municipio: String(v[i][9] || ''),
+                 mensaj: String(v[i][10] || ''), obs: String(v[i][11] || ''),
+                 estado: ESTADOS_ORG[String(v[i][12] || '')] ? String(v[i][12]) : 'pedido', fotoId: String(v[i][13] || ''),
+                 enviado: String(v[i][14] || '').toLowerCase() === 'si', hist: hist,
+                 creadoPor: String(v[i][16] || ''), creado: String(v[i][17] || ''), modPor: String(v[i][18] || ''),
+                 mod: String(v[i][19] || ''), borrado: String(v[i][20] || '').toLowerCase() === 'si' });
+  }
+  return { sh: sh, lista: lista };
+}
+
+function escribirOrg(sh, fila, o) {
+  var r = sh.getRange(fila, 1, 1, ENC_ORG.length);
+  r.setNumberFormat('@');
+  r.setValues([[String(o.id), TABLEROS_ORG[o.tab] ? String(o.tab) : 'eua', String(o.no || ''), String(o.fecha || ''),
+                String(o.envNombre || ''), String(o.envCant || ''), String(o.recNombre || ''), String(o.entregar || ''),
+                String(o.direccion || ''), String(o.municipio || ''), String(o.mensaj || ''), String(o.obs || ''),
+                ESTADOS_ORG[o.estado] ? o.estado : 'pedido', String(o.fotoId || ''), o.enviado ? 'Si' : '',
+                JSON.stringify((o.hist || []).slice(-30)), String(o.creadoPor || ''), String(o.creado || ''),
+                String(o.modPor || ''), String(o.mod || ''), o.borrado ? 'Si' : '']]);
+}
+
+function registroOrg(o) {
+  return (TABLEROS_ORG[o.tab] || 'Organización') + ' #' + (o.no || '?') + ' · ' +
+         (o.envNombre || '—') + ' → ' + (o.recNombre || '—');
+}
+
+// --- fotos de las capturas (Google Drive) ---
+// La primera vez Google pide permiso para usar Drive: corre una vez la
+// funcion autorizar() desde el editor y acepta.
+function autorizar() {
+  DriveApp.getRootFolder();
+  carpetaCapturas();
+  return 'Listo: el script ya puede guardar las capturas de Organización en tu Google Drive.';
+}
+
+function carpetaCapturas() {
+  var props = PropertiesService.getScriptProperties(), id = props.getProperty('CARPETA_CAPTURAS');
+  if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
+  var nombre = '';
+  try { nombre = libro().getName(); } catch (e) {}
+  var f = DriveApp.createFolder('Capturas Organización' + (nombre ? ' - ' + nombre : ''));
+  props.setProperty('CARPETA_CAPTURAS', f.getId());
+  return f;
+}
+
+function subirCaptura(d) {
+  var b64 = String(d.datos || '').replace(/^data:[^,]*,/, '');
+  if (!b64) return { ok: false, error: 'Falta la foto.' };
+  if (b64.length > 8 * 1024 * 1024) return { ok: false, error: 'La foto es demasiado grande.' };
+  var tipo = /^image\/(jpeg|png|webp)$/.test(String(d.tipo || '')) ? String(d.tipo) : 'image/jpeg';
+  var nombre = String(d.nombre || 'captura').replace(/[^\w áéíóúñÁÉÍÓÚÑ.#-]/g, '').slice(0, 80) || 'captura';
+  var file = carpetaCapturas().createFile(Utilities.newBlob(Utilities.base64Decode(b64), tipo, nombre + (tipo === 'image/png' ? '.png' : '.jpg')));
+  auditar('Subió foto', 'Organización', String(d.registro || nombre), String(d.id || ''), [['Foto de la captura', '', file.getId()]]);
+  return { ok: true, fotoId: file.getId() };
+}
+
+/** Devuelve la foto (solo si es de la carpeta de capturas: no deja leer otros archivos de tu Drive). */
+function verCaptura(d) {
+  var id = String(d.fotoId || '').trim();
+  if (!id) return { ok: false, error: 'Falta la foto.' };
+  var carpeta = carpetaCapturas().getId(), f;
+  try { f = DriveApp.getFileById(id); } catch (e) { return { ok: false, error: 'No se encontró la foto.' }; }
+  var dentro = false, it = f.getParents();
+  while (it.hasNext()) if (it.next().getId() === carpeta) dentro = true;
+  if (!dentro) return { ok: false, error: 'Esa foto no es de Organización.' };
+  var blob = f.getBlob();
+  return { ok: true, tipo: blob.getContentType(), datos: Utilities.base64Encode(blob.getBytes()) };
+}
+
+// ============================================================
+// HISTORIAL DE AUDITORIA (v5.7): hoja "Auditoria"
+// ------------------------------------------------------------
+// Cada vez que se crea, cambia, anula o borra algo, el script apunta una fila
+// por campo que cambio: fecha y hora (del script), quien (sacado de su sesion:
+// "Verificado = Si"; si la app no manda sesion valida, el nombre que manda y
+// "No"), que hizo, sobre que registro, y el valor de antes y el de despues.
+// Las filas de un mismo cambio comparten el codigo de la columna Cambio.
+// Los borrados que pasan solo en un telefono (un envio, un cliente...) los
+// manda la app con la accion "auditoria". Solo un dueño puede leerlo.
+// ============================================================
+var ENC_AUDITORIA = ['Fecha', 'Hora', 'Usuario', 'Verificado', 'Accion', 'Que', 'Registro', 'ID', 'Campo', 'Antes', 'Despues', 'Cambio'];
+var _datosAudit = {}, _quienAudit = null, _filasAudit = [];
+
+function prepararAuditoria(d) { _datosAudit = d || {}; _quienAudit = null; _filasAudit = []; }
+
+function quienAudit() {
+  if (_quienAudit) return _quienAudit;
+  var d = _datosAudit || {}, q = { usuario: String(d._quien || '').trim(), verificado: false };
+  if (d._token || d.token) {
+    try { var u = usuarioDeToken(d._token || d.token); q = { usuario: u.usuario, verificado: true }; } catch (e) {}
+  }
+  if (!q.usuario) q.usuario = '(desconocido)';
+  return (_quienAudit = q);
+}
+
+function textoAudit(v) {
+  if (v === null || v === undefined) return '';
+  if (v instanceof Date) {
+    var tz = Session.getScriptTimeZone();
+    return Utilities.formatDate(v, tz, (v.getHours() || v.getMinutes()) ? 'yyyy-MM-dd HH:mm' : 'yyyy-MM-dd');
+  }
+  if (typeof v === 'boolean') return v ? 'Sí' : 'No';
+  if (typeof v === 'number') return String(Math.round(v * 100) / 100);
+  return String(v).trim().slice(0, 500);
+}
+
+/** campos: [[clave, etiqueta, funcion opcional]]. Sin "ant" = todo lo que tiene valor (alta). */
+function difAudit(campos, ant, nue) {
+  var out = [];
+  campos.forEach(function (c) {
+    var f = c[2] || textoAudit;
+    var a = ant ? f(ant[c[0]], ant) : '', b = nue ? f(nue[c[0]], nue) : '';
+    if (String(a) !== String(b)) out.push([c[1], a, b]);
+  });
+  return out;
+}
+
+function cambiosCreacion(etiquetas, valores) {
+  var out = [];
+  etiquetas.forEach(function (e, i) { var v = textoAudit(valores[i]); if (v !== '') out.push([e, '', v]); });
+  return out;
+}
+
+function auditar(accion, que, registro, id, cambios, cuando) {
+  cambios = (cambios || []).filter(function (c) { return c && String(c[1]) !== String(c[2]); });
+  if (!cambios.length && accion === 'Modificó') return;
+  if (!cambios.length) cambios = [['', '', '']];
+  var q = quienAudit(), t = cuando ? new Date(cuando) : new Date();
+  if (isNaN(t.getTime())) t = new Date();
+  var tz = Session.getScriptTimeZone(), cid = Utilities.getUuid().slice(0, 8);
+  var f = Utilities.formatDate(t, tz, 'yyyy-MM-dd'), h = Utilities.formatDate(t, tz, 'HH:mm:ss');
+  cambios.forEach(function (c) {
+    _filasAudit.push([f, h, q.usuario, q.verificado ? 'Si' : 'No', accion, que, String(registro || '').slice(0, 200),
+                      String(id || ''), String(c[0] || ''), textoAudit(c[1]), textoAudit(c[2]), cid]);
+  });
+}
+
+function guardarAuditoria() {
+  if (!_filasAudit.length) return;
+  var filas = _filasAudit;
+  _filasAudit = [];
+  var lock = null;
+  try { lock = LockService.getScriptLock(); lock.waitLock(15000); } catch (e) { lock = null; }
+  try {
+    var sh = hojaPortal('Auditoria', ENC_AUDITORIA);
+    var r = sh.getRange(sh.getLastRow() + 1, 1, filas.length, ENC_AUDITORIA.length);
+    r.setNumberFormat('@');
+    r.setValues(filas);
+  } finally {
+    if (lock) try { lock.releaseLock(); } catch (e) {}
+  }
+}
+
+var CAMPOS_AUDIT_OP = [[2, 'Fecha'], [3, 'Tipo'], [4, 'Dónde se cobra'], [5, 'Cliente EeUu'], [6, 'Cliente Cuba'],
+                       [7, 'Cantidad a depositar'], [8, 'Entrega'], [9, 'Recaudado mensajería'], [12, 'Mensajero'],
+                       [13, 'Mensajero pagado'], [14, 'Estado'], [15, 'Revisado Rafael'], [16, 'Revisado Daniela'],
+                       [18, 'Ref. banco'], [20, 'Nota'], [24, 'Caja'], [27, 'Entregado el'], [28, 'Motivo devolución'],
+                       [29, 'Pagado al mensajero']];
+var CAMPOS_AUDIT_CLI = ['Nombre', 'Teléfono', 'Email', 'Dirección', 'Municipio', 'Reside', 'Contacto', 'Decisión', 'Canal', 'Nota'];
+var siNo = function (v) { return v === false ? 'No' : 'Sí'; };
+var dinero = function (v) { return v === '' || v === null || v === undefined ? '' : String(Math.round((Number(v) || 0) * 100) / 100); };
+var CAMPOS_AUDIT_CAJA = [['nombre', 'Nombre'], ['nota', 'Nota'], ['activa', 'Activa', siNo]];
+var CAMPOS_AUDIT_MOV = [['fecha', 'Fecha'], ['tipoTxt', 'Tipo'], ['monto', 'Monto', dinero], ['caja', 'Caja'], ['hacia', 'Hacia'],
+                        ['concepto', 'Concepto'], ['anulado', 'Anulado', function (v) { return v ? 'Sí' : ''; }]];
+var CAMPOS_AUDIT_GASTO = [['fecha', 'Fecha'], ['cat', 'Categoría'], ['desc', 'Descripción'], ['moneda', 'Moneda'],
+                          ['montoOrig', 'Monto', dinero], ['tasa', 'Tasa', function (v) { return Number(v) ? dinero(v) : ''; }],
+                          ['caja', 'Caja'], ['metodo', 'Método', function (v, o) { return o && o.cajaId ? '' : textoAudit(v); }],
+                          ['anulado', 'Anulado', function (v) { return v ? 'Sí' : ''; }]];
+var CAMPOS_AUDIT_CIERRE = [['fecha', 'Fecha'], ['hora', 'Hora'], ['responsable', 'Responsable'], ['contado', 'Efectivo contado', dinero],
+                           ['saldo', 'Saldo en la app', dinero], ['diferencia', 'Diferencia', dinero], ['obs', 'Observaciones'],
+                           ['revisadoPor', 'Revisado por'], ['notaRev', 'Nota de revisión'],
+                           ['anulado', 'Anulado', function (v) { return v ? 'Sí' : ''; }]];
+var CAMPOS_AUDIT_ORG = [['tab', 'Tablero', function (v) { return TABLEROS_ORG[v] || ''; }], ['no', 'No', function (v) { return v ? String(v) : ''; }],
+                        ['fecha', 'Fecha'], ['envNombre', 'Envía'], ['envCant', 'Cant.'], ['recNombre', 'Recibe'],
+                        ['entregar', 'Entregar'], ['direccion', 'Dirección'], ['mensaj', 'Mensajería'], ['obs', 'Observación'],
+                        ['estado', 'Columna', function (v) { return ESTADOS_ORG[v] || ESTADOS_ORG.pedido; }],
+                        ['fotoId', 'Foto de la captura', function (v) { return v ? 'Sí' : ''; }],
+                        ['enviado', 'Pasado a Envíos', function (v) { return v ? 'Sí' : ''; }],
+                        ['borrado', 'Borrado', function (v) { return v ? 'Sí' : ''; }]];
+
+/** Filas de Operaciones (A..AC) que se van a tocar: pocas una a una, muchas de un tramo. */
+function leerFilasAuditOp(sh, filas) {
+  var out = {};
+  if (!filas.length) return out;
+  try {
+    if (filas.length <= 8) {
+      filas.forEach(function (f) { out[f] = sh.getRange(f, 1, 1, OP.pagoMens).getValues()[0]; });
+    } else {
+      var min = Math.min.apply(null, filas), max = Math.max.apply(null, filas);
+      var v = sh.getRange(min, 1, max - min + 1, OP.pagoMens).getValues();
+      filas.forEach(function (f) { out[f] = v[f - min]; });
+    }
+  } catch (e) { Logger.log('Auditoria (leer envios): ' + e); }
+  return out;
+}
+
+function auditarOperaciones(sh, antes, escritas) {
+  if (!escritas.length) return;
+  var despues = leerFilasAuditOp(sh, escritas.map(function (w) { return w.fila; }));
+  escritas.forEach(function (w) {
+    var d = despues[w.fila] || [], a = w.nueva ? null : ((antes || {})[w.fila] || []);
+    var cambios = [];
+    CAMPOS_AUDIT_OP.forEach(function (c) {
+      var x = a ? textoAudit(a[c[0] - 1]) : '', y = textoAudit(d[c[0] - 1]);
+      if (x !== y) cambios.push([c[1], x, y]);
+    });
+    var reg = 'Envío' + (textoAudit(d[0]) ? ' #' + textoAudit(d[0]) : '') + ' · ' + textoAudit(d[OP.clienteUsa - 1]) + ' → ' + textoAudit(d[OP.clienteCuba - 1]);
+    auditar(w.nueva ? 'Creó' : 'Modificó', 'Envío', reg, w.id, cambios);
+  });
+}
+
+/** Lo que pasa solo en un telefono (borrar un envio o un cliente): la app lo avisa aqui. */
+function registrarEventosApp(d) {
+  var n = 0;
+  (d.eventos || []).slice(0, 200).forEach(function (ev) {
+    if (!ev || !ev.accion) return;
+    auditar(String(ev.accion).slice(0, 40), String(ev.que || '').slice(0, 60), ev.registro, ev.id,
+            (ev.cambios || []).map(function (c) { return [String(c[0] || ''), c[1], c[2]]; }), ev.cuando);
+    n++;
+  });
+  return { ok: true, registrados: n };
+}
+
+/** Solo un dueño. desde/hasta: 'yyyy-mm-dd' (por defecto, los ultimos 7 dias). */
+function leerAuditoria(d) {
+  exigirDueno(d);
+  var tz = Session.getScriptTimeZone();
+  var hasta = /^\d{4}-\d{2}-\d{2}$/.test(String(d.hasta || '')) ? d.hasta : Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
+  var desde = /^\d{4}-\d{2}-\d{2}$/.test(String(d.desde || '')) ? d.desde
+              : Utilities.formatDate(new Date(new Date().getTime() - 6 * 86400000), tz, 'yyyy-MM-dd');
+  var sh = hojaPortal('Auditoria', ENC_AUDITORIA), v = sh.getDataRange().getValues(), out = [];
+  for (var i = v.length - 1; i >= 1 && out.length < 5000; i--) {
+    var f = textoAudit(v[i][0]).slice(0, 10);
+    if (!f || f < desde || f > hasta) continue;
+    out.push({ fecha: f, hora: textoAudit(v[i][1]), usuario: String(v[i][2] || ''), verificado: String(v[i][3]) === 'Si',
+               accion: String(v[i][4] || ''), que: String(v[i][5] || ''), registro: String(v[i][6] || ''), id: String(v[i][7] || ''),
+               campo: String(v[i][8] || ''), antes: textoAudit(v[i][9]), despues: textoAudit(v[i][10]), cambio: String(v[i][11] || '') });
+  }
+  return { ok: true, desde: desde, hasta: hasta, filas: out };
 }
 
 // ============================================================
@@ -8077,6 +8776,7 @@ function guardarCuentas(d) {
       var ya = porIdC[id];
       if (ya && String(ya.mod) > String(c.mod || '')) { guardadas.push('c:' + id); return; }
       var fila = ya ? ya.fila : cs.sh.getLastRow() + 1;
+      auditar(ya ? 'Modificó' : 'Creó', 'Caja', nombre, id, difAudit(CAMPOS_AUDIT_CAJA, ya, c));
       var r = cs.sh.getRange(fila, 1, 1, 8);
       r.setNumberFormat('@');
       r.setValues([[id, nombre, String(c.nota || ''), c.activa === false ? 'No' : 'Si', '',
@@ -8095,6 +8795,11 @@ function guardarCuentas(d) {
       if (ya && String(ya.mod) > String(m.mod || '')) { guardadas.push('m:' + id); return; }
       var tipo = tipoMovCuenta(m.tipo);
       var fila = ya ? ya.fila : ms.sh.getLastRow() + 1;
+      var conNombres = function (x) { return x && Object.assign({}, x, { caja: nombres[x.cuentaId] || x.cuentaId || '',
+        hacia: x.haciaId ? (nombres[x.haciaId] || x.haciaId) : '', tipoTxt: TIPOS_MOV_CUENTA[tipoMovCuenta(x.tipo)] }); };
+      auditar(!ya ? 'Creó' : (!ya.anulado && m.anulado ? 'Anuló' : 'Modificó'), 'Movimiento de caja',
+              TIPOS_MOV_CUENTA[tipo] + ' · ' + (nombres[m.cuentaId] || '') + (m.concepto ? ' · ' + m.concepto : ''), id,
+              difAudit(CAMPOS_AUDIT_MOV, conNombres(ya), conNombres(Object.assign({}, m, { monto: monto }))));
       var r = ms.sh.getRange(fila, 1, 1, 16);
       r.setNumberFormat('@');
       r.setValues([[id, String(m.fecha || ''), nombres[m.cuentaId] || m.cuentaId, TIPOS_MOV_CUENTA[tipo],
@@ -8121,6 +8826,9 @@ function guardarCuentas(d) {
         var ya = porIdG[id];
         if (ya && String(ya.mod) > String(g.mod || '')) { guardadas.push('g:' + id); return; }
         var fila = ya ? ya.fila : (gs.libres.length ? gs.libres.shift() : gs.sh.getLastRow() + 1);
+        var conCaja = function (x) { return x && Object.assign({}, x, { caja: x.cajaId ? (nombres[x.cajaId] || x.cajaId) : '' }); };
+        auditar(!ya ? 'Creó' : (!ya.anulado && g.anulado ? 'Anuló' : 'Modificó'), 'Gasto',
+                String(g.cat || '') + (g.desc ? ' · ' + g.desc : ''), id, difAudit(CAMPOS_AUDIT_GASTO, conCaja(ya), conCaja(g)));
         escribirGasto(gs.sh, fila, g, nombres[g.cajaId] || '');
         if (!ya) porIdG[id] = { fila: fila, id: id, mod: String(g.mod || '') };
         guardadas.push('g:' + id);
@@ -8136,10 +8844,29 @@ function guardarCuentas(d) {
         var ya = porIdK[id];
         if (ya && String(ya.mod) > String(k.mod || '')) { guardadas.push('k:' + id); return; }
         var fila = ya ? ya.fila : ks.sh.getLastRow() + 1;
+        auditar(!ya ? 'Creó' : (!ya.anulado && k.anulado ? 'Anuló' : 'Modificó'), 'Cierre de caja',
+                (nombres[k.cuentaId] || '') + ' · ' + String(k.fecha || '') + ' ' + String(k.hora || ''), id, difAudit(CAMPOS_AUDIT_CIERRE, ya, k));
         escribirCierre(ks.sh, fila, k, nombres[k.cuentaId] || '');
         porIdK[id] = { fila: fila, id: id, mod: String(k.mod || '') };
         guardadas.push('k:' + id);
         if (!ya) avisarCierre(k, nombres[k.cuentaId] || '');
+      });
+    }
+
+    if ((d.org || []).length) {
+      var os = filasOrg(), porIdO = {};
+      os.lista.forEach(function (x) { porIdO[x.id] = x; });
+      d.org.forEach(function (o) {
+        var id = String(o.id || '').trim();
+        if (!id) return;
+        var ya = porIdO[id];
+        if (ya && String(ya.mod) > String(o.mod || '')) { guardadas.push('o:' + id); return; }
+        var fila = ya ? ya.fila : os.sh.getLastRow() + 1;
+        auditar(!ya ? 'Creó' : (!ya.borrado && o.borrado ? 'Eliminó' : 'Modificó'), 'Organización',
+                registroOrg(o), id, difAudit(CAMPOS_AUDIT_ORG, ya, o));
+        escribirOrg(os.sh, fila, o);
+        porIdO[id] = Object.assign({ fila: fila }, o);
+        guardadas.push('o:' + id);
       });
     }
 
@@ -8148,7 +8875,7 @@ function guardarCuentas(d) {
       ms.lista.forEach(function (m) { saldo += efectoMovCuenta(m, c.id); });
       cs.sh.getRange(c.fila, 5).setNumberFormat('#,##0.00').setValue(Math.round(saldo * 100) / 100);
     });
-    return { ok: true, guardadas: guardadas, conGastos: true, conCierres: true };
+    return { ok: true, guardadas: guardadas, conGastos: true, conCierres: true, conOrg: true };
   } finally {
     if (lock) try { lock.releaseLock(); } catch (e) {}
   }
