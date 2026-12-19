@@ -477,7 +477,7 @@ table.tbl{border-collapse:collapse;font-size:.72rem;white-space:nowrap;width:100
           <button class="btn btn-ok btn-sm" onclick="toggleOrgAdd()" id="org-btn-nuevo">+ Nuevo</button>
         </div>
       </div>
-      <div class="sec-sub">Tablero del día a día, compartido con todos. Cada pedido avanza: 📝 Pedidos realizados → 📷 Captura de pantalla (sube la foto de la transferencia) → ✅ Confirmado por Rafael. Cuando esté confirmado, “Pasar a Envíos”.</div>
+      <div class="sec-sub">Tablero compartido con todos: 📝 Pedidos realizados → 📷 Captura de pantalla → ✅ Confirmado por Rafael. Cualquier tarjeta se pasa a Envíos con “📤 Pasar a Envíos”.</div>
 
       <div class="tmini">
         <button class="tmi on" onclick="filterOrgTab('eua',this)">🇺🇸→🇨🇺 EUA–Cuba</button>
@@ -4422,24 +4422,41 @@ function verFotoOrg(id){
 // Puente a Envios: abre el formulario de Nueva operacion ya rellenado con los
 // datos de esta tarjeta. Solo se marca "En Envíos" si de verdad se guarda la
 // operacion (ver el bloque en saveOp() que revisa window._orgBridge).
+// Se puede pasar desde cualquier columna (v52).
+//   EUA → Cuba y De tío: Envía = cliente en EE.UU., Recibe = cliente en Cuba;
+//     Entregar = Entrega (lo que llega a Cuba), Cant. = Cantidad a depositar.
+//   Cuba → EUA: Envía = cliente en Cuba, Recibe = cliente en EE.UU.; tipo
+//     Cuba → EeUu y la ganancia se cobra en Cuba; Cant. = Entrega (lo que da
+//     en Cuba), Entregar = Cantidad a depositar (lo que se paga en EE.UU.).
+// Si la tarjeta no trae direccion o municipio, se toman de la ficha del cliente de Cuba.
 function enviarOrgRow(id){
   var r = orgPorId(id);
   if(!r) return;
   clearOpForm();
-  document.getElementById('dd-usa').value = r.envNombre||'';
-  document.getElementById('dd-cuba').value = r.recNombre||'';
-  document.getElementById('op-direccion').value = r.direccion||'';
-  if(r.municipio) document.getElementById('op-municipio').value = r.municipio;
+  var cuba = r.tab==='cuba';
+  var nomCuba = cuba ? (r.envNombre||'') : (r.recNombre||'');
+  document.getElementById('dd-usa').value = cuba ? (r.recNombre||'') : (r.envNombre||'');
+  document.getElementById('dd-cuba').value = nomCuba;
+  if(cuba){ document.getElementById('op-tipo').value='Cuba → EeUu'; document.getElementById('op-cobro').value='Cuba'; }
+  var ficha = nomCuba ? findClientByName(nomCuba) : null;
+  document.getElementById('op-direccion').value = r.direccion || (ficha&&ficha.direccion) || '';
+  var mun = r.municipio || (ficha&&ficha.municipio) || '';
+  if(mun) document.getElementById('op-municipio').value = mun;
+  if(ficha&&ficha.telefono) document.getElementById('op-telefono').value = ficha.telefono;
   var mFecha = String(r.fecha||'').match(/^(\d{1,2})\/(\d{1,2})/);
   if(mFecha) document.getElementById('op-dia').value = parseInt(mFecha[1],10);
-  var ent = numOrg(r.entregar);
+  var ent = numOrg(cuba ? r.envCant : r.entregar), dep = numOrg(cuba ? r.entregar : r.envCant);
   if(ent) document.getElementById('op-ent').value = ent;
   if(r.mensaj!==undefined && String(r.mensaj).trim()!==''){
     opMensAuto = false;
     document.getElementById('op-mens').value = r.mensaj;
   }
   document.getElementById('op-notas').value = r.obs||'';
+  if(cuba) opDepAuto = false;   // en Cuba → EeUu no se calcula con el margen de EE.UU.
   calcularDeposito();
+  // Si la tarjeta ya dice cuanto se deposita, se usa ese numero (no el calculado).
+  if(dep){ opDepAuto = false; document.getElementById('op-dep').value = dep; }
+  calcOp(); ayudaCajaOp();
   window._orgBridge = {id:id};
   document.getElementById('op-modal-ttl').textContent='Nueva operación (de Organización)';
   openModal('modal-op');
@@ -4467,18 +4484,21 @@ function tarjetaOrg(t){
   var tio=t.tab==='tio';
   var lEnv=tio?'Enviamos a':'Envía', lRec=tio?'Nos entrega':'Recibe';
   var sub=orgSubiendo[t.id], dueno=esDueno(), acc=[];
+  var envios=t.enviado?'<span class="org-sent-bdg">✅ En Envíos</span>':'<button class="org-send-btn" onclick="enviarOrgRow(\''+t.id+'\')">📤 Pasar a Envíos</button>';
   if(t.estado==='pedido'){
     acc.push(sub?'<span class="kc-sub-txt">⏳ Subiendo foto…</span>':'<button class="btn btn-ok btn-sm" onclick="elegirFotoOrg(\''+t.id+'\')">📷 Subir captura</button>');
     acc.push('<button class="kc-mini" title="Pasar a Captura sin foto" onclick="moverOrg(\''+t.id+'\',\'captura\')">→</button>');
+    acc.push(envios);
   } else if(t.estado==='captura'){
     acc.push('<button class="kc-mini" title="Volver a Pedidos" onclick="moverOrg(\''+t.id+'\',\'pedido\')">←</button>');
     if(t.fotoId) acc.push('<button class="btn btn-out btn-sm" onclick="verFotoOrg(\''+t.id+'\')">🖼️ Ver</button>');
     acc.push(sub?'<span class="kc-sub-txt">⏳ Subiendo…</span>':'<button class="btn btn-out btn-sm" onclick="elegirFotoOrg(\''+t.id+'\')">📷'+(t.fotoId?' Cambiar':' Subir')+'</button>');
     acc.push(dueno?'<button class="btn btn-ok btn-sm" onclick="moverOrg(\''+t.id+'\',\'confirmado\')">✅ Confirmar</button>':'<span class="kc-sub-txt">Espera a Rafael</span>');
+    acc.push(envios);
   } else {
     if(dueno) acc.push('<button class="kc-mini" title="Quitar la confirmación" onclick="moverOrg(\''+t.id+'\',\'captura\')">←</button>');
     if(t.fotoId) acc.push('<button class="btn btn-out btn-sm" onclick="verFotoOrg(\''+t.id+'\')">🖼️ Ver</button>');
-    acc.push(t.enviado?'<span class="org-sent-bdg">✅ En Envíos</span>':'<button class="org-send-btn" onclick="enviarOrgRow(\''+t.id+'\')">📤 Pasar a Envíos</button>');
+    acc.push(envios);
   }
   return '<div class="kcard" draggable="true" ondragstart="orgArrastrando=\''+t.id+'\';event.dataTransfer.setData(\'text/plain\',\''+t.id+'\')">'
     +'<div class="kc-top"><b>#'+escPortal(String(t.no||''))+'</b><span>'+escPortal(t.fecha||'')+(t.fotoId?' · 📷':'')+'</span>'
@@ -5578,7 +5598,7 @@ function saveGsUrl(){
   alert('URL guardada correctamente.');
 }
 
-var APP_VERSION='v51 · 2026-12-14';
+var APP_VERSION='v52 · 2026-12-19';
 
 function pintarVersion(){
   var d=document.getElementById('app-version');
