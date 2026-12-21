@@ -477,7 +477,7 @@ table.tbl{border-collapse:collapse;font-size:.72rem;white-space:nowrap;width:100
           <button class="btn btn-ok btn-sm" onclick="toggleOrgAdd()" id="org-btn-nuevo">+ Nuevo</button>
         </div>
       </div>
-      <div class="sec-sub">Tablero compartido con todos: 📝 Pedidos realizados → 📷 Captura de pantalla → ✅ Confirmado por Rafael. Cualquier tarjeta se pasa a Envíos con “📤 Pasar a Envíos”.</div>
+      <div class="sec-sub">Tablero compartido con todos: 📝 Pedidos realizados → 📷 Captura de pantalla → ✅ Confirmado por Rafael. El último paso es “📤 Pasar a Envíos”: al guardar el envío, la tarjeta sale del tablero.</div>
 
       <div class="tmini">
         <button class="tmi on" onclick="filterOrgTab('eua',this)">🇺🇸→🇨🇺 EUA–Cuba</button>
@@ -3505,7 +3505,7 @@ function renderDiario(){
   // --- organizacion ---
   var O=orgDB(), nuevosO=O.filter(function(t){ return diaIso(t.creado)===d; });
   var evO=function(e){ var n=0; O.forEach(function(t){ (t.hist||[]).forEach(function(x){ if(x.e===e&&diaIso(x.t)===d) n++; }); }); return n; };
-  var pendientesO=O.filter(function(t){ return !t.borrado&&t.estado!=='confirmado'; }).length;
+  var pendientesO=O.filter(function(t){ return !t.borrado&&!t.enviado&&t.estado!=='confirmado'; }).length;
   h+=cardInf('🗂️ Organización', '<div class="dia-org"><div><b>'+nuevosO.length+'</b><span>pedidos nuevos</span></div><div><b>'+evO('foto')+'</b><span>capturas subidas</span></div><div><b>'+evO('confirmado')+'</b><span>confirmados</span></div><div><b>'+evO('enviado')+'</b><span>pasados a Envíos</span></div></div>'
     +(esHoy?'<div class="inf-note" style="margin-top:.5rem">Ahora mismo hay '+pendientesO+' pedido(s) sin confirmar en el tablero.</div>':''));
 
@@ -4211,7 +4211,9 @@ function migrarOrg(){
   saveDB();
 }
 function orgPorId(id){ return orgDB().find(function(x){ return x.id===id; }); }
-function tarjetasTab(tab){ return orgDB().filter(function(t){ return t.tab===tab && !t.borrado; }); }
+// Pasar a Envios es el ultimo paso (v53): las tarjetas ya pasadas no salen mas en el tablero
+// (siguen guardadas: el Informe diario y la Auditoria las cuentan).
+function tarjetasTab(tab){ return orgDB().filter(function(t){ return t.tab===tab && !t.borrado && !t.enviado; }); }
 function histOrg(t, e){ t.hist=(t.hist||[]).concat([{e:e, t:ahoraIso(), u:currentUser()||''}]).slice(-30); }
 function guardarOrgLocal(t){
   orgDB(); cuentasDB(); t.mod=ahoraIso(); t.modPor=currentUser()||'';
@@ -5598,7 +5600,7 @@ function saveGsUrl(){
   alert('URL guardada correctamente.');
 }
 
-var APP_VERSION='v52 · 2026-12-19';
+var APP_VERSION='v53 · 2026-12-19';
 
 function pintarVersion(){
   var d=document.getElementById('app-version');
