@@ -168,6 +168,26 @@ textarea.finput{font-family:inherit;line-height:1.45}
 .dia-ev span:last-child{overflow-wrap:anywhere;min-width:0}
 .ent-mens{flex-wrap:wrap;margin-top:-.25rem}
 .ent-resumen{font-size:.78rem;color:var(--g5);margin:-.2rem 0 .6rem}
+.zelle-top{display:flex;justify-content:space-between;align-items:flex-end;gap:.8rem;background:var(--ok-bg);border-radius:12px;padding:.8rem 1rem;margin-bottom:.75rem}
+.zelle-top b{display:block;font-size:1.6rem;color:var(--ok);line-height:1.1}
+.zelle-top span{font-size:.8rem;color:var(--g6)}
+.zelle-rev{font-size:.72rem;color:var(--g5);text-align:right;line-height:1.4}
+.zelle-warn{border-left:4px solid var(--warn);font-size:.85rem;line-height:1.5}
+.zcard{display:flex;gap:.8rem;align-items:flex-start;background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:.8rem .9rem;margin-bottom:.6rem;cursor:pointer}
+.zcard input{width:28px;height:28px;flex:none;margin-top:.1rem;accent-color:var(--ok);cursor:pointer}
+.zcard.hecha{opacity:.7}
+.zc-txt{display:flex;flex-direction:column;gap:.15rem;min-width:0;flex:1}
+.zc-top{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:.5rem;align-items:baseline}
+.zc-monto{font-size:1.25rem;color:var(--ok)}
+.zc-t{font-size:.75rem;color:var(--g5);white-space:nowrap}
+.zc-de{font-weight:600;color:var(--g9);overflow-wrap:anywhere}
+.zc-nota{font-size:.85rem;color:var(--g7);background:var(--g0);border-radius:6px;padding:.2rem .45rem;align-self:flex-start;overflow-wrap:anywhere}
+.zc-hint{font-size:.7rem;color:var(--g4)}
+.zelle-ver{display:block;margin:.4rem auto .8rem;font-size:.85rem}
+#zelle-aviso{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,150%);background:#14532d;color:#fff;border-radius:12px;padding:.7rem .9rem;font-size:.9rem;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:500;transition:transform .25s;max-width:calc(100vw - 2rem)}
+#zelle-aviso.on{transform:translate(-50%,0)}
+#zelle-aviso button{margin-left:.6rem;border:0;border-radius:8px;background:#fff;color:#14532d;font-weight:700;padding:.3rem .7rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#zelle-aviso{transition:none}}
 .cie-ult{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.75rem 1rem}
 .cta-card{cursor:pointer}
 .cta-saldo{font-size:1.3rem;font-weight:700;color:var(--g9);white-space:nowrap}
@@ -472,17 +492,18 @@ table.tbl{border-collapse:collapse;font-size:.72rem;white-space:nowrap;width:100
       <div class="sec-hdr">
         <div class="sec-ttl">Organización</div>
         <div class="sec-tools">
-          <button class="icon-btn" title="Resumen por persona a entregar" onclick="abrirResumenOrg()">💰</button>
-          <button class="icon-btn" title="Actualizar (ver lo que anotaron los demás)" onclick="cargarCuentasScript()">↻</button>
+          <button class="icon-btn" id="org-btn-resumen" title="Resumen por persona a entregar" onclick="abrirResumenOrg()">💰</button>
+          <button class="icon-btn" title="Actualizar (ver lo que anotaron los demás)" onclick="refrescarOrg()">↻</button>
           <button class="btn btn-ok btn-sm" onclick="toggleOrgAdd()" id="org-btn-nuevo">+ Nuevo</button>
         </div>
       </div>
-      <div class="sec-sub">Tablero compartido con todos: 📝 Pedidos realizados → 📷 Captura de pantalla → ✅ Confirmado por Rafael. El último paso es “📤 Pasar a Envíos”: al guardar el envío, la tarjeta sale del tablero.</div>
+      <div class="sec-sub" id="org-sub">Tablero compartido con todos: 📝 Pedidos realizados → 📷 Captura de pantalla → ✅ Confirmado por Rafael. El último paso es “📤 Pasar a Envíos”: al guardar el envío, la tarjeta sale del tablero.</div>
 
       <div class="tmini">
         <button class="tmi on" onclick="filterOrgTab('eua',this)">🇺🇸→🇨🇺 EUA–Cuba</button>
         <button class="tmi" onclick="filterOrgTab('cuba',this)">🇨🇺→🇺🇸 Cuba–EUA</button>
         <button class="tmi" onclick="filterOrgTab('tio',this)">👴 De tío pa' cá</button>
+        <button class="tmi" onclick="filterOrgTab('zelle',this)">💵 Zelle<span id="zelle-cuenta"></span></button>
       </div>
 
       <div class="op-card" id="org-add-form" style="display:none">
@@ -599,7 +620,7 @@ table.tbl{border-collapse:collapse;font-size:.72rem;white-space:nowrap;width:100
         </div>
         <div id="portal-pedidos-box">
           <div class="tmini">
-            <button class="tmi on" id="pp-f-nuevos" onclick="filtroPedidosPortal('nuevos')">Por pasar a Envíos</button>
+            <button class="tmi on" id="pp-f-nuevos" onclick="filtroPedidosPortal('nuevos')">Nuevos</button>
             <button class="tmi" id="pp-f-todos" onclick="filtroPedidosPortal('todos')">Todos</button>
           </div>
           <div id="list-portal-pedidos"></div>
@@ -709,7 +730,7 @@ table.tbl{border-collapse:collapse;font-size:.72rem;white-space:nowrap;width:100
 
   <div class="tabs" id="menu-lateral">
     <button class="tab active" onclick="showSection('envios',this)"><span class="tab-ico">📦</span><span>Envíos</span></button>
-    <button class="tab" onclick="showSection('organizacion',this)"><span class="tab-ico">🗂️</span><span>Organización</span></button>
+    <button class="tab" onclick="showSection('organizacion',this)"><span class="tab-ico">🗂️</span><span>Organización</span><span class="tab-badge" id="badge-org" style="display:none" title="Zelle por hacer"></span></button>
     <button class="tab" onclick="showSection('entregas',this)"><span class="tab-ico">🛵</span><span>Entregas</span></button>
     <button class="tab no-invitado" id="tab-cuentas" onclick="showSection('cuentas',this)"><span class="tab-ico">💼</span><span>Cuentas</span></button>
     <button class="tab" id="tab-cierres" onclick="showSection('cierres',this)"><span class="tab-ico">🔒</span><span>Cierre de caja</span></button>
@@ -1717,8 +1738,15 @@ function initApp(){
   // Red de seguridad adicional: reintenta solas cada pocos minutos, por si el
   // reintento al reconectar tambien fallo (p.ej. el script tardo en responder).
   setInterval(function(){ if(navigator.onLine){ empujarPendientes(); empujarCuentas(); empujarAudit(); } }, 3*60*1000);
+  // Zelle: enseguida al abrir; cada 20 s con el tablero Zelle abierto y cada minuto si no.
+  actualizarBadgeZelle(); cargarZelle();
+  setInterval(function(){
+    if(!navigator.onLine||document.hidden) return;
+    if(zelleVisible()||Date.now()-zelleUltimaCarga>60*1000) cargarZelle();
+  }, 20*1000);
   // El tablero de Organizacion es compartido: mientras se mira, se refresca cada minuto.
-  setInterval(function(){ var s=document.getElementById('sec-organizacion'); if(navigator.onLine&&s&&s.classList.contains('active')&&!document.hidden) cargarCuentasScript(); }, 60*1000);
+  setInterval(function(){ var s=document.getElementById('sec-organizacion'); if(navigator.onLine&&s&&s.classList.contains('active')&&!document.hidden&&orgTab!=='zelle') cargarCuentasScript(); }, 60*1000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden && navigator.onLine) cargarZelle(); });
   // Contador de pedidos nuevos del portal en la pestaña "Portal".
   if(claveAdminPortal()) cargarPedidosPortal();
   refrescarRol();
@@ -1746,7 +1774,7 @@ function showSection(name, btn){
   if(name==='cierres'){ renderCierres(); refrescarCierre(); }
   if(name==='auditoria'){ renderAuditoria(); cargarAuditoria(); }
   if(name==='diario'){ renderDiario(); cargarCuentasScript().then(renderDiarioSiVisible); }
-  if(name==='organizacion'){ renderOrganizacion(); cargarCuentasScript(); }
+  if(name==='organizacion'){ renderOrganizacion(); cargarCuentasScript(); if(orgTab==='zelle') cargarZelle(true); }
   if(name==='portal') recargarPortal();
   if(name==='usuarios'||name==='config') cargarUsuariosApp(name==='usuarios');
 }
@@ -2030,7 +2058,12 @@ function saveOp(){
     var ob=window._orgBridge;
     var orow=orgPorId(ob.id);
     window._orgBridge=null;
-    if(orow){ orow.enviado=true; histOrg(orow,'enviado'); guardarOrgLocal(orow); }
+    if(orow){
+      orow.enviado=true; histOrg(orow,'enviado',{envio:obj.id}); guardarOrgLocal(orow);
+      // Si vino del portal, el cliente pasa a ver el estado real de este envío.
+      var pidOrg=portalIdDeTarjeta(orow);
+      if(pidOrg && claveAdminPortal()) llamarAdminPortal('adminVincularPedidoPortal',{id:pidOrg, operacion:obj.id}).then(function(){ cargarPedidosPortal(); }).catch(function(){});
+    }
     renderOrganizacion();
   }
   if(window._portalBridge){
@@ -3411,7 +3444,7 @@ function renderAuditoria(){
     +'<input class="finput" placeholder="Buscar (nombre, monto…)" value="'+escPortal(audTexto)+'" oninput="audTexto=this.value;clearTimeout(window._audT);window._audT=setTimeout(function(){renderAuditoria();var e=document.getElementById(\'aud-q\');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length);}},250)" id="aud-q"></div>';
   h+='<div class="inf-note" style="margin:.2rem 0 .6rem">'+vis.length+' cambio(s) del '+fmtDate(audDesde)+' al '+fmtDate(audHasta)+'.</div>';
   if(!vis.length) return cont.innerHTML=h+'<div class="empty">Nada en estas fechas.</div>';
-  var ICO={'Creó':'🟢','Modificó':'✏️','Eliminó':'🗑️','Anuló':'⛔','Subió foto':'📷','Pidió acceso':'🙋'};
+  var ICO={'Creó':'🟢','Modificó':'✏️','Eliminó':'🗑️','Anuló':'⛔','Subió foto':'📷','Pidió acceso':'🙋','Marcó realizada':'☑️','Quitó realizada':'↩️'};
   h+=vis.slice(0,400).map(function(g){
     var f=g.f;
     return '<div class="aud-item"><div class="aud-top"><span>'+(ICO[f.accion]||'•')+' <b>'+escPortal(f.accion)+'</b> · '+escPortal(f.que)+'</span><span class="aud-t">'+fmtDate(f.fecha)+' '+escPortal(String(f.hora).slice(0,5))+'</span></div>'
@@ -3526,7 +3559,7 @@ function renderDiario(){
   gastosDB().forEach(function(g){ if(diaIso(g.creado)===d) add(g.creado, '🧾', 'Gasto '+fmtMoney(usdGasto(g))+' · '+escPortal(g.cat)+(g.desc?' · '+escPortal(g.desc):'')+(g.anulado?' <i>(anulado)</i>':''), g.creadoPor); });
   cierresDB().forEach(function(k){ if(diaIso(k.creado)===d) add(k.creado, '🔒', 'Cierre de '+escPortal(nombreCuenta(k.cuentaId))+': '+txtDifCierre(difCierre(k))+(k.anulado?' <i>(anulado)</i>':''), k.responsable); });
   db.cuentas.forEach(function(c){ if(diaIso(c.creado)===d) add(c.creado, '➕', 'Caja creada: '+escPortal(c.nombre), c.creadoPor); });
-  var TXT_ORG={pedido:'Pedido anotado', captura:'Pasó a Captura de pantalla', confirmado:'Confirmado por Rafael', foto:'Foto de la captura subida', enviado:'Pasado a Envíos', borrado:'Pedido borrado'};
+  var TXT_ORG={pedido:'Pedido anotado', captura:'Pasó a Captura de pantalla', confirmado:'Confirmado por Rafael', foto:'Foto de la captura subida', enviado:'Pasado a Envíos', borrado:'Pedido borrado', portal:'Pasado desde el portal'};
   O.forEach(function(t){
     var q='#'+escPortal(String(t.no||''))+' '+escPortal(t.envNombre||'—')+' → '+escPortal(t.recNombre||'—')+' ('+NOMBRES_TAB_ORG[t.tab]+')';
     (t.hist||[]).forEach(function(x){ if(diaIso(x.t)===d) add(x.t, '🗂️', (TXT_ORG[x.e]||x.e)+': '+q, x.u); });
@@ -4178,6 +4211,115 @@ function copiarConsolidacion(){
   copiarTexto(txt);
 }
 
+// ══ ZELLE RECIBIDOS (v55): tablero 💵 Zelle en Organización ══
+// El script 5.8 lee los recibos de Zelle del correo (cada minuto y cada vez que
+// una app pregunta) y los guarda en la hoja Zelle. Aqui se ven los que faltan
+// por hacer; la casilla "Realizada" los esconde (y se puede deshacer en "Ver
+// realizadas"). Mientras el tablero esta abierto se pregunta cada 20 segundos;
+// con la app abierta en otra seccion, cada minuto (para el aviso y el numero
+// rojo del menu). La lista se guarda en el telefono para verla sin internet.
+var zelleCargando=false, zelleError='', zelleVerHechas=false, zelleUltimaCarga=0, zelleMarcando={}, zelleVistos=null;
+function zelleDB(){ db.zelle=db.zelle||[]; return db.zelle; }
+function zellePendientes(){ return zelleDB().filter(function(z){ return !z.realizada; }); }
+function zelleVisible(){ var s=document.getElementById('sec-organizacion'); return orgTab==='zelle' && s && s.classList.contains('active'); }
+function actualizarBadgeZelle(){
+  var n=zellePendientes().length, b=document.getElementById('badge-org'), c=document.getElementById('zelle-cuenta');
+  if(b){ b.textContent=n>99?'99+':n; b.style.display=n?'block':'none'; }
+  if(c) c.textContent=n?' ('+n+')':'';
+}
+function cargarZelle(manual){
+  var url=gsUrl();
+  if(!url||!navigator.onLine||zelleCargando){ if(manual&&zelleVisible()) renderOrganizacion(); return Promise.resolve(); }
+  zelleCargando=true; zelleUltimaCarga=Date.now();
+  if(manual&&zelleVisible()) renderOrganizacion();
+  return enviarAlScript(url,{action:'getZelle'}).then(function(res){
+    if(!res||res.ok===false){
+      zelleError=/Accion no reconocida/i.test(txt(res&&res.error))?'viejo':txt(res&&res.error)||'No se pudo leer.';
+      return;
+    }
+    zelleError=res.aviso==='permiso'?'permiso':(res.aviso?res.aviso:'');
+    var antes={}; zelleDB().forEach(function(z){ antes[z.id]=z; });
+    var nuevos=[];
+    var lista=(res.zelle||[]).map(function(z){
+      // lo marcado en este celular y todavia sin confirmar no se pisa
+      if(zelleMarcando[z.id]!==undefined) z.realizada=zelleMarcando[z.id];
+      if(zelleVistos && !zelleVistos[z.id] && !z.realizada) nuevos.push(z);
+      return z;
+    });
+    db.zelle=lista; saveDB();
+    zelleVistos={}; lista.forEach(function(z){ zelleVistos[z.id]=true; });
+    db.zelleRevisado=res.revisado||Date.now();
+    if(nuevos.length) avisoZelle(nuevos);
+  }).catch(function(e){ zelleError='No se pudo leer: '+e.message; })
+    .then(function(){ zelleCargando=false; actualizarBadgeZelle(); if(zelleVisible()) renderOrganizacion(); });
+}
+function avisoZelle(nuevos){
+  var t=document.getElementById('zelle-aviso');
+  if(!t){ t=document.createElement('div'); t.id='zelle-aviso'; document.body.appendChild(t); }
+  t.innerHTML='💵 '+(nuevos.length===1?'Llegó un Zelle: <b>'+fmtMoney(nuevos[0].monto)+'</b> de '+escPortal(nuevos[0].de):'Llegaron '+nuevos.length+' Zelle nuevos')
+    +' <button onclick="this.parentNode.classList.remove(\'on\');irAZelle()">Ver</button>';
+  t.classList.add('on');
+  clearTimeout(window._zelleAvisoT); window._zelleAvisoT=setTimeout(function(){ t.classList.remove('on'); }, 9000);
+}
+function irAZelle(){
+  orgTab='zelle';
+  showSection('organizacion', document.querySelector('.tab[onclick*="\'organizacion\'"]'));
+  document.querySelectorAll('#sec-organizacion .tmini .tmi').forEach(function(b){ b.classList.toggle('on', /zelle/.test(b.getAttribute('onclick')||'')); });
+  renderOrganizacion();
+}
+function marcarZelleApp(id, si){
+  var z=zelleDB().find(function(x){ return x.id===id; }); if(!z) return;
+  if(!gsUrl()||!navigator.onLine){ alert('Para marcarla hace falta internet.'); renderOrganizacion(); return; }
+  var antes={realizada:z.realizada, realizadaPor:z.realizadaPor, realizadaEl:z.realizadaEl};
+  z.realizada=si; z.realizadaPor=si?currentUser():''; z.realizadaEl=si?ahoraIso():'';
+  zelleMarcando[id]=si; saveDB(); actualizarBadgeZelle(); renderOrganizacion();
+  enviarAlScript(gsUrl(),{action:'marcarZelle', id:id, realizada:si}).then(function(res){
+    if(!res||res.ok===false) throw new Error(txt(res&&res.error)||'el script no respondió');
+    if(si){ z.realizadaPor=res.realizadaPor||z.realizadaPor; z.realizadaEl=res.realizadaEl||z.realizadaEl; }
+  }).catch(function(e){
+    Object.assign(z, antes);
+    alert('No se pudo marcar: '+(/Accion no reconocida/i.test(e.message)?'el script todavía no tiene la versión 5.8.':e.message));
+  }).then(function(){ delete zelleMarcando[id]; saveDB(); actualizarBadgeZelle(); if(zelleVisible()) renderOrganizacion(); });
+}
+function cuandoZelle(iso){
+  var d=new Date(iso); if(isNaN(d)) return '';
+  var hoy=new Date(), ayer=new Date(Date.now()-86400000), h=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  var mismo=function(a,b){ return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate(); };
+  var min=Math.round((Date.now()-d.getTime())/60000);
+  return (mismo(d,hoy)?'Hoy ':mismo(d,ayer)?'Ayer ':('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+' ')+h
+    +(min>=0&&min<60?' · hace '+(min<1?'menos de 1 min':min+' min'):'');
+}
+function htmlZelle(){
+  var P=zellePendientes().sort(function(a,b){ return String(b.recibido).localeCompare(String(a.recibido)); });
+  var H=zelleDB().filter(function(z){ return z.realizada; }).sort(function(a,b){ return String(b.realizadaEl||b.recibido).localeCompare(String(a.realizadaEl||a.recibido)); });
+  var tot=P.reduce(function(t,z){ return t+(Number(z.monto)||0); },0);
+  var rev=db.zelleRevisado?new Date(db.zelleRevisado):null;
+  var h='<div class="zelle-top"><div><b>'+fmtMoney(tot)+'</b><span>'+P.length+' Zelle por hacer</span></div>'
+    +'<div class="zelle-rev">'+(zelleCargando?'⏳ Revisando el correo…':(rev?'Correo revisado a las '+('0'+rev.getHours()).slice(-2)+':'+('0'+rev.getMinutes()).slice(-2)+':'+('0'+rev.getSeconds()).slice(-2):''))
+    +'<br>Se actualiza solo cada 20 segundos</div></div>';
+  if(zelleError==='viejo') h+='<div class="card zelle-warn">El script todavía no tiene la versión 5.8. Actualízalo y ejecuta una vez <b>instalarZelle</b> en el editor.</div>';
+  else if(zelleError==='permiso') h+='<div class="card zelle-warn">Falta darle permiso al script para leer tu correo: en Apps Script elige la función <b>instalarZelle</b>, pulsa <b>Ejecutar</b> y acepta.</div>';
+  else if(zelleError) h+='<div class="card zelle-warn">'+escPortal(zelleError)+'</div>';
+  if(!navigator.onLine) h+='<div class="inf-note" style="margin-bottom:.5rem">Sin internet: es la última lista que bajó este celular.</div>';
+  h+=P.length?P.map(function(z){
+    return '<label class="zcard"><input type="checkbox" onchange="marcarZelleApp(\''+escPortal(z.id)+'\',this.checked)">'
+      +'<span class="zc-txt"><span class="zc-top"><b class="zc-monto">'+fmtMoney(z.monto)+'</b><span class="zc-t">'+cuandoZelle(z.recibido)+'</span></span>'
+      +'<span class="zc-de">'+escPortal(z.de)+'</span>'+(z.nota?'<span class="zc-nota">📝 '+escPortal(z.nota)+'</span>':'')
+      +'<span class="zc-hint">Marca la casilla cuando esté realizada</span></span></label>';
+  }).join(''):'<div class="empty"><div class="empty-ico">💵</div>No hay Zelle por hacer.'+(zelleDB().length?'':'<br>Aparecen solos en cuanto llega el correo del banco.')+'</div>';
+  if(H.length){
+    h+='<button class="mov-x zelle-ver" onclick="zelleVerHechas=!zelleVerHechas;renderOrganizacion()">'+(zelleVerHechas?'Ocultar':'Ver')+' realizadas ('+H.length+')</button>';
+    if(zelleVerHechas) h+='<div class="zelle-hechas">'+H.slice(0,60).map(function(z){
+      return '<label class="zcard hecha"><input type="checkbox" checked onchange="marcarZelleApp(\''+escPortal(z.id)+'\',this.checked)">'
+        +'<span class="zc-txt"><span class="zc-top"><b class="zc-monto">'+fmtMoney(z.monto)+'</b><span class="zc-t">'+cuandoZelle(z.recibido)+'</span></span>'
+        +'<span class="zc-de">'+escPortal(z.de)+(z.nota?' · '+escPortal(z.nota):'')+'</span>'
+        +'<span class="zc-hint">✓ '+(z.realizadaPor?escPortal(z.realizadaPor):'Realizada')+(z.realizadaEl?' · '+cuandoZelle(z.realizadaEl):'')+' — quita la casilla para devolverla</span></span></label>';
+    }).join('')+'</div>';
+  }
+  return h;
+}
+function refrescarOrg(){ if(orgTab==='zelle') cargarZelle(true); else cargarCuentasScript(); }
+
 // ══ ORGANIZACIÓN (v51): tablero compartido ══
 //
 // Un tablero por pestaña (EUA→Cuba, Cuba→EUA, De tío pa' cá) con tres
@@ -4214,7 +4356,19 @@ function orgPorId(id){ return orgDB().find(function(x){ return x.id===id; }); }
 // Pasar a Envios es el ultimo paso (v53): las tarjetas ya pasadas no salen mas en el tablero
 // (siguen guardadas: el Informe diario y la Auditoria las cuentan).
 function tarjetasTab(tab){ return orgDB().filter(function(t){ return t.tab===tab && !t.borrado && !t.enviado; }); }
-function histOrg(t, e){ t.hist=(t.hist||[]).concat([{e:e, t:ahoraIso(), u:currentUser()||''}]).slice(-30); }
+function histOrg(t, e, extra){ t.hist=(t.hist||[]).concat([Object.assign({e:e, t:ahoraIso(), u:currentUser()||''}, extra||{})]).slice(-30); }
+// Tarjeta que vino de un pedido del portal (v54): el ID del pedido va en el
+// historial (que se sube a la hoja) y en la observacion; el ID del envio
+// creado va en el paso "enviado". Asi cualquier celular puede enlazarlos.
+function portalIdDeTarjeta(t){
+  if(!t) return '';
+  if(t.portalId) return t.portalId;
+  var h=(t.hist||[]).filter(function(x){ return x.e==='portal'&&x.p; })[0];
+  if(h) return h.p;
+  var m=String(t.obs||'').match(/Pedido del portal (\S+)/);
+  return m?m[1]:'';
+}
+function envioIdDeTarjeta(t){ var h=(t&&t.hist||[]).filter(function(x){ return x.e==='enviado'&&x.envio; }); return h.length?h[h.length-1].envio:''; }
 function guardarOrgLocal(t){
   orgDB(); cuentasDB(); t.mod=ahoraIso(); t.modPor=currentUser()||'';
   var i=db.orgTarjetas.findIndex(function(x){ return x.id===t.id; });
@@ -4229,6 +4383,7 @@ function filterOrgTab(tab, btn){
   document.querySelectorAll('#sec-organizacion .tmini .tmi').forEach(function(b){ b.classList.remove('on'); });
   if(btn) btn.classList.add('on');
   renderOrganizacion();
+  if(tab==='zelle') cargarZelle(true);
 }
 
 function toggleOrgAdd(){
@@ -4516,6 +4671,12 @@ function tarjetaOrg(t){
 function renderOrganizacion(){
   var wrap = document.getElementById('org-tbl-wrap');
   if(!wrap) return;
+  var esZelle=orgTab==='zelle';
+  ['org-btn-nuevo','org-btn-resumen'].forEach(function(id){ var b=document.getElementById(id); if(b) b.style.display=esZelle?'none':''; });
+  var sub=document.getElementById('org-sub');
+  if(sub){ if(!sub.dataset.tablero) sub.dataset.tablero=sub.textContent;
+    sub.textContent=esZelle?'Los Zelle que te llegan al correo de Bank of America aparecen aquí solos. Cuando lo hagas, marca la casilla “Realizada” y deja de verse.':sub.dataset.tablero; }
+  if(esZelle){ document.getElementById('org-add-form').style.display='none'; wrap.innerHTML=htmlZelle(); return; }
   var lEntregar = orgTab==='tio' ? 'Recibimos' : 'Por entregar';
   var T=tarjetasTab(orgTab).sort(function(a,b){ return (parseInt(a.no,10)||0)-(parseInt(b.no,10)||0); });
   var aviso='';
@@ -5363,7 +5524,45 @@ function filtroPedidosPortal(f){
   renderPedidosPortal();
 }
 
-function pedidoPortalPorPasar(p){ return !p.operacion && p.estado!=='cancelada'; }
+// Pedidos pasados a Organizacion (v54): quedan enlazados con "org:<id de la
+// tarjeta>" en la columna Operacion App (la misma que usa Envios), asi el
+// cliente los ve como "Confirmación de entrega" y aqui ya no salen. Cuando la
+// tarjeta se pasa a Envios, el enlace se cambia por el del envio. Si la tarjeta
+// se borro del tablero, el pedido vuelve a salir aqui para no perderlo.
+function idOrgDePedido(p){ var o=String(p&&p.operacion||''); return o.indexOf('org:')===0?o.slice(4):''; }
+function pedidoVueltoDeOrg(p){ var id=idOrgDePedido(p), t=id&&orgPorId(id); return !!(t&&t.borrado); }
+function pedidoEnOrganizacion(p){ return !!idOrgDePedido(p) && !pedidoVueltoDeOrg(p); }
+function pedidoPortalPorPasar(p){ return (!p.operacion || pedidoVueltoDeOrg(p)) && p.estado!=='cancelada'; }
+/** Si la tarjeta de un pedido ya se paso a Envios (quiza en otro celular), se enlaza el pedido con ese envio. */
+function repararEnlacesOrgPortal(){
+  portalPedidos.forEach(function(p){
+    var t=orgPorId(idOrgDePedido(p)), eid=t&&t.enviado&&envioIdDeTarjeta(t);
+    if(!eid) return;
+    llamarAdminPortal('adminVincularPedidoPortal',{id:p.id, operacion:eid}).then(function(){ p.operacion=eid; }).catch(function(){});
+  });
+}
+var pasandoPortalOrg={};
+function pasarPedidoPortalAOrg(i){
+  var p=portalPedidos[i]; if(!p||pasandoPortalOrg[p.id]) return;
+  var mun=municipioAppDesdePortal(p.municipio), hoy=today().split('-');
+  var tarjetas=orgDB().filter(function(x){ return x.tab==='eua'; });
+  var t={id:uid(), tab:'eua', no:tarjetas.reduce(function(m,r){ return Math.max(m, parseInt(r.no,10)||0); },0)+1,
+    fecha:hoy[2]+'/'+hoy[1], envNombre:txt(p.cliente), envCant:p.monto?String(p.monto):'', recNombre:txt(p.destinatario),
+    entregar:p.recibido?String(p.recibido):'', direccion:txt(p.direccion), municipio:mun,
+    mensaj:(mun&&TARIFAS_MENSAJERIA[mun]!==undefined)?String(TARIFAS_MENSAJERIA[mun]):'',
+    obs:['Pedido del portal '+p.id, p.telefono?'Tel. '+txt(p.telefono):'', (!mun||/recoger/i.test(p.municipio))?'Municipio en el portal: '+txt(p.municipio):'',
+      p.nota?'Nota del cliente: '+txt(p.nota):'', p.pagado?'Ya pagó'+(p.pagadoFecha?' ('+p.pagadoFecha+')':''):'', p.comprobante?'Comprobante: '+txt(p.comprobante):''].filter(Boolean).join(' · '),
+    estado:'pedido', enviado:false, fotoId:'', portalId:p.id, creado:ahoraIso(), creadoPor:currentUser()||'', hist:[]};
+  histOrg(t,'pedido'); histOrg(t,'portal',{p:p.id});
+  pasandoPortalOrg[p.id]=true; renderPedidosPortal();
+  // Primero se marca en la hoja (asi no se pasa dos veces); despues se crea la tarjeta.
+  llamarAdminPortal('adminVincularPedidoPortal',{id:p.id, operacion:'org:'+t.id}).then(function(){
+    p.operacion='org:'+t.id;
+    guardarOrgLocal(t);
+    actualizarBadgePortal(); renderOrganizacionSiVisible();
+  }).catch(function(err){ alert('No se pudo pasar a Organización: '+mensajeErrorPortal(err)); })
+    .then(function(){ delete pasandoPortalOrg[p.id]; renderPedidosPortal(); });
+}
 
 function actualizarBadgePortal(){
   var n=portalPedidos.filter(pedidoPortalPorPasar).length;
@@ -5381,6 +5580,7 @@ function cargarPedidosPortal(conAviso){
     portalPedidos=res.pedidos||[];
     actualizarBadgePortal();
     renderPedidosPortal();
+    repararEnlacesOrgPortal();
   }).catch(function(err){
     if(!conAviso) return;
     var m=mensajeErrorPortal(err);
@@ -5392,10 +5592,10 @@ function cargarPedidosPortal(conAviso){
 function renderPedidosPortal(){
   var list=document.getElementById('list-portal-pedidos');
   var lista=portalPedidos.map(function(p,i){ return {p:p,i:i}; })
-    .filter(function(x){ return portalFiltroPedidos==='todos' || pedidoPortalPorPasar(x.p); });
+    .filter(function(x){ return !pedidoEnOrganizacion(x.p) && (portalFiltroPedidos==='todos' || pedidoPortalPorPasar(x.p)); });
   if(!lista.length){
     list.innerHTML='<div class="empty"><div class="empty-ico">🛒</div>'
-      +(portalFiltroPedidos==='todos'?'Todavía no hay pedidos del portal.':'No hay pedidos nuevos por pasar a Envíos.')+'</div>';
+      +(portalFiltroPedidos==='todos'?'Todavía no hay pedidos del portal.':'No hay pedidos nuevos por pasar.')+'</div>';
     return;
   }
   list.innerHTML=lista.map(function(x){
@@ -5404,11 +5604,14 @@ function renderPedidosPortal(){
     var bdgEst=p.estado==='entregada'?'bdg-ok':(p.estado==='cancelada'?'bdg-warn':'bdg-pri');
     var waCli=telWhatsapp(p.clienteTelefono);
     var acciones;
-    if(p.operacion){
+    if(p.operacion && !pedidoVueltoDeOrg(p)){
       acciones='<div style="font-size:.8rem;color:var(--ok);font-weight:600;margin-bottom:.4rem">✅ Ya está en Envíos — el cliente ve el estado de la operación</div>';
     } else {
-      acciones='<div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin-bottom:.4rem">'
-        +(p.estado!=='cancelada'?'<button class="btn btn-ok btn-sm" onclick="pasarPedidoPortalAEnvios('+i+')">➕ Pasar a Envíos</button>':'')
+      acciones=(pedidoVueltoDeOrg(p)?'<div style="font-size:.8rem;color:var(--warn);font-weight:600;margin-bottom:.4rem">Se borró de Organización: puedes pasarlo otra vez.</div>':'')
+        +'<div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin-bottom:.4rem">'
+        +(p.estado!=='cancelada'?(pasandoPortalOrg[p.id]?'<span style="font-size:.8rem;color:var(--g5)">⏳ Pasando a Organización…</span>'
+            :'<button class="btn btn-ok btn-sm" onclick="pasarPedidoPortalAOrg('+i+')">🗂️ Pasar a Organización</button>'
+            +'<button class="btn btn-out btn-sm" onclick="pasarPedidoPortalAEnvios('+i+')">➕ Pasar a Envíos</button>'):'')
         +'<select class="finput" style="width:auto;padding:.35rem 2rem .35rem .6rem;font-size:.8rem" onchange="estadoPedidoPortal('+i+',this.value)">'
         +Object.keys(PORTAL_ESTADOS).map(function(k){ return '<option value="'+k+'"'+(k===p.estado?' selected':'')+'>'+PORTAL_ESTADOS[k]+'</option>'; }).join('')
         +'</select></div>';
@@ -5600,7 +5803,7 @@ function saveGsUrl(){
   alert('URL guardada correctamente.');
 }
 
-var APP_VERSION='v53 · 2026-12-19';
+var APP_VERSION='v55 · 2026-12-23';
 
 function pintarVersion(){
   var d=document.getElementById('app-version');
@@ -6055,7 +6258,7 @@ function handleImport(e){
 
 function buildScriptText(){
   var s=`/**
- * MI NEGOCIO - Backend Apps Script  ·  version 5.7
+ * MI NEGOCIO - Backend Apps Script  ·  version 5.8
  * Libro "Contabilidad_Remesas"
  *
  * ADAPTADO A LO QUE LA APP ENVIA DE VERDAD:
@@ -6141,7 +6344,7 @@ function manejar(e) {
 
     switch (accion) {
       case 'ping':
-        return json({ ok: true, message: 'Script activo', version: '5.7',
+        return json({ ok: true, message: 'Script activo', version: '5.8',
                       recibioPost: !!(e && e.postData && e.postData.contents),
                       metodo: (e && e.postData) ? 'POST' : 'GET' });
 
@@ -6211,6 +6414,10 @@ function manejar(e) {
       // --- organizacion: foto de la captura (Google Drive) ---
       case 'subirCaptura':        return json(subirCaptura(datos));
       case 'verCaptura':          return json(verCaptura(datos));
+
+      // --- Zelle recibidos (del correo) ---
+      case 'getZelle':            return json(leerZelle(datos));
+      case 'marcarZelle':         return json(marcarZelle(datos));
 
       // --- historial de auditoria (solo lo lee un dueño) ---
       case 'auditoria':           return json(registrarEventosApp(datos));
@@ -8530,6 +8737,135 @@ function verCaptura(d) {
   if (!dentro) return { ok: false, error: 'Esa foto no es de Organización.' };
   var blob = f.getBlob();
   return { ok: true, tipo: blob.getContentType(), datos: Utilities.base64Encode(blob.getBytes()) };
+}
+
+// ============================================================
+// ZELLE RECIBIDOS (v5.8): hoja "Zelle", sacados del correo
+// ------------------------------------------------------------
+// Bank of America manda un correo por cada Zelle que llega, con el asunto
+// "NOMBRE sent you $110.00" y, si el cliente puso nota, la nota debajo. Cada
+// minuto (activador que crea instalarZelle) y cada vez que una app pregunta
+// (como mucho cada 20 segundos), el script busca en Gmail los nuevos, los
+// apunta en la hoja Zelle (una fila por correo, por su ID) y avisa al celular.
+// No cuenta los que tu envias, los que no pasaron ni los avisos de cuenta.
+// La casilla "Realizada" de la app los esconde (queda quien y cuando).
+// Para cambiar la busqueda: propiedad del script ZELLE_BUSQUEDA.
+// PRIMERA VEZ: en el editor, ejecuta instalarZelle() y acepta los permisos.
+// ============================================================
+var ENC_ZELLE = ['ID', 'Recibido', 'De', 'Monto', 'Nota', 'Asunto', 'Realizada', 'Realizada por', 'Realizada el', 'Modificado'];
+var ZELLE_BUSQUEDA = 'from:ealerts.bankofamerica.com subject:"sent you"';
+
+function filasZelle() {
+  var sh = hojaPortal('Zelle', ENC_ZELLE);
+  var v = sh.getDataRange().getValues(), lista = [];
+  for (var i = 1; i < v.length; i++) {
+    var id = String(v[i][0] || '').trim();
+    if (!id) continue;
+    lista.push({ fila: i + 1, id: id, recibido: String(v[i][1] || ''), de: String(v[i][2] || ''), monto: Number(v[i][3]) || 0,
+                 nota: String(v[i][4] || ''), asunto: String(v[i][5] || ''), realizada: String(v[i][6] || '').toLowerCase() === 'si',
+                 realizadaPor: String(v[i][7] || ''), realizadaEl: String(v[i][8] || ''), mod: String(v[i][9] || '') });
+  }
+  return { sh: sh, lista: lista };
+}
+
+/** Un correo -> {id, recibido, de, monto, nota}, o null si no es un Zelle recibido. */
+function leerCorreoZelle(m) {
+  var asunto = String(m.getSubject() || '');
+  var r = /^\s*(.+?)\s+(?:sent you|te envi[oó]|te ha enviado)\s+\$\s?([\d,]+(?:\.\d{1,2})?)\s*$/i.exec(asunto);
+  if (!r) return null;
+  var monto = Number(r[2].replace(/,/g, ''));
+  if (!(monto > 0)) return null;
+  var nota = '';
+  try {
+    var b = String(m.getPlainBody() || ''), k = b.search(/(?:sent you|te envi[oó]|te ha enviado)\s*\$/i);
+    if (k >= 0) {
+      var resto = b.slice(k).replace(/^[^\n]*\n/, '');
+      var fin = resto.search(/View your balance|Ver (?:tu|su) saldo|Please allow|Zelle®? and the/i);
+      nota = (fin >= 0 ? resto.slice(0, fin) : resto.slice(0, 200)).replace(/[|\[\]*_]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200);
+    }
+  } catch (e) {}
+  return { id: String(m.getId()), recibido: m.getDate().toISOString(), de: r[1].trim().slice(0, 120), monto: monto, nota: nota, asunto: asunto.slice(0, 200) };
+}
+
+/** Busca Zelle nuevos en el correo. forzar=false: no busca si ya se busco hace menos de 15 s
+ *  (asi la app, que pregunta cada 20 s, siempre encuentra lo ultimo). */
+function revisarZelle(forzar) {
+  var props = PropertiesService.getScriptProperties();
+  var ahora = new Date().getTime(), ultima = Number(props.getProperty('ZELLE_ULTIMA') || 0);
+  if (!forzar && ahora - ultima < 15000) return { nuevos: 0, saltado: true };
+  var lock = null;
+  try { lock = LockService.getScriptLock(); if (!lock.tryLock(8000)) return { nuevos: 0, ocupado: true }; } catch (e) { lock = null; }
+  try {
+    var desde = Number(props.getProperty('ZELLE_DESDE') || 0) || (ahora - 2 * 86400000);
+    var margen = desde - 15 * 60000;
+    var q = (props.getProperty('ZELLE_BUSQUEDA') || ZELLE_BUSQUEDA) + ' after:' + Math.floor(margen / 1000);
+    var hilos = GmailApp.search(q, 0, 50);
+    var zs = filasZelle(), ya = {}, nuevos = [];
+    zs.lista.forEach(function (x) { ya[x.id] = true; });
+    hilos.forEach(function (h) {
+      h.getMessages().forEach(function (m) {
+        if (ya[String(m.getId())] || m.getDate().getTime() < margen) return;
+        var z = leerCorreoZelle(m);
+        if (!z) return;
+        ya[z.id] = true;
+        nuevos.push(z);
+      });
+    });
+    nuevos.sort(function (a, b) { return a.recibido.localeCompare(b.recibido); });
+    if (nuevos.length) {
+      var t = new Date().toISOString();
+      var r = zs.sh.getRange(zs.sh.getLastRow() + 1, 1, nuevos.length, ENC_ZELLE.length);
+      r.setNumberFormat('@');
+      r.setValues(nuevos.map(function (z) { return [z.id, z.recibido, z.de, String(z.monto), z.nota, z.asunto, '', '', '', t]; }));
+      zs.sh.getRange(zs.sh.getLastRow() - nuevos.length + 1, 4, nuevos.length, 1).setNumberFormat('#,##0.00')
+        .setValues(nuevos.map(function (z) { return [z.monto]; }));
+      if (nuevos.length <= 3) nuevos.forEach(function (z) { enviarNtfy('💵 Zelle $' + z.monto.toFixed(2), z.de + (z.nota ? ' · ' + z.nota : '')); });
+      else enviarNtfy('💵 ' + nuevos.length + ' Zelle nuevos', nuevos.map(function (z) { return z.de + ' $' + z.monto.toFixed(2); }).join(' · '));
+    }
+    props.setProperty('ZELLE_ULTIMA', String(ahora));
+    props.setProperty('ZELLE_DESDE', String(ahora));
+    return { nuevos: nuevos.length };
+  } finally {
+    if (lock) try { lock.releaseLock(); } catch (e) {}
+  }
+}
+
+/** Lo llama el activador cada minuto. */
+function revisarZelleProgramado() { revisarZelle(true); }
+
+/** PRIMERA VEZ: ejecutalo en el editor. Pide permiso de Gmail y deja la revision cada minuto. */
+function instalarZelle() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'revisarZelleProgramado') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('revisarZelleProgramado').timeBased().everyMinutes(1).create();
+  var r = revisarZelle(true);
+  return 'Listo: el script revisa tu correo cada minuto. Zelle encontrados ahora: ' + r.nuevos + '.';
+}
+
+function leerZelle(d) {
+  var aviso = '';
+  try { revisarZelle(false); } catch (e) {
+    aviso = /permission|permiso|autoriz|GmailApp/i.test(String(e)) ? 'permiso' : String(e && e.message || e);
+  }
+  var dias = Math.min(90, Math.max(1, Number(d && d.dias) || 30));
+  var limite = new Date(new Date().getTime() - dias * 86400000).toISOString();
+  var lista = filasZelle().lista.filter(function (x) { return !x.realizada || x.recibido >= limite; })
+    .map(function (x) { delete x.fila; return x; });
+  return { ok: true, zelle: lista, aviso: aviso, revisado: Number(PropertiesService.getScriptProperties().getProperty('ZELLE_ULTIMA') || 0) };
+}
+
+function marcarZelle(d) {
+  var zs = filasZelle(), z = null;
+  zs.lista.forEach(function (x) { if (x.id === String(d.id || '')) z = x; });
+  if (!z) return { ok: false, error: 'No se encontró ese Zelle.' };
+  var si = !!d.realizada, q = quienAudit(), t = new Date().toISOString();
+  var r = zs.sh.getRange(z.fila, 7, 1, 4);
+  r.setNumberFormat('@');
+  r.setValues([[si ? 'Si' : '', si ? q.usuario : '', si ? t : '', t]]);
+  auditar(si ? 'Marcó realizada' : 'Quitó realizada', 'Zelle', z.de + ' · $' + z.monto.toFixed(2) + (z.nota ? ' · ' + z.nota : ''), z.id,
+          [['Realizada', z.realizada ? 'Sí' : '', si ? 'Sí' : '']]);
+  return { ok: true, realizadaPor: si ? q.usuario : '', realizadaEl: si ? t : '' };
 }
 
 // ============================================================
