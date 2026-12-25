@@ -182,6 +182,38 @@ textarea.finput{font-family:inherit;line-height:1.45}
 .zc-nota{font-size:.85rem;color:var(--g7);background:var(--g0);border-radius:6px;padding:.2rem .45rem;align-self:flex-start;overflow-wrap:anywhere}
 .zc-hint{font-size:.7rem;color:var(--g4)}
 .zelle-ver{display:block;margin:.4rem auto .8rem;font-size:.85rem}
+.zwrap{background:#fff;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.08);margin-bottom:.5rem;overflow:hidden}
+.zwrap .zcard{box-shadow:none;margin:0;border-radius:0}
+.zwrap.hecha{opacity:.75}.zwrap.hecha .zcard{opacity:1}
+.zm{border-top:1px solid var(--g2);padding:.5rem .7rem .6rem;font-size:.8rem;color:var(--g7)}
+.zm-ok,.zm-no{display:flex;align-items:center;gap:.5rem;justify-content:space-between}
+.zm-ok{background:var(--pri-bg)}.zm-no{color:var(--g5)}
+.zm-link{border:0;background:none;padding:0;font-weight:700;color:var(--pri);text-decoration:underline;cursor:pointer;font-size:.85rem}
+.zm-mini{border:1px solid var(--g2);background:#fff;border-radius:6px;padding:.2rem .55rem;font-size:.72rem;color:var(--g6);cursor:pointer;flex:none}
+.zm-q{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.zm-lvl{font-size:.68rem;font-weight:700;border-radius:10px;padding:.05rem .45rem;white-space:nowrap}
+.zm-a{background:var(--ok-bg);color:var(--ok)}.zm-b{background:var(--pri-bg);color:var(--pri)}.zm-c{background:var(--warn-bg);color:var(--warn)}
+.zm-why{display:flex;flex-wrap:wrap;gap:.3rem;margin:.35rem 0 .45rem}
+.zm-why span{font-size:.7rem;color:var(--g6);background:var(--g1);border-radius:6px;padding:.1rem .4rem}
+.zm-acts{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.35rem}
+.zm-alts{font-size:.72rem;color:var(--g5);margin-top:.45rem;display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+.zm-alts button{border:1px dashed var(--g3);background:none;border-radius:12px;padding:.15rem .55rem;font-size:.72rem;color:var(--g6);cursor:pointer}
+.zcli-sub{font-size:.8rem;color:var(--g5);margin:-.6rem 0 .7rem;overflow-wrap:anywhere}
+#zcli-ops{margin-top:.3rem}
+.zop{display:flex;justify-content:space-between;align-items:center;gap:.5rem;width:100%;text-align:left;border:1px solid var(--g2);background:#fff;border-radius:10px;padding:.55rem .7rem;margin-top:.4rem;cursor:pointer;font-size:.88rem;color:var(--g9)}
+.zop:hover{border-color:var(--pri)}
+.zop small{display:block;color:var(--g5);font-size:.72rem;overflow-wrap:anywhere}
+.zcli-sep{font-size:.75rem;color:var(--g5);font-weight:600;margin:.9rem 0 .35rem}
+.zf-lbl{font-size:.72rem;color:var(--g5);font-weight:600;margin:.2rem 0 .3rem}
+.zf-ch{display:flex;flex-wrap:wrap;gap:.3rem}
+.zf-ch span{display:inline-flex;align-items:center;gap:.15rem;background:var(--pri-bg);color:var(--pri);border-radius:12px;padding:.1rem .15rem .1rem .55rem;font-size:.75rem;font-weight:600}
+.zf-ch span button{border:0;background:none;color:inherit;width:1.5rem;height:1.5rem;border-radius:50%;cursor:pointer;font-size:.8rem}
+.zf-ch em{font-style:normal;font-size:.78rem;color:var(--g5)}
+.zf-add{display:flex;gap:.4rem;margin-top:.5rem}
+.zf-add .finput{flex:1;min-width:0}
+.zf-add .btn{flex:none}
+.zf-tot{font-size:.8rem;color:var(--g6);margin-top:.5rem}
+.zf-tot b{color:var(--ok)}
 #zelle-aviso{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,150%);background:#14532d;color:#fff;border-radius:12px;padding:.7rem .9rem;font-size:.9rem;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:500;transition:transform .25s;max-width:calc(100vw - 2rem)}
 #zelle-aviso.on{transform:translate(-50%,0)}
 #zelle-aviso button{margin-left:.6rem;border:0;border-radius:8px;background:#fff;color:#14532d;font-weight:700;padding:.3rem .7rem;cursor:pointer}
@@ -1158,6 +1190,21 @@ table.tbl{border-collapse:collapse;font-size:.72rem;white-space:nowrap;width:100
   <button class="modal-close" onclick="closeModal('modal-cliente-info')">×</button>
   <div class="modal-ttl" id="info-cliente-ttl">Cliente</div>
   <div id="info-cliente-body"></div>
+</div>
+</div>
+
+<!-- ══ MODAL: ¿DE QUIÉN ES ESTE ZELLE? (v57) ══ -->
+<div class="modal-bg" id="modal-zelle-cli">
+<div class="modal">
+  <button class="modal-close" onclick="cerrarElegirZelle()">×</button>
+  <div class="modal-ttl">¿De quién es este Zelle?</div>
+  <div class="zcli-sub" id="zcli-sub"></div>
+  <input type="search" class="finput" id="zcli-buscar" placeholder="Buscar cliente por nombre o teléfono…" autocomplete="off" oninput="pintarOpcionesZelle(this.value)">
+  <div id="zcli-ops"></div>
+  <div class="zcli-sep">Si es alguien nuevo</div>
+  <div class="zf-add"><input class="finput" id="zcli-nuevo" aria-label="Nombre del cliente nuevo"><button class="btn btn-ok btn-sm" onclick="crearClienteDesdeZelle(zelleElegir&&zelleElegir.id)">➕ Crear cliente</button></div>
+  <div class="zcli-sep">Si no es un cliente</div>
+  <button class="btn btn-out" style="width:100%" onclick="noEsClienteZelleApp(zelleElegir&&zelleElegir.id)">🚫 No es cliente (no volver a preguntar)</button>
 </div>
 </div>
 
@@ -4246,10 +4293,13 @@ function cargarZelle(manual){
     var lista=(res.zelle||[]).map(function(z){
       // lo marcado en este celular y todavia sin confirmar no se pisa
       if(zelleMarcando[z.id]!==undefined) z.realizada=zelleMarcando[z.id];
+      var pc=zelleClientePend[normZ(z.de)]; if(pc!==undefined) z.cliente=pc;
       if(zelleVistos && !zelleVistos[z.id] && !z.realizada) nuevos.push(z);
       return z;
     });
-    db.zelle=lista; saveDB();
+    db.zelle=lista;
+    if(res.nombres){ db.zelleNombres=res.nombres; db.zelleNoClientes=res.noClientes||[]; db.zellePorCliente=res.porCliente||{}; }
+    saveDB();
     zelleVistos={}; lista.forEach(function(z){ zelleVistos[z.id]=true; });
     db.zelleRevisado=res.revisado||Date.now();
     if(nuevos.length) avisoZelle(nuevos);
@@ -4292,13 +4342,13 @@ function cuandoZelle(iso){
   return (mismo(d,hoy)?'Hoy ':mismo(d,ayer)?'Ayer ':('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+' ')+h
     +(min>=0&&min<60?' · hace '+(min<1?'menos de 1 min':min+' min'):'');
 }
-function tarjetaZelle(z){
+function tarjetaZelle(z, ctx){
   var hecha=!!z.realizada;
-  return '<label class="zcard'+(hecha?' hecha':'')+'"><input type="checkbox"'+(hecha?' checked':'')+' aria-label="Realizada" onchange="marcarZelleApp(\''+escPortal(z.id)+'\',this.checked)">'
+  return '<div class="zwrap'+(hecha?' hecha':'')+'"><label class="zcard'+(hecha?' hecha':'')+'"><input type="checkbox"'+(hecha?' checked':'')+' aria-label="Realizada" onchange="marcarZelleApp(\''+escPortal(z.id)+'\',this.checked)">'
     +'<span class="zc-txt"><span class="zc-top"><b class="zc-monto">'+fmtMoney(z.monto)+'</b><span class="zc-t">'+cuandoZelle(z.recibido)+'</span></span>'
     +'<span class="zc-de">'+escPortal(z.de)+'</span>'+(z.nota?'<span class="zc-nota">📝 '+escPortal(z.nota)+'</span>':'')
     +(hecha?'<span class="zc-hint">✓ '+(z.realizadaPor?escPortal(z.realizadaPor):'Realizada')+(z.realizadaEl?' · '+cuandoZelle(z.realizadaEl):'')+' — quita la casilla para devolverla</span>'
-           :'<span class="zc-hint">Marca la casilla cuando esté realizada</span>')+'</span></label>';
+           :'<span class="zc-hint">Marca la casilla cuando esté realizada</span>')+'</span></label>'+bloqueClienteZelle(z, ctx)+'</div>';
 }
 /** Contenido de la columna 💵 Zelle recibidos. */
 function htmlZelleCol(){
@@ -4313,13 +4363,207 @@ function htmlZelleCol(){
   else if(zelleError==='permiso') h+='<div class="zelle-warn">Falta darle permiso al script para leer tu correo: en Apps Script elige la función <b>instalarZelle</b>, pulsa <b>Ejecutar</b> y acepta.</div>';
   else if(zelleError) h+='<div class="zelle-warn">'+escPortal(zelleError)+'</div>';
   if(!navigator.onLine) h+='<div class="kcol-sub">Sin internet: es la última lista que bajó este celular.</div>';
-  h+=P.length?P.map(tarjetaZelle).join(''):'<div class="kcol-vacia">No hay Zelle por hacer.'+(zelleDB().length?'':'<br>Aparecen solos en cuanto llega el correo del banco.')+'</div>';
+  var ctx=contextoZelle(), tz=function(z){ return tarjetaZelle(z, ctx); };
+  var sinCli=P.filter(function(z){ return !z.cliente; }).length;
+  if(sinCli) h+='<div class="kcol-sub">'+sinCli+' sin cliente confirmado</div>';
+  h+=P.length?P.map(tz).join(''):'<div class="kcol-vacia">No hay Zelle por hacer.'+(zelleDB().length?'':'<br>Aparecen solos en cuanto llega el correo del banco.')+'</div>';
   if(H.length){
     h+='<button class="mov-x zelle-ver" onclick="zelleVerHechas=!zelleVerHechas;renderZelleCol()">'+(zelleVerHechas?'Ocultar':'Ver')+' realizadas ('+H.length+')</button>';
-    if(zelleVerHechas) h+='<div class="zelle-hechas">'+H.slice(0,60).map(tarjetaZelle).join('')+'</div>';
+    if(zelleVerHechas) h+='<div class="zelle-hechas">'+H.slice(0,60).map(tz).join('')+'</div>';
   }
   return h;
 }
+// ══ ZELLE ↔ CLIENTES (v57, script 5.9) ══
+// Cada Zelle sin cliente muestra el cliente mas probable (nombre parecido,
+// pedido o envio reciente con el mismo monto, la nota nombra a alguien que
+// recibe de ese cliente) y una persona lo confirma con "✓ Sí" u "Otro…".
+// Al confirmar, el nombre del Zelle se guarda en la ficha del cliente (columna
+// Y "Nombres en Zelle" de Clientes) y desde entonces el script asigna solo los
+// Zelle con ese nombre. Nunca se empareja solo por parecido.
+var ZELLE_NO_CLIENTE='(no es cliente)', zelleClientePend={}, zelleElegir=null;
+var STOP_Z={DE:1,DEL:1,LA:1,LAS:1,LOS:1,Y:1,JR:1,SR:1,LLC:1,INC:1,CORP:1,PARA:1,POR:1};
+function normZ(s){ s=txt(s); try{ s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,''); }catch(e){} return s.toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim(); }
+function toksZ(s){ return normZ(s).split(' ').filter(function(t){ return t&&!STOP_Z[t]; }); }
+function levZ(a,b){ var d=[],i,j; for(i=0;i<=a.length;i++){ d[i]=[i]; for(j=1;j<=b.length;j++) d[i][j]=i?Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j; } return d[a.length][b.length]; }
+function tmZ(a,b){ if(a===b) return 1; if((a.length===1&&b.indexOf(a)===0)||(b.length===1&&a.indexOf(b)===0)) return .7; if(Math.min(a.length,b.length)>=4&&Math.abs(a.length-b.length)<=1&&levZ(a,b)<=1) return .8; return 0; }
+/** Cuanto se parece el nombre del Zelle (Z, en palabras) al de un cliente (C). */
+function parecidoZ(Z,C){
+  if(!Z.length||!C.length) return {s:0};
+  var us={}, m=C.map(function(c){ var b=0,bi=-1; Z.forEach(function(z,i){ if(us[i]) return; var v=tmZ(c,z); if(v>b){ b=v; bi=i; } }); if(bi>=0&&b>0) us[bi]=1; return b; });
+  var nom=m[0]>0, ape=m.slice(1).some(function(v){ return v>0; }), todos=m.every(function(v){ return v>0; });
+  if(todos&&C.length>1){ var ex=m.every(function(v){ return v===1; }); return {s:ex?.75:.6, t:ex?'mismo nombre y apellido':(m.indexOf(.8)>=0?'nombre casi igual (una letra distinta)':'mismo nombre, con inicial')}; }
+  if(todos) return {s:.4, t:'mismo nombre'};
+  if(nom&&ape) return {s:.5, t:'nombre y un apellido iguales'};
+  if(ape) return {s:.25, t:'mismo apellido'};
+  if(nom) return {s:.15, t:'mismo nombre de pila'};
+  return {s:0};
+}
+function clientesParaZelle(){
+  var vistos={}, out=[];
+  (sheetsClientes||[]).concat(db.clientes||[]).forEach(function(c){ var n=txt(c.nombre).trim(), k=n.toLowerCase(); if(!n||vistos[k]) return; vistos[k]=1; out.push({nombre:n, k:k, t:toksZ(n), tel:txt(c.telefono)}); });
+  return out;
+}
+/** Lo que se usa para sugerir: clientes, a quien le manda cada uno y pedidos recientes con monto. */
+function contextoZelle(){
+  var cl=clientesParaZelle(), porNorm={}, ben={}, ped=[], ahora=Date.now(), d2=new Date(ahora-2*86400000).toISOString().slice(0,10);
+  cl.forEach(function(c){ porNorm[normZ(c.nombre)]=c.k; });
+  var addBen=function(cli,rec){ var k=txt(cli).trim().toLowerCase(), t=toksZ(rec)[0]; if(!k||!t||t.length<3) return; (ben[t]=ben[t]||{})[k]=1; };
+  (db.envios||[]).forEach(function(e){ addBen(e.cliente,e.clienteCuba); });
+  orgDB().forEach(function(t){ if(!t.borrado) addBen(t.envNombre,t.recNombre); });
+  var clientesDe=function(nombre){ var T=toksZ(nombre), out={}, k=porNorm[normZ(nombre)]; if(k) out[k]=1; else cl.forEach(function(c){ if(parecidoZ(T,c.t).s>=.6) out[c.k]=1; }); return out; };
+  orgDB().forEach(function(t){
+    if(t.borrado||t.enviado) return; var m=numOrg(t.envCant), f=Date.parse(t.creado||''); if(!(m>0)||!(ahora-f<3*86400000)) return;
+    var h=Math.round((ahora-f)/3600000);
+    ped.push({monto:m, cli:clientesDe(t.envNombre), txt:'pedido #'+(t.no||'')+' de '+fmtMoney(m)+' en Organización ('+(h<1?'hace menos de 1 h':h<48?'hace '+h+' h':'hace '+Math.round(h/24)+' días')+')'});
+  });
+  (db.envios||[]).forEach(function(e){
+    var m=Number(e.depositar)||0; if(!(m>0)||txt(e.creado)<d2) return;
+    ped.push({monto:m, cli:clientesDe(e.cliente), txt:'envío de '+fmtMoney(m)+' del '+fmtDate(e.creado)});
+  });
+  return {cl:cl, ben:ben, ped:ped};
+}
+function candidatosZelle(z, ctx){
+  var Z=toksZ(z.de), monto=Number(z.monto)||0, nota={}, out=[];
+  toksZ(z.nota).forEach(function(t){ var m=ctx.ben[t]; if(!m) return; var ks=Object.keys(m); if(ks.length===1) nota[ks[0]]=t; });
+  var peds=ctx.ped.filter(function(p){ return Math.abs(p.monto-monto)<0.005; });
+  ctx.cl.forEach(function(c){
+    var p=parecidoZ(Z,c.t), s=p.s, why=p.t?[p.t]:[];
+    var pd=peds.find(function(x){ return x.cli[c.k]; });
+    if(pd){ s+=.3; why.push(pd.txt); }
+    if(nota[c.k]){ s+=.35; var b=nota[c.k]; why.push('la nota dice «'+b.charAt(0)+b.slice(1).toLowerCase()+'», que recibe envíos de este cliente'); }
+    if(s>=.15) out.push({nombre:c.nombre, s:Math.min(1,s), why:why});
+  });
+  return out.sort(function(a,b){ return b.s-a.s||a.nombre.localeCompare(b.nombre); }).slice(0,6);
+}
+function nivelZelle(s){ return s>=.85?['a','Muy probable']:s>=.55?['b','Probable']:['c','Posible']; }
+function jsArg(s){ return escPortal(String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'")); }
+/** Parte de abajo de la tarjeta: de quien es el Zelle. */
+function bloqueClienteZelle(z, ctx){
+  if(z.cliente===ZELLE_NO_CLIENTE) return '<div class="zm zm-no"><span>🚫 No es cliente</span><button class="zm-mini" onclick="abrirElegirZelle(\''+jsArg(z.id)+'\')">Cambiar</button></div>';
+  if(z.cliente) return '<div class="zm zm-ok"><span>👤 <button class="zm-link" onclick="abrirInfoCliente(\''+jsArg(z.cliente)+'\')">'+escPortal(z.cliente)+'</button></span><button class="zm-mini" onclick="abrirElegirZelle(\''+jsArg(z.id)+'\')">Cambiar</button></div>';
+  var L=candidatosZelle(z, ctx), top=L[0], alt;
+  if(!top||top.s<.3){
+    alt=L.slice(0,2).filter(function(x){ return x.s>=.25; });
+    return '<div class="zm"><div>👤 No se parece a ningún cliente.</div><div class="zm-acts"><button class="btn btn-out btn-sm" onclick="abrirElegirZelle(\''+jsArg(z.id)+'\')">Elegir cliente…</button></div>'
+      +(alt.length?'<div class="zm-alts">Algo parecidos: '+alt.map(function(x){ return '<button onclick="vincularZelleApp(\''+jsArg(z.id)+'\',\''+jsArg(x.nombre)+'\')">'+escPortal(x.nombre)+'</button>'; }).join('')+'</div>':'')+'</div>';
+  }
+  var nv=nivelZelle(top.s); alt=L.slice(1,3).filter(function(x){ return x.s>=.25; });
+  return '<div class="zm"><div class="zm-q"><span>👤 ¿Es <b>'+escPortal(top.nombre)+'</b>?</span> <span class="zm-lvl zm-'+nv[0]+'">'+nv[1]+'</span></div>'
+    +'<div class="zm-why">'+top.why.map(function(w){ return '<span>'+escPortal(w)+'</span>'; }).join('')+'</div>'
+    +'<div class="zm-acts"><button class="btn btn-ok btn-sm" onclick="vincularZelleApp(\''+jsArg(z.id)+'\',\''+jsArg(top.nombre)+'\')">✓ Sí</button>'
+    +'<button class="btn btn-out btn-sm" onclick="abrirElegirZelle(\''+jsArg(z.id)+'\')">Otro…</button></div>'
+    +(alt.length?'<div class="zm-alts">También podría ser: '+alt.map(function(x){ return '<button onclick="vincularZelleApp(\''+jsArg(z.id)+'\',\''+jsArg(x.nombre)+'\')">'+escPortal(x.nombre)+'</button>'; }).join('')+'</div>':'')+'</div>';
+}
+function avisoBreve(t){
+  var e=document.getElementById('zelle-aviso');
+  if(!e){ e=document.createElement('div'); e.id='zelle-aviso'; document.body.appendChild(e); }
+  e.textContent=t; e.classList.add('on');
+  clearTimeout(window._zelleAvisoT); window._zelleAvisoT=setTimeout(function(){ e.classList.remove('on'); }, 6000);
+}
+/** Cambia en este celular, mientras el script confirma, el cliente de todos los Zelle con ese nombre. */
+function aplicarClienteZelle(nombreZ, cliente){
+  var n=normZ(nombreZ);
+  zelleDB().forEach(function(z){ if(normZ(z.de)===n) z.cliente=cliente; });
+  db.zelleNombres=(db.zelleNombres||[]).filter(function(x){ return normZ(x.nombre)!==n; });
+  if(cliente&&cliente!==ZELLE_NO_CLIENTE) db.zelleNombres.push({nombre:txt(nombreZ).toUpperCase(), cliente:cliente});
+  db.zelleNoClientes=(db.zelleNoClientes||[]).filter(function(x){ return x!==n; });
+  if(cliente===ZELLE_NO_CLIENTE) db.zelleNoClientes.push(n);
+}
+function accionZelleCliente(cuerpo, nombreZ, nuevo, okTxt, despues){
+  if(!gsUrl()||!navigator.onLine){ alert('Para guardarlo hace falta internet.'); return; }
+  var n=normZ(nombreZ), antes=zelleDB().filter(function(z){ return normZ(z.de)===n; }).map(function(z){ return [z, z.cliente]; });
+  var antNombres=(db.zelleNombres||[]).slice(), antNo=(db.zelleNoClientes||[]).slice();
+  zelleClientePend[n]=nuevo; aplicarClienteZelle(nombreZ, nuevo); saveDB(); renderZelleCol();
+  enviarAlScript(gsUrl(), cuerpo).then(function(res){
+    if(!res||res.ok===false) throw new Error(txt(res&&res.error)||'el script no respondió');
+    if(okTxt) avisoBreve(okTxt);
+    if(despues) despues();
+  }).catch(function(e){
+    antes.forEach(function(a){ a[0].cliente=a[1]; }); db.zelleNombres=antNombres; db.zelleNoClientes=antNo;
+    alert('No se pudo guardar: '+(/Accion no reconocida/i.test(e.message)?'el script todavía no tiene la versión 5.9.':e.message));
+  }).then(function(){ delete zelleClientePend[n]; saveDB(); renderZelleCol(); cargarZelle(); });
+}
+function vincularZelleApp(zid, cliente){
+  var z=zelleDB().find(function(x){ return x.id===zid; }); if(!z||!cliente) return;
+  cerrarElegirZelle();
+  accionZelleCliente({action:'vincularZelle', id:zid, zelleNombre:z.de, cliente:cliente}, z.de, cliente,
+    'Guardado en los contactos de '+cliente+': '+z.de.toUpperCase()+'. Los próximos Zelle con ese nombre se reconocen solos.');
+}
+function noEsClienteZelleApp(zid){
+  var z=zelleDB().find(function(x){ return x.id===zid; }); if(!z) return;
+  cerrarElegirZelle();
+  accionZelleCliente({action:'noEsClienteZelle', id:zid, zelleNombre:z.de}, z.de, ZELLE_NO_CLIENTE, z.de.toUpperCase()+' queda como «no es cliente»: no se vuelve a preguntar.');
+}
+/** Crea el cliente (en este celular y en la hoja) y le asigna el Zelle. */
+function crearClienteDesdeZelle(zid){
+  var z=zelleDB().find(function(x){ return x.id===zid; }); if(!z) return;
+  var inp=document.getElementById('zcli-nuevo'), nombre=txt(inp&&inp.value).trim();
+  if(!nombre){ if(inp) inp.focus(); return; }
+  if(!gsUrl()||!navigator.onLine){ alert('Para crear el cliente hace falta internet.'); return; }
+  var ya=findClientByName(nombre);
+  if(ya){ vincularZelleApp(zid, ya.nombre); return; }
+  var obj={id:uid(), nombre:nombre, telefono:'', email:'', direccion:'', municipio:'', reside:'EeUu', contacto:'', canal:'', cumple:'', decision:'no',
+           nota:'Creado desde un Zelle de '+z.de.toUpperCase(), creado:today()};
+  db.clientes.unshift(obj); saveDB();
+  cerrarElegirZelle();
+  enviarAlScript(gsUrl(),{action:'saveCliente', cliente:obj}).then(function(res){
+    if(res&&res.ok===false) throw new Error(txt(res.error));
+    vincularZelleApp(zid, nombre);
+    loadSheetsClientes();
+  }).catch(function(e){ alert('El cliente se guardó en este celular, pero no en la hoja: '+e.message); });
+}
+function quitarNombreZelleApp(cliente, nombreZ){
+  if(!confirm('¿Quitar "'+nombreZ+'" de '+cliente+'? Sus Zelle volverán a pedir confirmación.')) return;
+  accionZelleCliente({action:'quitarNombreZelle', cliente:cliente, zelleNombre:nombreZ}, nombreZ, '', 'Se quitó '+nombreZ+' de '+cliente+'.',
+    function(){ abrirInfoCliente(cliente); });
+  abrirInfoCliente(cliente);
+}
+function anadirNombreZelleApp(cliente){
+  var inp=document.getElementById('zcli-anadir'), v=txt(inp&&inp.value).trim().toUpperCase().replace(/\s+/g,' ');
+  if(!v){ if(inp) inp.focus(); return; }
+  accionZelleCliente({action:'vincularZelle', zelleNombre:v, cliente:cliente}, v, cliente, 'Añadido: '+v+' → '+cliente+'.',
+    function(){ abrirInfoCliente(cliente); });
+  abrirInfoCliente(cliente);
+}
+// --- ventana "¿De quién es este Zelle?" ---
+function abrirElegirZelle(zid){
+  var z=zelleDB().find(function(x){ return x.id===zid; }); if(!z) return;
+  zelleElegir={id:zid, sc:{}};
+  candidatosZelle(z, contextoZelle()).forEach(function(x){ zelleElegir.sc[x.nombre.toLowerCase()]=x.s; });
+  var tc=txt(z.de).toLowerCase().replace(/(^|\s)(\S)/g,function(m,a,b){ return a+b.toUpperCase(); });
+  document.getElementById('zcli-sub').textContent=z.de+' · '+fmtMoney(z.monto)+(z.nota?' · 📝 '+z.nota:'');
+  document.getElementById('zcli-buscar').value='';
+  document.getElementById('zcli-nuevo').value=tc;
+  pintarOpcionesZelle('');
+  openModal('modal-zelle-cli');
+}
+function cerrarElegirZelle(){ zelleElegir=null; closeModal('modal-zelle-cli'); }
+function pintarOpcionesZelle(q){
+  if(!zelleElegir) return;
+  var sc=zelleElegir.sc, qn=normZ(q), suyos={};
+  (db.zelleNombres||[]).forEach(function(x){ var k=x.cliente.toLowerCase(); (suyos[k]=suyos[k]||[]).push(x.nombre); });
+  var L=clientesParaZelle().filter(function(c){ return !qn||normZ(c.nombre).indexOf(qn)>=0||c.tel.indexOf(q)>=0; })
+    .sort(function(a,b){ return (sc[b.k]||0)-(sc[a.k]||0)||a.nombre.localeCompare(b.nombre); }).slice(0,40);
+  document.getElementById('zcli-ops').innerHTML=L.length?L.map(function(c){
+    var s=sc[c.k]||0, nv=s>=.3?nivelZelle(s):null;
+    return '<button class="zop" onclick="vincularZelleApp(\''+jsArg(zelleElegir.id)+'\',\''+jsArg(c.nombre)+'\')"><span>'+escPortal(c.nombre)
+      +'<small>'+(suyos[c.k]?'Zelle: '+escPortal(suyos[c.k].join(', ')):(c.tel?escPortal(c.tel):'sin teléfono'))+'</small></span>'
+      +(nv?'<span class="zm-lvl zm-'+nv[0]+'">'+nv[1]+'</span>':'')+'</button>';
+  }).join(''):'<div class="empty" style="padding:1rem">Ningún cliente con ese nombre.</div>';
+}
+/** Bloque "💵 Zelle" de la ficha del cliente. */
+function fichaZelleCliente(nombre){
+  var k=txt(nombre).toLowerCase().trim();
+  var nombres=(db.zelleNombres||[]).filter(function(x){ return txt(x.cliente).toLowerCase().trim()===k; }).map(function(x){ return x.nombre; });
+  var r=(db.zellePorCliente||{})[k];
+  return '<div class="op-card" style="margin-top:1rem"><div class="op-card-ttl">💵 Zelle</div>'
+    +'<div class="zf-lbl">Nombres con los que paga por Zelle</div><div class="zf-ch">'
+    +(nombres.length?nombres.map(function(n){ return '<span>'+escPortal(n)+'<button title="Quitar" aria-label="Quitar '+escPortal(n)+'" onclick="quitarNombreZelleApp(\''+jsArg(nombre)+'\',\''+jsArg(n)+'\')">✕</button></span>'; }).join('')
+      :'<em>Ninguno todavía. Se añaden solos al confirmar un Zelle suyo.</em>')+'</div>'
+    +'<div class="zf-add"><input class="finput" id="zcli-anadir" placeholder="Añadir nombre a mano (como sale en el Zelle)"><button class="btn btn-out btn-sm" onclick="anadirNombreZelleApp(\''+jsArg(nombre)+'\')">Añadir</button></div>'
+    +'<div class="zf-tot">'+(r?'Zelle recibidos: <b>'+r.n+' · '+fmtMoney(r.total)+'</b>'+(r.ultimo?' · el último '+escPortal(cuandoZelle(r.ultimo)):''):'Todavía no hay Zelle suyos.')+'</div></div>';
+}
+
 function refrescarOrg(){ cargarCuentasScript(); cargarZelle(true); }
 
 // ══ ORGANIZACIÓN (v51): tablero compartido ══
@@ -5059,6 +5303,7 @@ function abrirInfoCliente(nombre){
 
   document.getElementById('info-cliente-ttl').textContent=c.nombre;
   document.getElementById('info-cliente-body').innerHTML=datos
+    +fichaZelleCliente(c.nombre)
     +'<div class="op-card-ttl" style="margin-top:1rem">📦 Pedidos ('+pedidos.length+')</div>'
     +listaPedidos
     +'<div class="op-card" style="margin-top:1rem">'
@@ -5801,7 +6046,7 @@ function saveGsUrl(){
   alert('URL guardada correctamente.');
 }
 
-var APP_VERSION='v56 · 2026-12-23';
+var APP_VERSION='v57 · 2026-12-24';
 
 function pintarVersion(){
   var d=document.getElementById('app-version');
@@ -6256,7 +6501,7 @@ function handleImport(e){
 
 function buildScriptText(){
   var s=`/**
- * MI NEGOCIO - Backend Apps Script  ·  version 5.8
+ * MI NEGOCIO - Backend Apps Script  ·  version 5.9
  * Libro "Contabilidad_Remesas"
  *
  * ADAPTADO A LO QUE LA APP ENVIA DE VERDAD:
@@ -6342,7 +6587,7 @@ function manejar(e) {
 
     switch (accion) {
       case 'ping':
-        return json({ ok: true, message: 'Script activo', version: '5.8',
+        return json({ ok: true, message: 'Script activo', version: '5.9',
                       recibioPost: !!(e && e.postData && e.postData.contents),
                       metodo: (e && e.postData) ? 'POST' : 'GET' });
 
@@ -6416,6 +6661,9 @@ function manejar(e) {
       // --- Zelle recibidos (del correo) ---
       case 'getZelle':            return json(leerZelle(datos));
       case 'marcarZelle':         return json(marcarZelle(datos));
+      case 'vincularZelle':       return json(vincularZelle(datos));
+      case 'quitarNombreZelle':   return json(quitarNombreZelle(datos));
+      case 'noEsClienteZelle':    return json(noEsClienteZelle(datos));
 
       // --- historial de auditoria (solo lo lee un dueño) ---
       case 'auditoria':           return json(registrarEventosApp(datos));
@@ -6562,12 +6810,15 @@ function construirNota(d) {
 // Lee mas columnas de las que CLI.ancho abarca (que es solo para las escrituras,
 // A..K): hasta la X (Historial de contacto), sin tocar CLI.ancho para no
 // arriesgar las formulas de las columnas L..U al escribir.
-var CLI_ANCHO_LECTURA = 23; // B..X
+var CLI_ANCHO_LECTURA = 24; // B..Y (Y = Nombres en Zelle, v5.9)
 
 function getClientes() {
   var sh = hoja(CLI.hoja);
   var n = CLI.ultima - CLI.primera + 1;
-  var v = sh.getRange(CLI.primera, CLI.colNombre, n, CLI_ANCHO_LECTURA).getDisplayValues();
+  var ancho = CLI_ANCHO_LECTURA;
+  // Si la hoja todavia no llega a la columna Y, se lee hasta donde llega.
+  try { if (sh.getMaxColumns) ancho = Math.min(ancho, sh.getMaxColumns() - CLI.colNombre + 1); } catch (e) {}
+  var v = sh.getRange(CLI.primera, CLI.colNombre, n, ancho).getDisplayValues();
   var out = [];
   for (var i = 0; i < n; i++) {
     if (!v[i][0]) continue;            // sin nombre no hay cliente
@@ -6583,7 +6834,8 @@ function getClientes() {
       estado: v[i][18],         // columna T (Activo/Inactivo, formula del libro)
       seguimiento: v[i][20],    // columna V (manual: 1/2/3 veces contactado, Perdido)
       cumple: cumpleAIso(v[i][21]), // columna W (manual: fecha de cumpleanos)
-      historial: v[i][22]      // columna X (manual: historial de contacto/marketing, una linea por nota)
+      historial: v[i][22],     // columna X (manual: historial de contacto/marketing, una linea por nota)
+      zelle: String(v[i][23] || '') // columna Y (v5.9: nombres con los que paga por Zelle, separados por " | ")
     });
   }
   return out;
@@ -8750,18 +9002,21 @@ function verCaptura(d) {
 // Para cambiar la busqueda: propiedad del script ZELLE_BUSQUEDA.
 // PRIMERA VEZ: en el editor, ejecuta instalarZelle() y acepta los permisos.
 // ============================================================
-var ENC_ZELLE = ['ID', 'Recibido', 'De', 'Monto', 'Nota', 'Asunto', 'Realizada', 'Realizada por', 'Realizada el', 'Modificado'];
+var ENC_ZELLE = ['ID', 'Recibido', 'De', 'Monto', 'Nota', 'Asunto', 'Realizada', 'Realizada por', 'Realizada el', 'Modificado', 'Cliente'];
 var ZELLE_BUSQUEDA = 'from:ealerts.bankofamerica.com subject:"sent you"';
 
 function filasZelle() {
   var sh = hojaPortal('Zelle', ENC_ZELLE);
   var v = sh.getDataRange().getValues(), lista = [];
+  // hojas creadas con la 5.8: les falta el titulo de la columna Cliente
+  if (v.length && !String(v[0][10] || '').trim()) sh.getRange(1, 11).setValue('Cliente');
   for (var i = 1; i < v.length; i++) {
     var id = String(v[i][0] || '').trim();
     if (!id) continue;
     lista.push({ fila: i + 1, id: id, recibido: String(v[i][1] || ''), de: String(v[i][2] || ''), monto: Number(v[i][3]) || 0,
                  nota: String(v[i][4] || ''), asunto: String(v[i][5] || ''), realizada: String(v[i][6] || '').toLowerCase() === 'si',
-                 realizadaPor: String(v[i][7] || ''), realizadaEl: String(v[i][8] || ''), mod: String(v[i][9] || '') });
+                 realizadaPor: String(v[i][7] || ''), realizadaEl: String(v[i][8] || ''), mod: String(v[i][9] || ''),
+                 cliente: String(v[i][10] || '') });
   }
   return { sh: sh, lista: lista };
 }
@@ -8812,12 +9067,17 @@ function revisarZelle(forzar) {
     nuevos.sort(function (a, b) { return a.recibido.localeCompare(b.recibido); });
     if (nuevos.length) {
       var t = new Date().toISOString();
+      // Los nombres ya conocidos se asignan solos a su cliente (v5.9).
+      var mapa = {}, nos = [];
+      try { mapa = clientesZelle().mapa; nos = noClientesZelle(); } catch (e) {}
+      nuevos.forEach(function (z) { var k = normZelle(z.de); z.cliente = mapa[k] || (nos.indexOf(k) >= 0 ? ZELLE_NO_CLIENTE : ''); });
       var r = zs.sh.getRange(zs.sh.getLastRow() + 1, 1, nuevos.length, ENC_ZELLE.length);
       r.setNumberFormat('@');
-      r.setValues(nuevos.map(function (z) { return [z.id, z.recibido, z.de, String(z.monto), z.nota, z.asunto, '', '', '', t]; }));
+      r.setValues(nuevos.map(function (z) { return [z.id, z.recibido, z.de, String(z.monto), z.nota, z.asunto, '', '', '', t, z.cliente]; }));
       zs.sh.getRange(zs.sh.getLastRow() - nuevos.length + 1, 4, nuevos.length, 1).setNumberFormat('#,##0.00')
         .setValues(nuevos.map(function (z) { return [z.monto]; }));
-      if (nuevos.length <= 3) nuevos.forEach(function (z) { enviarNtfy('💵 Zelle $' + z.monto.toFixed(2), z.de + (z.nota ? ' · ' + z.nota : '')); });
+      var quien = function (z) { return z.de + (z.cliente && z.cliente !== ZELLE_NO_CLIENTE ? ' (' + z.cliente + ')' : ''); };
+      if (nuevos.length <= 3) nuevos.forEach(function (z) { enviarNtfy('💵 Zelle $' + z.monto.toFixed(2), quien(z) + (z.nota ? ' · ' + z.nota : '')); });
       else enviarNtfy('💵 ' + nuevos.length + ' Zelle nuevos', nuevos.map(function (z) { return z.de + ' $' + z.monto.toFixed(2); }).join(' · '));
     }
     props.setProperty('ZELLE_ULTIMA', String(ahora));
@@ -8848,9 +9108,18 @@ function leerZelle(d) {
   }
   var dias = Math.min(90, Math.max(1, Number(d && d.dias) || 30));
   var limite = new Date(new Date().getTime() - dias * 86400000).toISOString();
-  var lista = filasZelle().lista.filter(function (x) { return !x.realizada || x.recibido >= limite; })
+  var todas = filasZelle().lista, porCliente = {};
+  todas.forEach(function (x) {
+    if (!x.cliente || x.cliente === ZELLE_NO_CLIENTE) return;
+    var k = x.cliente.toLowerCase(), p = porCliente[k] || (porCliente[k] = { cliente: x.cliente, n: 0, total: 0, ultimo: '' });
+    p.n++; p.total = Math.round((p.total + x.monto) * 100) / 100; if (x.recibido > p.ultimo) p.ultimo = x.recibido;
+  });
+  var lista = todas.filter(function (x) { return !x.realizada || x.recibido >= limite; })
     .map(function (x) { delete x.fila; return x; });
-  return { ok: true, zelle: lista, aviso: aviso, revisado: Number(PropertiesService.getScriptProperties().getProperty('ZELLE_ULTIMA') || 0) };
+  var nombres = [];
+  try { clientesZelle().lista.forEach(function (c) { c.zelle.forEach(function (z) { nombres.push({ nombre: z, cliente: c.nombre }); }); }); } catch (e) {}
+  return { ok: true, zelle: lista, aviso: aviso, revisado: Number(PropertiesService.getScriptProperties().getProperty('ZELLE_ULTIMA') || 0),
+           nombres: nombres, noClientes: noClientesZelle(), porCliente: porCliente };
 }
 
 function marcarZelle(d) {
@@ -8864,6 +9133,131 @@ function marcarZelle(d) {
   auditar(si ? 'Marcó realizada' : 'Quitó realizada', 'Zelle', z.de + ' · $' + z.monto.toFixed(2) + (z.nota ? ' · ' + z.nota : ''), z.id,
           [['Realizada', z.realizada ? 'Sí' : '', si ? 'Sí' : '']]);
   return { ok: true, realizadaPor: si ? q.usuario : '', realizadaEl: si ? t : '' };
+}
+
+// ------------------------------------------------------------
+// ZELLE ↔ CLIENTES (v5.9)
+// Cada cliente puede tener uno o varios "nombres en Zelle" (como los manda el
+// banco) en la columna Y de Clientes, separados por " | ". Un nombre es de un
+// solo cliente. Al llegar un Zelle con un nombre conocido, revisarZelle le pone
+// el cliente solo (columna Cliente de la hoja Zelle). La app sugiere el cliente
+// de los nombres nuevos y una persona lo confirma con vincularZelle. Los que no
+// son clientes se apuntan con noEsClienteZelle (propiedad ZELLE_NO_CLIENTES) y
+// no se vuelve a preguntar.
+// ------------------------------------------------------------
+var COL_CLI_ZELLE = 25;                    // columna Y de Clientes
+var ZELLE_NO_CLIENTE = '(no es cliente)';  // valor de la columna Cliente de la hoja Zelle
+
+/** Nombre comparable: sin acentos ni signos, en mayusculas, espacios simples. */
+function normZelle(s) {
+  s = String(s || '');
+  try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
+  return s.toUpperCase().replace(/[ÁÀÂÄ]/g, 'A').replace(/[ÉÈÊË]/g, 'E').replace(/[ÍÌÎÏ]/g, 'I').replace(/[ÓÒÔÖ]/g, 'O')
+          .replace(/[ÚÙÛÜ]/g, 'U').replace(/Ñ/g, 'N').replace(/[^A-Z0-9]+/g, ' ').trim();
+}
+
+function hojaClientesZelle() {
+  var sh = hoja(CLI.hoja);
+  try { if (sh.getMaxColumns && sh.getMaxColumns() < COL_CLI_ZELLE) sh.insertColumnsAfter(sh.getMaxColumns(), COL_CLI_ZELLE - sh.getMaxColumns()); } catch (e) {}
+  try { var h = sh.getRange(CLI.primera - 1, COL_CLI_ZELLE); if (!String(h.getValues()[0][0] || '').trim()) h.setValue('Nombres en Zelle'); } catch (e) {}
+  return sh;
+}
+
+/** Clientes con sus nombres en Zelle, y un mapa nombre normalizado -> cliente. */
+function clientesZelle() {
+  var sh = hojaClientesZelle(), n = CLI.ultima - CLI.primera + 1;
+  var nom = sh.getRange(CLI.primera, CLI.colNombre, n, 1).getValues();
+  var zel = sh.getRange(CLI.primera, COL_CLI_ZELLE, n, 1).getValues();
+  var lista = [], mapa = {};
+  for (var i = 0; i < n; i++) {
+    var c = String(nom[i][0] || '').trim();
+    if (!c) continue;
+    var zs = String(zel[i][0] || '').split('|').map(function (x) { return x.trim(); }).filter(function (x) { return x; });
+    lista.push({ fila: CLI.primera + i, nombre: c, zelle: zs });
+    zs.forEach(function (z) { mapa[normZelle(z)] = c; });
+  }
+  return { sh: sh, lista: lista, mapa: mapa };
+}
+
+function escribirNombresZelle(sh, fila, lista) {
+  sh.getRange(fila, COL_CLI_ZELLE).setNumberFormat('@').setValue(lista.join(' | '));
+}
+
+function noClientesZelle() {
+  try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('ZELLE_NO_CLIENTES') || '[]'); } catch (e) { return []; }
+}
+function guardarNoClientesZelle(l) {
+  PropertiesService.getScriptProperties().setProperty('ZELLE_NO_CLIENTES', JSON.stringify(l.slice(-400)));
+}
+
+/** Pone "valor" en la columna Cliente de los Zelle con ese nombre (y, si se da, solo los que tenian "soloSi"). */
+function clienteEnFilasZelle(nz, valor, soloSi) {
+  var zs = filasZelle(), n = 0;
+  zs.lista.forEach(function (x) {
+    if (normZelle(x.de) !== nz) return;
+    if (soloSi !== undefined && x.cliente !== soloSi) return;
+    if (x.cliente === valor) return;
+    zs.sh.getRange(x.fila, 11).setNumberFormat('@').setValue(valor);
+    n++;
+  });
+  return n;
+}
+
+function nombreZelleDe(d) {
+  var z = String(d.zelleNombre || '').trim();
+  if (!z && d.id) filasZelle().lista.forEach(function (x) { if (x.id === String(d.id)) z = x.de; });
+  return z.toUpperCase().replace(/\s+/g, ' ');
+}
+
+/** Este nombre de Zelle es de este cliente: se guarda en su ficha y en sus Zelle. */
+function vincularZelle(d) {
+  var nombreZ = nombreZelleDe(d), cli = String(d.cliente || '').trim();
+  if (!nombreZ || !cli) return { ok: false, error: 'Falta el nombre del Zelle o el cliente.' };
+  var nz = normZelle(nombreZ), cs = clientesZelle(), dest = null, antes = '';
+  cs.lista.forEach(function (c) { if (c.nombre.toLowerCase() === cli.toLowerCase()) dest = c; });
+  if (!dest) return { ok: false, error: 'No está el cliente "' + cli + '" en la hoja Clientes.' };
+  cs.lista.forEach(function (c) {
+    var queda = c.zelle.filter(function (z) { return normZelle(z) !== nz; });
+    if (c === dest) { queda.push(nombreZ); escribirNombresZelle(cs.sh, c.fila, queda); }
+    else if (queda.length !== c.zelle.length) { antes = c.nombre; escribirNombresZelle(cs.sh, c.fila, queda); }
+  });
+  var nos = noClientesZelle();
+  if (nos.indexOf(nz) >= 0) { antes = antes || ZELLE_NO_CLIENTE; guardarNoClientesZelle(nos.filter(function (x) { return x !== nz; })); }
+  var filas = clienteEnFilasZelle(nz, dest.nombre);
+  auditar(antes ? 'Modificó' : 'Creó', 'Nombre en Zelle', nombreZ + ' → ' + dest.nombre, nz, [['Cliente', antes, dest.nombre]]);
+  return { ok: true, cliente: dest.nombre, zelleNombre: nombreZ, filas: filas };
+}
+
+/** Quita un nombre de Zelle de un cliente; sus Zelle vuelven a quedar sin cliente. */
+function quitarNombreZelle(d) {
+  var nombreZ = nombreZelleDe(d), cli = String(d.cliente || '').trim();
+  if (!nombreZ || !cli) return { ok: false, error: 'Falta el nombre del Zelle o el cliente.' };
+  var nz = normZelle(nombreZ), cs = clientesZelle(), hecho = false;
+  cs.lista.forEach(function (c) {
+    if (c.nombre.toLowerCase() !== cli.toLowerCase()) return;
+    var queda = c.zelle.filter(function (z) { return normZelle(z) !== nz; });
+    if (queda.length !== c.zelle.length) { escribirNombresZelle(cs.sh, c.fila, queda); hecho = true; cli = c.nombre; }
+  });
+  if (!hecho) return { ok: false, error: 'Ese cliente no tenía ese nombre de Zelle.' };
+  clienteEnFilasZelle(nz, '', cli);
+  auditar('Eliminó', 'Nombre en Zelle', nombreZ + ' → ' + cli, nz, [['Cliente', cli, '']]);
+  return { ok: true };
+}
+
+/** Este nombre de Zelle no es de un cliente: no se vuelve a preguntar. */
+function noEsClienteZelle(d) {
+  var nombreZ = nombreZelleDe(d);
+  if (!nombreZ) return { ok: false, error: 'Falta el nombre del Zelle.' };
+  var nz = normZelle(nombreZ), cs = clientesZelle(), antes = '';
+  cs.lista.forEach(function (c) {
+    var queda = c.zelle.filter(function (z) { return normZelle(z) !== nz; });
+    if (queda.length !== c.zelle.length) { antes = c.nombre; escribirNombresZelle(cs.sh, c.fila, queda); }
+  });
+  var nos = noClientesZelle();
+  if (nos.indexOf(nz) < 0) { nos.push(nz); guardarNoClientesZelle(nos); }
+  clienteEnFilasZelle(nz, ZELLE_NO_CLIENTE);
+  auditar('Modificó', 'Nombre en Zelle', nombreZ, nz, [['Cliente', antes, ZELLE_NO_CLIENTE]]);
+  return { ok: true };
 }
 
 // ============================================================
